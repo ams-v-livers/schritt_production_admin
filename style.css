@@ -687,31 +687,6 @@ img {
 }
 
 
-.demo-login-note strong {
-
-  color:
-    var(--orange-deep);
-
-  font-family:
-    "Montserrat",
-    sans-serif;
-
-  font-size:
-    10px;
-
-}
-
-
-.demo-login-note span {
-
-  color:
-    var(--sub);
-
-  font-size:
-    12px;
-
-}
-
 
 
 /* =========================================================
