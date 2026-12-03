@@ -3,7 +3,9 @@ Schritt Production Admin
 しゅりっとプロダクション運営専用管理サイト
 公式HPと別サイトとして運用
 
-version - test1.0
+version - test1.1
+
+- test1.0
 
 GitHub Pages動作確認用 / localStorage版
 
