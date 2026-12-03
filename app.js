@@ -1,105 +1,148 @@
 /* ============================================================
    SCHRITT PRODUCTION ADMIN
-   LOCAL STORAGE TEST VERSION
+   localStorage test version
 ============================================================ */
 
-
 const DEMO_LOGIN = {
-
-  email:
-    "admin@schritt.local",
-
-  password:
-    "schritt123"
-
+  email: "admin@schritt.local",
+  password: "schritt123"
 };
 
 
 const STORAGE_KEY =
-  "schritt_production_admin_v2";
+  "schritt_production_admin_v3";
 
 
 const LOGIN_KEY =
   "schritt_production_admin_login";
 
 
-
 /* ============================================================
    TALENT COLORS
 
-   管理画面から変更しません。
-   本番では公開HP側のコード管理にします。
+   既にカラーコードをこちらで持っているライバー。
+   管理画面の「登録カラー」で使用します。
 ============================================================ */
 
 const TALENT_COLORS = {
 
   sora: {
-
-    main:
-      "#ff9700",
-
-    sub:
-      "#ffc36e"
-
+    main: "#ff9700",
+    sub: "#ffc36e"
   },
-
 
   rin: {
-
-    main:
-      "#7a69ee",
-
-    sub:
-      "#b39bff"
-
+    main: "#7a69ee",
+    sub: "#b39bff"
   },
-
 
   mio: {
-
-    main:
-      "#ff8965",
-
-    sub:
-      "#f45a75"
-
+    main: "#ff8965",
+    sub: "#f45a75"
   },
-
 
   ren: {
-
-    main:
-      "#4d91cb",
-
-    sub:
-      "#1b3a62"
-
+    main: "#4d91cb",
+    sub: "#1b3a62"
   },
-
 
   luna: {
-
-    main:
-      "#d076d3",
-
-    sub:
-      "#6958cc"
-
-  },
-
-
-  default: {
-
-    main:
-      "#ff9500",
-
-    sub:
-      "#ffb34d"
-
+    main: "#d076d3",
+    sub: "#6958cc"
   }
 
 };
 
+
+/* ============================================================
+   COLOR PRESETS
+============================================================ */
+
+const BACKGROUND_PRESETS = {
+
+  orange: {
+    label: "ORANGE",
+    main: "#ff9700",
+    sub: "#ffc36e"
+  },
+
+  pink: {
+    label: "PINK",
+    main: "#ff7898",
+    sub: "#ffc0cf"
+  },
+
+  purple: {
+    label: "PURPLE",
+    main: "#735ee9",
+    sub: "#b498ff"
+  },
+
+  blue: {
+    label: "BLUE",
+    main: "#2b70aa",
+    sub: "#163d70"
+  },
+
+  aqua: {
+    label: "AQUA",
+    main: "#4fb9ca",
+    sub: "#a9ebef"
+  },
+
+  green: {
+    label: "GREEN",
+    main: "#72b891",
+    sub: "#c4e7cc"
+  },
+
+  yellow: {
+    label: "YELLOW",
+    main: "#f0be3f",
+    sub: "#ffe7a1"
+  },
+
+  red: {
+    label: "RED",
+    main: "#e65e5e",
+    sub: "#ffaaa1"
+  }
+
+};
+
+
+const DEFAULT_IMAGE_SETTINGS = {
+
+  scale: 100,
+
+  positionX: 50,
+
+  positionY: 50,
+
+  imageMode:
+    "transparent"
+
+};
+
+
+const DEFAULT_BACKGROUND = {
+
+  mode:
+    "auto",
+
+  main:
+    "#ff9500",
+
+  sub:
+    "#ffb34d",
+
+  preset:
+    "orange",
+
+  imageId:
+    ""
+
+};
 
 
 /* ============================================================
@@ -108,9 +151,7 @@ const TALENT_COLORS = {
 
 const DEFAULT_DATA = {
 
-
   talents: [
-
 
     {
 
@@ -150,24 +191,28 @@ const DEFAULT_DATA = {
 
       links: {
 
-        X:
-          "",
+        X: "",
 
-        IRIAM:
-          "",
+        IRIAM: "",
 
-        TikTok:
-          "",
+        TikTok: "",
 
-        Mirrativ:
-          "",
+        Mirrativ: "",
 
-        YouTube:
-          "",
+        YouTube: "",
 
-        Twitch:
-          ""
+        Twitch: ""
 
+      },
+
+      imageSettings: {
+        ...DEFAULT_IMAGE_SETTINGS
+      },
+
+      background: {
+        ...DEFAULT_BACKGROUND,
+        mode:
+          "auto"
       },
 
       published:
@@ -214,24 +259,28 @@ const DEFAULT_DATA = {
 
       links: {
 
-        X:
-          "",
+        X: "",
 
-        IRIAM:
-          "",
+        IRIAM: "",
 
-        TikTok:
-          "",
+        TikTok: "",
 
-        Mirrativ:
-          "",
+        Mirrativ: "",
 
-        YouTube:
-          "",
+        YouTube: "",
 
-        Twitch:
-          ""
+        Twitch: ""
 
+      },
+
+      imageSettings: {
+        ...DEFAULT_IMAGE_SETTINGS
+      },
+
+      background: {
+        ...DEFAULT_BACKGROUND,
+        mode:
+          "auto"
       },
 
       published:
@@ -278,24 +327,28 @@ const DEFAULT_DATA = {
 
       links: {
 
-        X:
-          "",
+        X: "",
 
-        IRIAM:
-          "",
+        IRIAM: "",
 
-        TikTok:
-          "",
+        TikTok: "",
 
-        Mirrativ:
-          "",
+        Mirrativ: "",
 
-        YouTube:
-          "",
+        YouTube: "",
 
-        Twitch:
-          ""
+        Twitch: ""
 
+      },
+
+      imageSettings: {
+        ...DEFAULT_IMAGE_SETTINGS
+      },
+
+      background: {
+        ...DEFAULT_BACKGROUND,
+        mode:
+          "auto"
       },
 
       published:
@@ -342,24 +395,28 @@ const DEFAULT_DATA = {
 
       links: {
 
-        X:
-          "",
+        X: "",
 
-        IRIAM:
-          "",
+        IRIAM: "",
 
-        TikTok:
-          "",
+        TikTok: "",
 
-        Mirrativ:
-          "",
+        Mirrativ: "",
 
-        YouTube:
-          "",
+        YouTube: "",
 
-        Twitch:
-          ""
+        Twitch: ""
 
+      },
+
+      imageSettings: {
+        ...DEFAULT_IMAGE_SETTINGS
+      },
+
+      background: {
+        ...DEFAULT_BACKGROUND,
+        mode:
+          "auto"
       },
 
       published:
@@ -407,24 +464,28 @@ const DEFAULT_DATA = {
 
       links: {
 
-        X:
-          "",
+        X: "",
 
-        IRIAM:
-          "",
+        IRIAM: "",
 
-        TikTok:
-          "",
+        TikTok: "",
 
-        Mirrativ:
-          "",
+        Mirrativ: "",
 
-        YouTube:
-          "",
+        YouTube: "",
 
-        Twitch:
-          ""
+        Twitch: ""
 
+      },
+
+      imageSettings: {
+        ...DEFAULT_IMAGE_SETTINGS
+      },
+
+      background: {
+        ...DEFAULT_BACKGROUND,
+        mode:
+          "auto"
       },
 
       published:
@@ -432,9 +493,7 @@ const DEFAULT_DATA = {
 
     }
 
-
   ],
-
 
 
   topLiver: {
@@ -458,7 +517,6 @@ const DEFAULT_DATA = {
       true
 
   },
-
 
 
   news: [
@@ -494,9 +552,7 @@ const DEFAULT_DATA = {
   ],
 
 
-
   events: [
-
 
     {
 
@@ -573,17 +629,17 @@ const DEFAULT_DATA = {
 
     }
 
-
   ],
 
 
-
   uploads:
+    [],
+
+
+  backgrounds:
     []
 
-
 };
-
 
 
 let state =
@@ -593,6 +649,13 @@ let state =
 let currentLiverFilter =
   "ALL";
 
+
+let editorTempImage =
+  "";
+
+
+let editorDetectedTransparency =
+  null;
 
 
 /* ============================================================
@@ -621,7 +684,6 @@ const $$ =
     ];
 
 
-
 function clone(value) {
 
   return JSON.parse(
@@ -632,6 +694,136 @@ function clone(value) {
 
 }
 
+
+function normalizeState(raw) {
+
+  const next =
+    raw
+    ||
+    clone(
+      DEFAULT_DATA
+    );
+
+
+  next.talents =
+    Array.isArray(
+      next.talents
+    )
+      ? next.talents
+      : [];
+
+
+  next.news =
+    Array.isArray(
+      next.news
+    )
+      ? next.news
+      : [];
+
+
+  next.events =
+    Array.isArray(
+      next.events
+    )
+      ? next.events
+      : [];
+
+
+  next.uploads =
+    Array.isArray(
+      next.uploads
+    )
+      ? next.uploads
+      : [];
+
+
+  next.backgrounds =
+    Array.isArray(
+      next.backgrounds
+    )
+      ? next.backgrounds
+      : [];
+
+
+  next.topLiver =
+    next.topLiver
+    ||
+    clone(
+      DEFAULT_DATA.topLiver
+    );
+
+
+  next.talents =
+    next.talents.map(
+      talent => ({
+
+        ...talent,
+
+        colorKey:
+          talent.colorKey
+          ||
+          "",
+
+        platforms:
+          Array.isArray(
+            talent.platforms
+          )
+            ? talent.platforms
+            : [],
+
+        links: {
+
+          X: "",
+
+          IRIAM: "",
+
+          TikTok: "",
+
+          Mirrativ: "",
+
+          YouTube: "",
+
+          Twitch: "",
+
+          ...(
+            talent.links
+            ||
+            {}
+          )
+
+        },
+
+        imageSettings: {
+
+          ...DEFAULT_IMAGE_SETTINGS,
+
+          ...(
+            talent.imageSettings
+            ||
+            {}
+          )
+
+        },
+
+        background: {
+
+          ...DEFAULT_BACKGROUND,
+
+          ...(
+            talent.background
+            ||
+            {}
+          )
+
+        }
+
+      })
+    );
+
+
+  return next;
+
+}
 
 
 function loadState() {
@@ -644,28 +836,33 @@ function loadState() {
       );
 
 
-    return saved
+    return normalizeState(
 
-      ? JSON.parse(
-          saved
-        )
+      saved
 
-      : clone(
-          DEFAULT_DATA
-        );
+        ? JSON.parse(
+            saved
+          )
+
+        : clone(
+            DEFAULT_DATA
+          )
+
+    );
 
   }
 
   catch(error) {
 
-    return clone(
-      DEFAULT_DATA
+    return normalizeState(
+      clone(
+        DEFAULT_DATA
+      )
     );
 
   }
 
 }
-
 
 
 function saveState(
@@ -701,7 +898,7 @@ function saveState(
   catch(error) {
 
     alert(
-      "保存容量を超えました。画像サイズを小さくしてください。"
+      "保存容量を超えました。画像サイズを小さくして再度お試しください。"
     );
 
   }
@@ -709,13 +906,11 @@ function saveState(
 }
 
 
-
 function uid(
   prefix = "item"
 ) {
 
   return (
-
     `${prefix}-`
     +
     Date.now()
@@ -725,18 +920,18 @@ function uid(
     Math.random()
       .toString(16)
       .slice(2)
-
   );
 
 }
-
 
 
 function esc(
   value = ""
 ) {
 
-  return String(value)
+  return String(
+    value
+  )
 
     .replaceAll(
       "&",
@@ -766,7 +961,6 @@ function esc(
 }
 
 
-
 function getTalent(id) {
 
   return state.talents.find(
@@ -777,25 +971,241 @@ function getTalent(id) {
 }
 
 
-
-function getTalentColors(
+function getTalentRegisteredColors(
   talent
 ) {
 
   return (
 
+    talent?.colorKey
+
+    &&
+
     TALENT_COLORS[
-      talent?.colorKey
+      talent.colorKey
     ]
 
-    ||
+  )
 
-    TALENT_COLORS.default
+    ? TALENT_COLORS[
+        talent.colorKey
+      ]
 
+    : null;
+
+}
+
+
+function getBackgroundImage(id) {
+
+  return state.backgrounds.find(
+    item =>
+      item.id === id
   );
 
 }
 
+
+function getTalentBackground(
+  talent
+) {
+
+  const bg = {
+
+    ...DEFAULT_BACKGROUND,
+
+    ...(
+      talent?.background
+      ||
+      {}
+    )
+
+  };
+
+
+  const registered =
+    getTalentRegisteredColors(
+      talent
+    );
+
+
+  if(
+    bg.mode ===
+    "image"
+  ) {
+
+    const selected =
+      getBackgroundImage(
+        bg.imageId
+      );
+
+
+    if(
+      selected?.image
+    ) {
+
+      return {
+
+        type:
+          "image",
+
+        value:
+          selected.image
+
+      };
+
+    }
+
+  }
+
+
+  if(
+    bg.mode ===
+    "custom"
+  ) {
+
+    return {
+
+      type:
+        "gradient",
+
+      value:
+        `linear-gradient(
+          145deg,
+          ${bg.main || "#ff9500"},
+          ${bg.sub || "#ffb34d"}
+        )`
+
+    };
+
+  }
+
+
+  if(
+    bg.mode ===
+    "preset"
+  ) {
+
+    const preset =
+      BACKGROUND_PRESETS[
+        bg.preset
+      ]
+      ||
+      BACKGROUND_PRESETS.orange;
+
+
+    return {
+
+      type:
+        "gradient",
+
+      value:
+        `linear-gradient(
+          145deg,
+          ${preset.main},
+          ${preset.sub}
+        )`
+
+    };
+
+  }
+
+
+  if(
+    bg.mode ===
+    "none"
+  ) {
+
+    return {
+
+      type:
+        "gradient",
+
+      value:
+        "#f0f0f0"
+
+    };
+
+  }
+
+
+  if(
+    registered
+  ) {
+
+    return {
+
+      type:
+        "gradient",
+
+      value:
+        `linear-gradient(
+          145deg,
+          ${registered.main},
+          ${registered.sub}
+        )`
+
+    };
+
+  }
+
+
+  const fallbackPreset =
+    BACKGROUND_PRESETS[
+      bg.preset
+    ]
+    ||
+    BACKGROUND_PRESETS.orange;
+
+
+  return {
+
+    type:
+      "gradient",
+
+    value:
+      `linear-gradient(
+        145deg,
+        ${fallbackPreset.main},
+        ${fallbackPreset.sub}
+      )`
+
+  };
+
+}
+
+
+function stageBackgroundStyle(
+  talent
+) {
+
+  const result =
+    getTalentBackground(
+      talent
+    );
+
+
+  if(
+    result.type ===
+    "image"
+  ) {
+
+    return (
+      `background-image:url('${result.value}');`
+      +
+      `background-size:cover;`
+      +
+      `background-position:center;`
+    );
+
+  }
+
+
+  return (
+    `background:${result.value};`
+  );
+
+}
 
 
 function typeLabel(type) {
@@ -808,7 +1218,6 @@ function typeLabel(type) {
     : "REAL LIVER";
 
 }
-
 
 
 function formatDate(date) {
@@ -825,7 +1234,6 @@ function formatDate(date) {
 }
 
 
-
 function badge(
   text,
   extra = ""
@@ -833,18 +1241,155 @@ function badge(
 
   return `
 
-    <span
-      class="tag ${extra}"
-    >
-
+    <span class="tag ${extra}">
       ${esc(text)}
-
     </span>
 
   `;
 
 }
 
+
+/* ============================================================
+   STAGE
+============================================================ */
+
+function stageHtml(
+  talent,
+  imageOverride = null,
+  showGrid = false
+) {
+
+  if(
+    !talent
+  ) {
+
+    return "";
+
+  }
+
+
+  const settings = {
+
+    ...DEFAULT_IMAGE_SETTINGS,
+
+    ...(
+      talent.imageSettings
+      ||
+      {}
+    )
+
+  };
+
+
+  const image =
+
+    imageOverride !== null
+
+      ? imageOverride
+
+      : talent.image;
+
+
+  const isFull =
+    settings.imageMode ===
+    "full";
+
+
+  const background =
+
+    isFull
+
+      ? `
+        <div
+          class="stage-background"
+          style="background:#ececec;"
+        ></div>
+      `
+
+      : `
+        <div
+          class="stage-background"
+          style="${stageBackgroundStyle(talent)}"
+        ></div>
+      `;
+
+
+  const imageHtml =
+
+    image
+
+      ? `
+
+        <img
+          class="
+            stage-image
+            ${
+              isFull
+                ? "full-image"
+                : ""
+            }
+          "
+          src="${image}"
+          alt="${esc(
+            talent.name
+            ||
+            ""
+          )}"
+          style="
+            left:${Number(settings.positionX) || 50}%;
+            top:${Number(settings.positionY) || 50}%;
+            transform:
+              translate(-50%,-50%)
+              scale(${(Number(settings.scale) || 100) / 100});
+          "
+        >
+
+      `
+
+      : `
+
+        <div class="stage-placeholder">
+
+          ${esc(
+            (
+              talent.name
+              ||
+              "?"
+            )
+              .charAt(0)
+            ||
+            "?"
+          )}
+
+        </div>
+
+      `;
+
+
+  return `
+
+    <div class="talent-stage">
+
+      ${background}
+
+      ${imageHtml}
+
+      ${
+        showGrid
+
+          ? `
+            <div class="stage-grid"></div>
+          `
+
+          : ""
+      }
+
+    </div>
+
+  `;
+
+}
 
 
 /* ============================================================
@@ -853,11 +1398,13 @@ function badge(
 
 async function fileToDataURL(
   file,
-  maxSide = 1400,
-  quality = 0.86
+  maxSide = 1800,
+  quality = 0.88
 ) {
 
-  if(!file) {
+  if(
+    !file
+  ) {
 
     return "";
 
@@ -1001,14 +1548,241 @@ async function fileToDataURL(
   );
 
 
-  return canvas.toDataURL(
-    "image/webp",
-    quality
+  const outputType =
+
+    file.type ===
+    "image/png"
+
+      ? "image/png"
+
+      : "image/webp";
+
+
+  return (
+
+    outputType ===
+    "image/png"
+
+      ? canvas.toDataURL(
+          outputType
+        )
+
+      : canvas.toDataURL(
+          outputType,
+          quality
+        )
+
   );
 
 }
 
 
+/* ============================================================
+   TRANSPARENCY
+============================================================ */
+
+async function detectTransparency(
+  file
+) {
+
+  if(
+    !file
+    ||
+    !file.type.startsWith(
+      "image/"
+    )
+  ) {
+
+    return false;
+
+  }
+
+
+  if(
+    file.type ===
+    "image/jpeg"
+
+    ||
+
+    file.type ===
+    "image/jpg"
+  ) {
+
+    return false;
+
+  }
+
+
+  const url =
+    URL.createObjectURL(
+      file
+    );
+
+
+  try {
+
+    const image =
+      await new Promise(
+        (
+          resolve,
+          reject
+        ) => {
+
+          const img =
+            new Image();
+
+
+          img.onload =
+            () =>
+              resolve(
+                img
+              );
+
+
+          img.onerror =
+            reject;
+
+
+          img.src =
+            url;
+
+        }
+      );
+
+
+    const max =
+      220;
+
+
+    const ratio =
+      Math.min(
+
+        1,
+
+        max /
+        Math.max(
+          image.width,
+          image.height
+        )
+
+      );
+
+
+    const canvas =
+      document.createElement(
+        "canvas"
+      );
+
+
+    canvas.width =
+      Math.max(
+
+        1,
+
+        Math.round(
+          image.width
+          *
+          ratio
+        )
+
+      );
+
+
+    canvas.height =
+      Math.max(
+
+        1,
+
+        Math.round(
+          image.height
+          *
+          ratio
+        )
+
+      );
+
+
+    const ctx =
+      canvas.getContext(
+
+        "2d",
+
+        {
+          willReadFrequently:
+            true
+        }
+
+      );
+
+
+    ctx.drawImage(
+
+      image,
+
+      0,
+      0,
+
+      canvas.width,
+      canvas.height
+
+    );
+
+
+    const data =
+      ctx.getImageData(
+
+        0,
+        0,
+
+        canvas.width,
+        canvas.height
+
+      )
+        .data;
+
+
+    for(
+      let i = 3;
+      i < data.length;
+      i += 4
+    ) {
+
+      if(
+        data[i] <
+        250
+      ) {
+
+        return true;
+
+      }
+
+    }
+
+
+    return false;
+
+  }
+
+  catch(error) {
+
+    return false;
+
+  }
+
+  finally {
+
+    URL.revokeObjectURL(
+      url
+    );
+
+  }
+
+}
+
+
+/* ============================================================
+   UPLOAD MEMORY
+============================================================ */
 
 function rememberUpload(
   label,
@@ -1016,7 +1790,9 @@ function rememberUpload(
   usage
 ) {
 
-  if(!image) {
+  if(
+    !image
+  ) {
 
     return;
 
@@ -1052,9 +1828,8 @@ function rememberUpload(
 }
 
 
-
 /* ============================================================
-   LOGIN
+   AUTH
 ============================================================ */
 
 function showLogin() {
@@ -1073,7 +1848,6 @@ function showLogin() {
     );
 
 }
-
 
 
 function showAdmin() {
@@ -1097,29 +1871,19 @@ function showAdmin() {
 }
 
 
-
 function initAuth() {
 
-  if(
-    sessionStorage.getItem(
-      LOGIN_KEY
-    )
-    ===
-    "1"
-  ) {
+  sessionStorage.getItem(
+    LOGIN_KEY
+  )
+  ===
+  "1"
 
-    showAdmin();
+    ? showAdmin()
 
-  }
-
-  else {
-
-    showLogin();
-
-  }
+    : showLogin();
 
 }
-
 
 
 /* ============================================================
@@ -1130,29 +1894,19 @@ function setPanel(name) {
 
   $$(".panel")
     .forEach(
-      panel => {
-
-        panel
-          .classList
-          .remove(
-            "active"
-          );
-
-      }
+      panel =>
+        panel.classList.remove(
+          "active"
+        )
     );
 
 
   $$(".side-link")
     .forEach(
-      button => {
-
-        button
-          .classList
-          .remove(
-            "active"
-          );
-
-      }
+      button =>
+        button.classList.remove(
+          "active"
+        )
     );
 
 
@@ -1209,7 +1963,6 @@ function setPanel(name) {
 }
 
 
-
 /* ============================================================
    MODAL
 ============================================================ */
@@ -1248,7 +2001,6 @@ function openModal(
 }
 
 
-
 function closeModal() {
 
   $("#modal")
@@ -1269,8 +2021,15 @@ function closeModal() {
       "modal-open"
     );
 
-}
 
+  editorTempImage =
+    "";
+
+
+  editorDetectedTransparency =
+    null;
+
+}
 
 
 /* ============================================================
@@ -1286,15 +2045,10 @@ function renderDashboard() {
 
   $("#statPublished")
     .textContent =
-
-      state.talents
-
-        .filter(
-          item =>
-            item.published
-        )
-
-        .length;
+      state.talents.filter(
+        item =>
+          item.published
+      ).length;
 
 
   $("#statNews")
@@ -1309,22 +2063,22 @@ function renderDashboard() {
 
   const top =
     getTalent(
-      state
-        .topLiver
+      state.topLiver
         .talentId
     );
 
 
-  if(!top) {
+  if(
+    !top
+  ) {
 
     $("#dashboardTop")
-      .innerHTML = `
-
-        <div class="empty-state">
-          TOPライバーが未設定です。
-        </div>
-
-      `;
+      .innerHTML =
+        `
+          <div class="empty-state">
+            TOPライバーが未設定です。
+          </div>
+        `;
 
 
     return;
@@ -1332,65 +2086,26 @@ function renderDashboard() {
   }
 
 
-  const colors =
-    getTalentColors(
-      top
-    );
+  const previewTalent = {
 
+    ...top,
 
-  const imageHtml =
+    image:
+      state.topLiver.image
+      ||
+      top.image
 
-    state.topLiver.image
-
-      ? `
-
-        <img
-          src="${state.topLiver.image}"
-          alt=""
-        >
-
-      `
-
-      : top.image
-
-        ? `
-
-          <img
-            src="${top.image}"
-            alt=""
-          >
-
-        `
-
-        : `
-
-          <div class="card-initial">
-            ${esc(
-              top.name
-                .charAt(0)
-            )}
-          </div>
-
-        `;
+  };
 
 
   $("#dashboardTop")
     .innerHTML = `
 
-      <div
-        class="dashboard-top-visual"
+      <div class="dashboard-top-visual">
 
-        style="
-          background:
-          linear-gradient(
-            145deg,
-            ${colors.main},
-            ${colors.sub}
-          );
-        "
-      >
-
-        ${imageHtml}
+        ${stageHtml(
+          previewTalent
+        )}
 
       </div>
 
@@ -1405,8 +2120,7 @@ function renderDashboard() {
         <h3>
 
           ${esc(
-            state
-              .topLiver
+            state.topLiver
               .displayName
             ||
             top.name
@@ -1418,8 +2132,7 @@ function renderDashboard() {
         <p>
 
           ${esc(
-            state
-              .topLiver
+            state.topLiver
               .message
             ||
             top.message
@@ -1447,9 +2160,10 @@ function renderDashboard() {
 
 
           ${
-            top.platforms.includes(
-              "IRIAM"
-            )
+            top.platforms
+              .includes(
+                "IRIAM"
+              )
 
             &&
             top.iriamGeneration
@@ -1469,7 +2183,6 @@ function renderDashboard() {
     `;
 
 }
-
 
 
 /* ============================================================
@@ -1517,14 +2230,12 @@ function matchesLiverFilter(
   }
 
 
-  return talent
-    .platforms
+  return talent.platforms
     .includes(
       filter
     );
 
 }
-
 
 
 function renderLiverFilters() {
@@ -1590,12 +2301,9 @@ function renderLiverFilters() {
                     : ""
                 }
               "
-
               data-liver-filter="${value}"
             >
-
               ${label}
-
             </button>
 
           `
@@ -1604,7 +2312,6 @@ function renderLiverFilters() {
         .join("");
 
 }
-
 
 
 /* ============================================================
@@ -1634,233 +2341,169 @@ function renderLivers() {
         ? list
 
             .map(
-              talent => {
+              talent => `
 
-                const colors =
-                  getTalentColors(
-                    talent
-                  );
+                <article
+                  class="
+                    liver-card
+                    ${
+                      talent.published
+                        ? ""
+                        : "is-hidden"
+                    }
+                  "
+                >
 
+                  <div class="liver-card-visual">
 
-                return `
+                    ${stageHtml(
+                      talent
+                    )}
 
-                  <article
-                    class="
-                      liver-card
-                      ${
-                        talent.published
-                          ? ""
-                          : "is-hidden"
-                      }
-                    "
-                  >
+                    <span class="type-pill">
 
+                      ${typeLabel(
+                        talent.type
+                      )}
 
-                    <div
-                      class="liver-card-visual"
+                    </span>
 
-                      style="
-                        background:
-                        linear-gradient(
-                          145deg,
-                          ${colors.main},
-                          ${colors.sub}
-                        );
+                    <span
+                      class="
+                        publish-dot
+                        ${
+                          talent.published
+                            ? "on"
+                            : "off"
+                        }
                       "
                     >
 
+                      ${
+                        talent.published
+                          ? "公開"
+                          : "非公開"
+                      }
+
+                    </span>
+
+                  </div>
+
+
+                  <div class="liver-card-body">
+
+                    <h3>
+
+                      ${esc(
+                        talent.name
+                      )}
+
+                    </h3>
+
+                    <small>
+
+                      ${esc(
+                        talent.reading
+                      )}
+
+                    </small>
+
+                    <p>
+
+                      ${esc(
+                        talent.message
+                        ||
+                        talent.bio
+                        ||
+                        ""
+                      )}
+
+                    </p>
+
+
+                    <div class="tag-row">
 
                       ${
-                        talent.image
+                        talent.platforms
+                          .includes(
+                            "IRIAM"
+                          )
 
-                          ? `
+                        &&
+                        talent.iriamGeneration
 
-                            <img
-                              src="${talent.image}"
-                              alt="${esc(
-                                talent.name
-                              )}"
-                            >
+                          ? badge(
+                              `IRIAM ${talent.iriamGeneration}`,
+                              "orange"
+                            )
 
-                          `
-
-                          : `
-
-                            <div class="card-initial">
-
-                              ${esc(
-                                talent.name
-                                  .charAt(0)
-                              )}
-
-                            </div>
-
-                          `
+                          : ""
                       }
 
 
-                      <span class="type-pill">
+                      ${
+                        talent.platforms
 
-                        ${typeLabel(
-                          talent.type
-                        )}
+                          .map(
+                            platform =>
+                              badge(
+                                platform
+                              )
+                          )
 
-                      </span>
+                          .join("")
+                      }
+
+                    </div>
 
 
-                      <span
-                        class="
-                          publish-dot
-                          ${
-                            talent.published
-                              ? "on"
-                              : "off"
-                          }
-                        "
+                    <div class="card-actions">
+
+                      <button
+                        class="ghost-button"
+                        data-edit-liver="${talent.id}"
+                      >
+                        EDIT
+                      </button>
+
+                      <button
+                        class="ghost-button"
+                        data-toggle-liver="${talent.id}"
                       >
 
                         ${
                           talent.published
-                            ? "公開"
-                            : "非公開"
+                            ? "HIDE"
+                            : "SHOW"
                         }
 
-                      </span>
+                      </button>
 
+                      <button
+                        class="danger-button"
+                        data-delete-liver="${talent.id}"
+                      >
+                        DELETE
+                      </button>
 
                     </div>
 
+                  </div>
 
+                </article>
 
-                    <div class="liver-card-body">
-
-
-                      <h3>
-                        ${esc(
-                          talent.name
-                        )}
-                      </h3>
-
-
-                      <small>
-
-                        ${esc(
-                          talent.reading
-                        )}
-
-                      </small>
-
-
-                      <p>
-
-                        ${esc(
-                          talent.message
-                          ||
-                          talent.bio
-                          ||
-                          ""
-                        )}
-
-                      </p>
-
-
-                      <div class="tag-row">
-
-
-                        ${
-                          talent.platforms
-                            .includes(
-                              "IRIAM"
-                            )
-
-                          &&
-                          talent.iriamGeneration
-
-                            ? badge(
-                                `IRIAM ${talent.iriamGeneration}`,
-                                "orange"
-                              )
-
-                            : ""
-                        }
-
-
-                        ${
-                          talent.platforms
-
-                            .map(
-                              platform =>
-                                badge(
-                                  platform
-                                )
-                            )
-
-                            .join("")
-                        }
-
-
-                      </div>
-
-
-
-                      <div class="card-actions">
-
-
-                        <button
-                          class="ghost-button"
-                          data-edit-liver="${talent.id}"
-                        >
-                          EDIT
-                        </button>
-
-
-                        <button
-                          class="ghost-button"
-                          data-toggle-liver="${talent.id}"
-                        >
-
-                          ${
-                            talent.published
-                              ? "HIDE"
-                              : "SHOW"
-                          }
-
-                        </button>
-
-
-                        <button
-                          class="danger-button"
-                          data-delete-liver="${talent.id}"
-                        >
-                          DELETE
-                        </button>
-
-
-                      </div>
-
-
-                    </div>
-
-
-                  </article>
-
-                `;
-
-              }
+              `
             )
 
             .join("")
 
         : `
-
           <div class="empty-state">
             該当するライバーはいません。
           </div>
-
         `;
 
 }
-
 
 
 /* ============================================================
@@ -1873,29 +2516,33 @@ function renderTopPanel() {
     state.topLiver;
 
 
-  const talentOptions =
+  const talent =
+    getTalent(
+      top.talentId
+    );
+
+
+  const options =
     state.talents
 
       .map(
-        talent => `
+        item => `
 
           <option
-            value="${talent.id}"
+            value="${item.id}"
 
             ${
-              top.talentId ===
-              talent.id
+              item.id ===
+              top.talentId
 
                 ? "selected"
 
                 : ""
             }
           >
-
             ${esc(
-              talent.name
+              item.name
             )}
-
           </option>
 
         `
@@ -1904,21 +2551,26 @@ function renderTopPanel() {
       .join("");
 
 
-  const talent =
-    getTalent(
-      top.talentId
-    );
+  const previewTalent =
 
+    talent
 
-  const colors =
-    getTalentColors(
-      talent
-    );
+      ? {
+
+          ...talent,
+
+          image:
+            top.image
+            ||
+            talent.image
+
+        }
+
+      : null;
 
 
   $("#topPanelContent")
     .innerHTML = `
-
 
       <div class="two-pane">
 
@@ -1928,9 +2580,7 @@ function renderTopPanel() {
           class="editor-card form-grid"
         >
 
-
           <div class="editor-head">
-
 
             <div>
 
@@ -1950,7 +2600,6 @@ function renderTopPanel() {
               <input
                 id="topPublished"
                 type="checkbox"
-
                 ${
                   top.published
                     ? "checked"
@@ -1963,7 +2612,6 @@ function renderTopPanel() {
               </span>
 
             </label>
-
 
           </div>
 
@@ -1978,9 +2626,7 @@ function renderTopPanel() {
               id="topTalentId"
               required
             >
-
-              ${talentOptions}
-
+              ${options}
             </select>
 
           </label>
@@ -1994,14 +2640,14 @@ function renderTopPanel() {
 
             <input
               id="topDisplayName"
-
               maxlength="40"
-
-              value="${esc(
-                top.displayName
-                ||
-                ""
-              )}"
+              value="${
+                esc(
+                  top.displayName
+                  ||
+                  ""
+                )
+              }"
             >
 
           </label>
@@ -2015,14 +2661,14 @@ function renderTopPanel() {
 
             <input
               id="topMessage"
-
               maxlength="40"
-
-              value="${esc(
-                top.message
-                ||
-                ""
-              )}"
+              value="${
+                esc(
+                  top.message
+                  ||
+                  ""
+                )
+              }"
             >
 
           </label>
@@ -2036,16 +2682,15 @@ function renderTopPanel() {
 
             <input
               id="topLiveUrl"
-
               type="url"
-
               placeholder="https://"
-
-              value="${esc(
-                top.liveUrl
-                ||
-                ""
-              )}"
+              value="${
+                esc(
+                  top.liveUrl
+                  ||
+                  ""
+                )
+              }"
             >
 
           </label>
@@ -2059,14 +2704,12 @@ function renderTopPanel() {
 
             <input
               id="topImageInput"
-
               type="file"
-
               accept="image/*"
             >
 
             <small class="help">
-              未設定の場合はプロフィール画像を使用します。
+              未設定の場合はプロフィール画像を使用します。背景・表示位置は選択したライバーの個別設定を使用します。
             </small>
 
           </label>
@@ -2081,24 +2724,17 @@ function renderTopPanel() {
               SAVE TOP LIVER ✦
             </button>
 
-
             ${
               top.image
 
                 ? `
-
                   <button
                     id="removeTopImage"
-
                     class="ghost-button"
-
                     type="button"
                   >
-
                     画像を解除
-
                   </button>
-
                 `
 
                 : ""
@@ -2106,82 +2742,35 @@ function renderTopPanel() {
 
           </div>
 
-
         </form>
 
 
-
         <div class="preview-card">
-
 
           <span class="mini-label">
             PREVIEW
           </span>
 
-
-          <div
-            class="top-preview-visual"
-
-            style="
-              background:
-              linear-gradient(
-                145deg,
-                ${colors.main},
-                ${colors.sub}
-              );
-            "
-          >
-
+          <div class="top-preview-visual">
 
             ${
-              top.image
+              previewTalent
 
-                ? `
+                ? stageHtml(
+                    previewTalent
+                  )
 
-                  <img
-                    src="${top.image}"
-                    alt=""
-                  >
-
+                : `
+                  <div class="empty-state">
+                    未設定
+                  </div>
                 `
-
-                : talent?.image
-
-                  ? `
-
-                    <img
-                      src="${talent.image}"
-                      alt=""
-                    >
-
-                  `
-
-                  : `
-
-                    <div class="card-initial">
-
-                      ${
-                        talent
-
-                          ? esc(
-                              talent.name
-                                .charAt(0)
-                            )
-
-                          : "?"
-                      }
-
-                    </div>
-
-                  `
             }
-
 
           </div>
 
 
           <div class="top-preview-copy">
-
 
             <div class="tag-row">
 
@@ -2230,12 +2819,9 @@ function renderTopPanel() {
 
             </p>
 
-
           </div>
 
-
         </div>
-
 
       </div>
 
@@ -2265,7 +2851,9 @@ function renderTopPanel() {
             event.target.value;
 
 
-        if(selected) {
+        if(
+          selected
+        ) {
 
           state.topLiver
             .displayName =
@@ -2307,7 +2895,6 @@ function renderTopPanel() {
 }
 
 
-
 async function saveTopForm(
   event
 ) {
@@ -2321,12 +2908,13 @@ async function saveTopForm(
 
 
   let image =
-    state
-      .topLiver
+    state.topLiver
       .image;
 
 
-  if(file) {
+  if(
+    file
+  ) {
 
     image =
       await fileToDataURL(
@@ -2384,7 +2972,6 @@ async function saveTopForm(
 }
 
 
-
 /* ============================================================
    NEWS
 ============================================================ */
@@ -2401,13 +2988,11 @@ function renderNews() {
           a,
           b
         ) =>
-
           (
             b.date
             ||
             ""
           )
-
             .localeCompare(
               a.date
               ||
@@ -2428,28 +3013,19 @@ function renderNews() {
 
                 <article class="list-card">
 
-
                   <div class="list-thumb">
 
                     ${
                       item.image
 
                         ? `
-
                           <img
                             src="${item.image}"
                             alt=""
                           >
-
                         `
 
-                        : `
-
-                          <span>
-                            N
-                          </span>
-
-                        `
+                        : "N"
                     }
 
                   </div>
@@ -2457,41 +3033,48 @@ function renderNews() {
 
                   <div class="list-main">
 
-
                     <div class="tag-row">
 
-                      ${badge(
-                        item.category
-                        ||
-                        "NEWS",
-                        "orange"
-                      )}
-
-                      ${badge(
-                        formatDate(
-                          item.date
+                      ${
+                        badge(
+                          item.category
+                          ||
+                          "NEWS",
+                          "orange"
                         )
-                      )}
+                      }
 
-                      ${badge(
+                      ${
+                        badge(
+                          formatDate(
+                            item.date
+                          )
+                        )
+                      }
 
-                        item.published
-                          ? "公開"
-                          : "非公開",
+                      ${
+                        badge(
 
-                        item.published
-                          ? "green"
-                          : "gray"
+                          item.published
+                            ? "公開"
+                            : "非公開",
 
-                      )}
+                          item.published
+                            ? "green"
+                            : "gray"
+
+                        )
+                      }
 
                     </div>
 
 
                     <h3>
+
                       ${esc(
                         item.title
                       )}
+
                     </h3>
 
 
@@ -2505,12 +3088,10 @@ function renderNews() {
 
                     </p>
 
-
                   </div>
 
 
                   <div class="list-actions">
-
 
                     <button
                       class="ghost-button"
@@ -2518,7 +3099,6 @@ function renderNews() {
                     >
                       EDIT
                     </button>
-
 
                     <button
                       class="ghost-button"
@@ -2533,7 +3113,6 @@ function renderNews() {
 
                     </button>
 
-
                     <button
                       class="danger-button"
                       data-delete-news="${item.id}"
@@ -2541,9 +3120,7 @@ function renderNews() {
                       DELETE
                     </button>
 
-
                   </div>
-
 
                 </article>
 
@@ -2553,22 +3130,21 @@ function renderNews() {
             .join("")
 
         : `
-
           <div class="empty-state">
             NEWSはまだありません。
           </div>
-
         `;
 
 }
 
 
-
 /* ============================================================
-   EVENT
+   EVENTS
 ============================================================ */
 
-function renderEvents(type) {
+function renderEvents(
+  type
+) {
 
   const target =
 
@@ -2594,13 +3170,11 @@ function renderEvents(type) {
           a,
           b
         ) =>
-
           (
             b.startDate
             ||
             ""
           )
-
             .localeCompare(
               a.startDate
               ||
@@ -2620,28 +3194,19 @@ function renderEvents(type) {
 
               <article class="list-card">
 
-
                 <div class="list-thumb event-thumb">
 
                   ${
                     item.image
 
                       ? `
-
                         <img
                           src="${item.image}"
                           alt=""
                         >
-
                       `
 
-                      : `
-
-                        <span>
-                          E
-                        </span>
-
-                      `
+                      : "E"
                   }
 
                 </div>
@@ -2649,60 +3214,63 @@ function renderEvents(type) {
 
                 <div class="list-main">
 
-
                   <div class="tag-row">
 
+                    ${
+                      badge(
 
-                    ${badge(
+                        type ===
+                        "office"
 
-                      type ===
-                      "office"
+                          ? "OFFICE"
 
-                        ? "OFFICE"
+                          : (
+                              item.platform
+                              ||
+                              "PF"
+                            ),
 
-                        : (
-                            item.platform
-                            ||
-                            "PF"
-                          ),
+                        type ===
+                        "office"
 
-                      type ===
-                      "office"
+                          ? "orange"
 
-                        ? "orange"
+                          : ""
 
-                        : ""
+                      )
+                    }
 
-                    )}
+                    ${
+                      badge(
+                        item.status
+                        ||
+                        "開催予定"
+                      )
+                    }
 
+                    ${
+                      badge(
 
-                    ${badge(
-                      item.status
-                      ||
-                      "開催予定"
-                    )}
+                        item.published
+                          ? "公開"
+                          : "非公開",
 
+                        item.published
+                          ? "green"
+                          : "gray"
 
-                    ${badge(
-
-                      item.published
-                        ? "公開"
-                        : "非公開",
-
-                      item.published
-                        ? "green"
-                        : "gray"
-
-                    )}
-
+                      )
+                    }
 
                   </div>
 
 
                   <h3>
+
                     ${esc(
                       item.title
                     )}
+
                   </h3>
 
 
@@ -2735,12 +3303,10 @@ function renderEvents(type) {
 
                   </p>
 
-
                 </div>
 
 
                 <div class="list-actions">
-
 
                   <button
                     class="ghost-button"
@@ -2748,7 +3314,6 @@ function renderEvents(type) {
                   >
                     EDIT
                   </button>
-
 
                   <button
                     class="ghost-button"
@@ -2763,7 +3328,6 @@ function renderEvents(type) {
 
                   </button>
 
-
                   <button
                     class="danger-button"
                     data-delete-event="${item.id}"
@@ -2771,9 +3335,7 @@ function renderEvents(type) {
                     DELETE
                   </button>
 
-
                 </div>
-
 
               </article>
 
@@ -2783,15 +3345,85 @@ function renderEvents(type) {
           .join("")
 
       : `
-
         <div class="empty-state">
           イベントはまだありません。
         </div>
-
       `;
 
 }
 
+
+/* ============================================================
+   BACKGROUND LIBRARY
+============================================================ */
+
+function renderBackgroundLibrary() {
+
+  $("#backgroundLibrary")
+    .innerHTML =
+
+      state.backgrounds.length
+
+        ? state.backgrounds
+
+            .map(
+              item => `
+
+                <article class="background-card">
+
+                  <div class="background-card-visual">
+
+                    <img
+                      src="${item.image}"
+                      alt=""
+                    >
+
+                  </div>
+
+
+                  <div class="background-card-copy">
+
+                    <span>
+                      BACKGROUND
+                    </span>
+
+                    <strong>
+
+                      ${esc(
+                        item.name
+                      )}
+
+                    </strong>
+
+
+                    <div class="background-card-actions">
+
+                      <button
+                        class="danger-button"
+                        data-delete-background="${item.id}"
+                      >
+                        DELETE
+                      </button>
+
+                    </div>
+
+                  </div>
+
+                </article>
+
+              `
+            )
+
+            .join("")
+
+        : `
+          <div class="empty-state">
+            背景画像はまだありません。<br>
+            「＋ ADD BACKGROUND」から追加できます。
+          </div>
+        `;
+
+}
 
 
 /* ============================================================
@@ -2808,7 +3440,9 @@ function renderImages() {
     .forEach(
       talent => {
 
-        if(talent.image) {
+        if(
+          talent.image
+        ) {
 
           derived.push({
 
@@ -2853,7 +3487,9 @@ function renderImages() {
     .forEach(
       item => {
 
-        if(item.image) {
+        if(
+          item.image
+        ) {
 
           derived.push({
 
@@ -2878,7 +3514,9 @@ function renderImages() {
     .forEach(
       item => {
 
-        if(item.image) {
+        if(
+          item.image
+        ) {
 
           derived.push({
 
@@ -2902,6 +3540,7 @@ function renderImages() {
   const uploads = [
 
     ...state.uploads,
+
     ...derived
 
   ];
@@ -2921,7 +3560,6 @@ function renderImages() {
               ) => `
 
                 <article class="image-card">
-
 
                   <div class="image-card-visual">
 
@@ -2957,7 +3595,6 @@ function renderImages() {
 
                   </div>
 
-
                 </article>
 
               `
@@ -2966,15 +3603,12 @@ function renderImages() {
             .join("")
 
         : `
-
           <div class="empty-state">
             アップロード画像はまだありません。
           </div>
-
         `;
 
 }
-
 
 
 /* ============================================================
@@ -2999,10 +3633,11 @@ function renderAll() {
     "platform"
   );
 
+  renderBackgroundLibrary();
+
   renderImages();
 
 }
-
 
 
 /* ============================================================
@@ -3016,9 +3651,13 @@ function platformCheckboxes(
   return [
 
     "IRIAM",
+
     "TikTok",
+
     "Mirrativ",
+
     "YouTube",
+
     "Twitch"
 
   ]
@@ -3030,18 +3669,13 @@ function platformCheckboxes(
 
           <input
             type="checkbox"
-
             name="platforms"
-
             value="${platform}"
-
             ${
               selected.includes(
                 platform
               )
-
                 ? "checked"
-
                 : ""
             }
           >
@@ -3059,6 +3693,462 @@ function platformCheckboxes(
 
 }
 
+
+/* ============================================================
+   PRESET
+============================================================ */
+
+function presetCards(
+  currentPreset
+) {
+
+  return Object.entries(
+    BACKGROUND_PRESETS
+  )
+
+    .map(
+      (
+        [
+          key,
+          preset
+        ]
+      ) => `
+
+        <button
+          type="button"
+          class="
+            preset-card
+            ${
+              currentPreset ===
+              key
+
+                ? "active"
+
+                : ""
+            }
+          "
+          data-preset-key="${key}"
+        >
+
+          <div
+            class="preset-swatch"
+            style="
+              background:
+              linear-gradient(
+                145deg,
+                ${preset.main},
+                ${preset.sub}
+              );
+            "
+          ></div>
+
+          <span>
+            ${preset.label}
+          </span>
+
+        </button>
+
+      `
+    )
+
+    .join("");
+
+}
+
+
+/* ============================================================
+   BACKGROUND IMAGE CHOICE
+============================================================ */
+
+function backgroundImageChoices(
+  currentId
+) {
+
+  if(
+    !state.backgrounds.length
+  ) {
+
+    return `
+      <div class="empty-state">
+        背景画像がありません。IMAGEページから追加してください。
+      </div>
+    `;
+
+  }
+
+
+  return state.backgrounds
+
+    .map(
+      item => `
+
+        <button
+          type="button"
+          class="
+            background-choice
+            ${
+              currentId ===
+              item.id
+
+                ? "active"
+
+                : ""
+            }
+          "
+          data-background-image-id="${item.id}"
+        >
+
+          <div
+            class="background-choice-thumb"
+            style="
+              background-image:
+              url('${item.image}')
+            "
+          ></div>
+
+          <span>
+            ${esc(
+              item.name
+            )}
+          </span>
+
+        </button>
+
+      `
+    )
+
+    .join("");
+
+}
+
+
+/* ============================================================
+   EDITOR SNAPSHOT
+============================================================ */
+
+function editorTalentSnapshot(
+  current
+) {
+
+  return {
+
+    ...current,
+
+    name:
+      $("#liverName")
+        ?.value
+        ?.trim()
+
+      ||
+      current.name
+
+      ||
+      "PREVIEW",
+
+    image:
+      editorTempImage
+      ||
+      current.image
+      ||
+      "",
+
+    imageSettings: {
+
+      scale:
+        Number(
+          $("#imageScale")
+            ?.value
+
+          ||
+          current.imageSettings
+            ?.scale
+
+          ||
+          100
+        ),
+
+      positionX:
+        Number(
+          $("#imagePositionX")
+            ?.value
+
+          ||
+          current.imageSettings
+            ?.positionX
+
+          ||
+          50
+        ),
+
+      positionY:
+        Number(
+          $("#imagePositionY")
+            ?.value
+
+          ||
+          current.imageSettings
+            ?.positionY
+
+          ||
+          50
+        ),
+
+      imageMode:
+        $("#imageMode")
+          ?.value
+
+        ||
+        current.imageSettings
+          ?.imageMode
+
+        ||
+        "transparent"
+
+    },
+
+    background: {
+
+      mode:
+        $(
+          "input[name='backgroundMode']:checked"
+        )
+          ?.value
+
+        ||
+        current.background
+          ?.mode
+
+        ||
+        "auto",
+
+      main:
+        $("#customColorMain")
+          ?.value
+
+        ||
+        current.background
+          ?.main
+
+        ||
+        "#ff9500",
+
+      sub:
+        $("#customColorSub")
+          ?.value
+
+        ||
+        current.background
+          ?.sub
+
+        ||
+        "#ffb34d",
+
+      preset:
+        $(
+          "[data-preset-key].active"
+        )
+          ?.dataset
+          .presetKey
+
+        ||
+        current.background
+          ?.preset
+
+        ||
+        "orange",
+
+      imageId:
+        $(
+          "[data-background-image-id].active"
+        )
+          ?.dataset
+          .backgroundImageId
+
+        ||
+        current.background
+          ?.imageId
+
+        ||
+        ""
+
+    }
+
+  };
+
+}
+
+
+/* ============================================================
+   EDITOR PREVIEW
+============================================================ */
+
+function refreshLiverEditorPreview(
+  current
+) {
+
+  const preview =
+    $("#liverLivePreview");
+
+
+  if(
+    !preview
+  ) {
+
+    return;
+
+  }
+
+
+  const snapshot =
+    editorTalentSnapshot(
+      current
+    );
+
+
+  preview.innerHTML =
+    stageHtml(
+
+      snapshot,
+
+      snapshot.image,
+
+      true
+
+    );
+
+
+  const scale =
+    Number(
+      $("#imageScale")
+        ?.value
+      ||
+      100
+    );
+
+
+  const x =
+    Number(
+      $("#imagePositionX")
+        ?.value
+      ||
+      50
+    );
+
+
+  const y =
+    Number(
+      $("#imagePositionY")
+        ?.value
+      ||
+      50
+    );
+
+
+  if(
+    $("#imageScaleOutput")
+  ) {
+
+    $("#imageScaleOutput")
+      .textContent =
+        `${scale}%`;
+
+  }
+
+
+  if(
+    $("#imagePositionXOutput")
+  ) {
+
+    $("#imagePositionXOutput")
+      .textContent =
+        `${x}%`;
+
+  }
+
+
+  if(
+    $("#imagePositionYOutput")
+  ) {
+
+    $("#imagePositionYOutput")
+      .textContent =
+        `${y}%`;
+
+  }
+
+
+  const settingsBox =
+    $("#backgroundSettingsBox");
+
+
+  if(
+    settingsBox
+  ) {
+
+    settingsBox
+      .classList
+      .toggle(
+
+        "is-disabled",
+
+        snapshot
+          .imageSettings
+          .imageMode ===
+          "full"
+
+      );
+
+  }
+
+
+  refreshBackgroundOptionVisibility();
+
+}
+
+
+/* ============================================================
+   BACKGROUND OPTION VISIBILITY
+============================================================ */
+
+function refreshBackgroundOptionVisibility() {
+
+  const mode =
+    $(
+      "input[name='backgroundMode']:checked"
+    )
+      ?.value
+
+    ||
+    "auto";
+
+
+  $("#customColorArea")
+    ?.classList
+    .toggle(
+      "hidden",
+      mode !==
+      "custom"
+    );
+
+
+  $("#presetArea")
+    ?.classList
+    .toggle(
+      "hidden",
+      mode !==
+      "preset"
+    );
+
+
+  $("#backgroundImageArea")
+    ?.classList
+    .toggle(
+      "hidden",
+      mode !==
+      "image"
+    );
+
+}
 
 
 /* ============================================================
@@ -3084,66 +4174,120 @@ function openLiverEditor(
 
     talent
 
+      ? clone(
+          talent
+        )
+
+      : {
+
+          id:
+            "",
+
+          colorKey:
+            "",
+
+          name:
+            "",
+
+          reading:
+            "",
+
+          birthday:
+            "",
+
+          type:
+            "V",
+
+          platforms:
+            [],
+
+          iriamGeneration:
+            "",
+
+          message:
+            "",
+
+          bio:
+            "",
+
+          image:
+            "",
+
+          links: {
+
+            X: "",
+
+            IRIAM: "",
+
+            TikTok: "",
+
+            Mirrativ: "",
+
+            YouTube: "",
+
+            Twitch: ""
+
+          },
+
+          imageSettings: {
+            ...DEFAULT_IMAGE_SETTINGS
+          },
+
+          background: {
+
+            ...DEFAULT_BACKGROUND,
+
+            mode:
+              "preset"
+
+          },
+
+          published:
+            true
+
+        };
+
+
+  current.imageSettings = {
+
+    ...DEFAULT_IMAGE_SETTINGS,
+
+    ...(
+      current.imageSettings
+      ||
+      {}
+    )
+
+  };
+
+
+  current.background = {
+
+    ...DEFAULT_BACKGROUND,
+
+    ...(
+      current.background
+      ||
+      {}
+    )
+
+  };
+
+
+  editorTempImage =
+    current.image
     ||
+    "";
 
-    {
 
-      id:
-        "",
+  editorDetectedTransparency =
+    null;
 
-      name:
-        "",
 
-      reading:
-        "",
-
-      birthday:
-        "",
-
-      type:
-        "V",
-
-      platforms:
-        [],
-
-      iriamGeneration:
-        "",
-
-      message:
-        "",
-
-      bio:
-        "",
-
-      image:
-        "",
-
-      links: {
-
-        X:
-          "",
-
-        IRIAM:
-          "",
-
-        TikTok:
-          "",
-
-        Mirrativ:
-          "",
-
-        YouTube:
-          "",
-
-        Twitch:
-          ""
-
-      },
-
-      published:
-        true
-
-    };
+  const registered =
+    getTalentRegisteredColors(
+      current
+    );
 
 
   openModal(
@@ -3173,14 +4317,14 @@ function openLiverEditor(
         class="form-grid two-col"
       >
 
-
         <input
           id="liverId"
           type="hidden"
-
-          value="${esc(
-            current.id
-          )}"
+          value="${
+            esc(
+              current.id
+            )
+          }"
         >
 
 
@@ -3192,14 +4336,13 @@ function openLiverEditor(
 
           <input
             id="liverName"
-
             required
-
             maxlength="50"
-
-            value="${esc(
-              current.name
-            )}"
+            value="${
+              esc(
+                current.name
+              )
+            }"
           >
 
         </label>
@@ -3213,12 +4356,12 @@ function openLiverEditor(
 
           <input
             id="liverReading"
-
             maxlength="50"
-
-            value="${esc(
-              current.reading
-            )}"
+            value="${
+              esc(
+                current.reading
+              )
+            }"
           >
 
         </label>
@@ -3232,14 +4375,13 @@ function openLiverEditor(
 
           <input
             id="liverBirthday"
-
             placeholder="09.21"
-
             maxlength="10"
-
-            value="${esc(
-              current.birthday
-            )}"
+            value="${
+              esc(
+                current.birthday
+              )
+            }"
           >
 
         </label>
@@ -3253,10 +4395,8 @@ function openLiverEditor(
 
           <select id="liverType">
 
-
             <option
               value="V"
-
               ${
                 current.type ===
                 "V"
@@ -3266,15 +4406,11 @@ function openLiverEditor(
                   : ""
               }
             >
-
               Vクリエイター
-
             </option>
-
 
             <option
               value="REAL"
-
               ${
                 current.type ===
                 "REAL"
@@ -3284,11 +4420,8 @@ function openLiverEditor(
                   : ""
               }
             >
-
               リアルライバー
-
             </option>
-
 
           </select>
 
@@ -3303,9 +4436,11 @@ function openLiverEditor(
 
           <div class="check-grid">
 
-            ${platformCheckboxes(
-              current.platforms
-            )}
+            ${
+              platformCheckboxes(
+                current.platforms
+              )
+            }
 
           </div>
 
@@ -3314,7 +4449,6 @@ function openLiverEditor(
 
         <label
           id="iriamGenerationField"
-
           class="
             full-span
             ${
@@ -3336,12 +4470,12 @@ function openLiverEditor(
 
           <input
             id="liverIriamGeneration"
-
             placeholder="例：1期生"
-
-            value="${esc(
-              current.iriamGeneration
-            )}"
+            value="${
+              esc(
+                current.iriamGeneration
+              )
+            }"
           >
 
         </label>
@@ -3355,12 +4489,12 @@ function openLiverEditor(
 
           <input
             id="liverMessage"
-
             maxlength="20"
-
-            value="${esc(
-              current.message
-            )}"
+            value="${
+              esc(
+                current.message
+              )
+            }"
           >
 
         </label>
@@ -3375,71 +4509,620 @@ function openLiverEditor(
           <textarea
             id="liverBio"
             rows="5"
-          >${esc(
-            current.bio
-          )}</textarea>
+          >${
+            esc(
+              current.bio
+            )
+          }</textarea>
 
         </label>
 
 
-        <label class="full-span">
+        <div class="section-divider full-span">
 
           <span>
-            プロフィール画像
+            PROFILE IMAGE / DISPLAY
           </span>
 
-          <input
-            id="liverImageInput"
-
-            type="file"
-
-            accept="image/*"
-          >
-
-          <small class="help">
-            背景カラーは管理画面から変更しません。
-          </small>
-
-        </label>
+        </div>
 
 
-        ${
-          current.image
+        <div class="image-editor-layout full-span">
 
-            ? `
 
-              <div
-                class="current-image full-span"
+          <div class="live-preview-card">
+
+            <span class="mini-label">
+              LIVE PREVIEW
+            </span>
+
+            <h4>
+              画像表示プレビュー
+            </h4>
+
+            <div
+              id="liverLivePreview"
+              class="profile-preview-stage"
+            ></div>
+
+
+            <div class="preview-meta">
+
+              <small>
+                実際のカードと同じ比率で確認
+              </small>
+
+              <span
+                id="transparencyBadge"
+                class="tag gray"
+              >
+                未判定
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="form-grid">
+
+
+            <label>
+
+              <span>
+                プロフィール画像
+              </span>
+
+              <input
+                id="liverImageInput"
+                type="file"
+                accept="image/*"
               >
 
-                <img
-                  src="${current.image}"
-                  alt=""
+              <small class="help">
+                PNG / WebPの透過はアップロード時に自動判定します。手動変更も可能です。
+              </small>
+
+            </label>
+
+
+            <div class="image-mode-box">
+
+              <label>
+
+                <span>
+                  画像の扱い
+                </span>
+
+                <select id="imageMode">
+
+                  <option
+                    value="transparent"
+                    ${
+                      current
+                        .imageSettings
+                        .imageMode ===
+                      "transparent"
+
+                        ? "selected"
+
+                        : ""
+                    }
+                  >
+                    透過立ち絵として扱う
+                  </option>
+
+                  <option
+                    value="full"
+                    ${
+                      current
+                        .imageSettings
+                        .imageMode ===
+                      "full"
+
+                        ? "selected"
+
+                        : ""
+                    }
+                  >
+                    背景込み画像として扱う
+                  </option>
+
+                </select>
+
+              </label>
+
+            </div>
+
+
+            <div class="crop-controls">
+
+
+              <div class="range-row">
+
+                <strong>
+                  拡大率
+                </strong>
+
+                <input
+                  id="imageScale"
+                  type="range"
+                  min="60"
+                  max="220"
+                  step="1"
+                  value="${
+                    Number(
+                      current
+                        .imageSettings
+                        .scale
+                    )
+                    ||
+                    100
+                  }"
                 >
 
-                <button
-                  id="removeLiverImage"
+                <output id="imageScaleOutput">
 
-                  type="button"
+                  ${
+                    Number(
+                      current
+                        .imageSettings
+                        .scale
+                    )
+                    ||
+                    100
+                  }%
 
-                  class="ghost-button"
-                >
-
-                  画像を解除
-
-                </button>
+                </output>
 
               </div>
 
-            `
 
-            : ""
-        }
+              <div class="range-row">
+
+                <strong>
+                  左右位置
+                </strong>
+
+                <input
+                  id="imagePositionX"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="${
+                    Number(
+                      current
+                        .imageSettings
+                        .positionX
+                    )
+                    ||
+                    50
+                  }"
+                >
+
+                <output id="imagePositionXOutput">
+
+                  ${
+                    Number(
+                      current
+                        .imageSettings
+                        .positionX
+                    )
+                    ||
+                    50
+                  }%
+
+                </output>
+
+              </div>
 
 
-        <div
-          class="section-divider full-span"
-        >
+              <div class="range-row">
+
+                <strong>
+                  上下位置
+                </strong>
+
+                <input
+                  id="imagePositionY"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="${
+                    Number(
+                      current
+                        .imageSettings
+                        .positionY
+                    )
+                    ||
+                    50
+                  }"
+                >
+
+                <output id="imagePositionYOutput">
+
+                  ${
+                    Number(
+                      current
+                        .imageSettings
+                        .positionY
+                    )
+                    ||
+                    50
+                  }%
+
+                </output>
+
+              </div>
+
+
+              <div class="form-actions">
+
+                <button
+                  id="resetImagePosition"
+                  class="ghost-button"
+                  type="button"
+                >
+                  表示位置をRESET
+                </button>
+
+
+                ${
+                  current.image
+
+                    ? `
+                      <button
+                        id="removeLiverImage"
+                        class="danger-button"
+                        type="button"
+                      >
+                        画像を解除
+                      </button>
+                    `
+
+                    : ""
+                }
+
+              </div>
+
+            </div>
+
+
+            <div
+              id="backgroundSettingsBox"
+              class="
+                background-settings
+                ${
+                  current
+                    .imageSettings
+                    .imageMode ===
+                  "full"
+
+                    ? "is-disabled"
+
+                    : ""
+                }
+              "
+            >
+
+              <span class="mini-label">
+                BACKGROUND
+              </span>
+
+              <p class="help">
+                透過立ち絵の背景を選びます。既存カラーがある子は「登録カラー」をそのまま使用できます。
+              </p>
+
+
+              ${
+                registered
+
+                  ? `
+
+                    <div class="registered-color-note">
+
+                      <strong>
+                        登録カラーあり
+                      </strong>
+
+                      <br>
+
+                      MAIN
+                      ${registered.main}
+
+                      /
+
+                      SUB
+                      ${registered.sub}
+
+                    </div>
+
+                  `
+
+                  : `
+
+                    <div class="registered-color-note">
+
+                      <strong>
+                        登録カラーなし
+                      </strong>
+
+                      <br>
+
+                      カラーパレット / プリセット / 背景画像から選択してください。
+
+                    </div>
+
+                  `
+              }
+
+
+              <div class="background-mode-row">
+
+
+                <label class="check-chip">
+
+                  <input
+                    type="radio"
+                    name="backgroundMode"
+                    value="auto"
+                    ${
+                      current
+                        .background
+                        .mode ===
+                      "auto"
+
+                        ? "checked"
+
+                        : ""
+                    }
+                    ${
+                      registered
+                        ? ""
+                        : "disabled"
+                    }
+                  >
+
+                  <span>
+                    登録カラー
+                  </span>
+
+                </label>
+
+
+                <label class="check-chip">
+
+                  <input
+                    type="radio"
+                    name="backgroundMode"
+                    value="custom"
+                    ${
+                      current
+                        .background
+                        .mode ===
+                      "custom"
+
+                        ? "checked"
+
+                        : ""
+                    }
+                  >
+
+                  <span>
+                    カラーパレット
+                  </span>
+
+                </label>
+
+
+                <label class="check-chip">
+
+                  <input
+                    type="radio"
+                    name="backgroundMode"
+                    value="preset"
+                    ${
+                      current
+                        .background
+                        .mode ===
+                      "preset"
+
+                        ? "checked"
+
+                        : ""
+                    }
+                  >
+
+                  <span>
+                    プリセット
+                  </span>
+
+                </label>
+
+
+                <label class="check-chip">
+
+                  <input
+                    type="radio"
+                    name="backgroundMode"
+                    value="image"
+                    ${
+                      current
+                        .background
+                        .mode ===
+                      "image"
+
+                        ? "checked"
+
+                        : ""
+                    }
+                  >
+
+                  <span>
+                    背景画像
+                  </span>
+
+                </label>
+
+              </div>
+
+
+              <div
+                id="customColorArea"
+                class="${
+                  current
+                    .background
+                    .mode ===
+                  "custom"
+
+                    ? ""
+
+                    : "hidden"
+                }"
+              >
+
+                <div class="color-pair">
+
+
+                  <div class="color-field">
+
+                    <input
+                      id="customColorMain"
+                      type="color"
+                      value="${
+                        esc(
+                          current
+                            .background
+                            .main
+                          ||
+                          "#ff9500"
+                        )
+                      }"
+                    >
+
+                    <input
+                      id="customColorMainText"
+                      type="text"
+                      value="${
+                        esc(
+                          current
+                            .background
+                            .main
+                          ||
+                          "#ff9500"
+                        )
+                      }"
+                      maxlength="7"
+                    >
+
+                  </div>
+
+
+                  <div class="color-field">
+
+                    <input
+                      id="customColorSub"
+                      type="color"
+                      value="${
+                        esc(
+                          current
+                            .background
+                            .sub
+                          ||
+                          "#ffb34d"
+                        )
+                      }"
+                    >
+
+                    <input
+                      id="customColorSubText"
+                      type="text"
+                      value="${
+                        esc(
+                          current
+                            .background
+                            .sub
+                          ||
+                          "#ffb34d"
+                        )
+                      }"
+                      maxlength="7"
+                    >
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <div
+                id="presetArea"
+                class="${
+                  current
+                    .background
+                    .mode ===
+                  "preset"
+
+                    ? ""
+
+                    : "hidden"
+                }"
+              >
+
+                <div class="preset-grid">
+
+                  ${
+                    presetCards(
+                      current
+                        .background
+                        .preset
+                    )
+                  }
+
+                </div>
+
+              </div>
+
+
+              <div
+                id="backgroundImageArea"
+                class="${
+                  current
+                    .background
+                    .mode ===
+                  "image"
+
+                    ? ""
+
+                    : "hidden"
+                }"
+              >
+
+                <div class="background-choice-grid">
+
+                  ${
+                    backgroundImageChoices(
+                      current
+                        .background
+                        .imageId
+                    )
+                  }
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="section-divider full-span">
 
           <span>
             X / 配信PFリンク
@@ -3452,10 +5135,15 @@ function openLiverEditor(
           [
 
             "X",
+
             "IRIAM",
+
             "TikTok",
+
             "Mirrativ",
+
             "YouTube",
+
             "Twitch"
 
           ]
@@ -3471,16 +5159,15 @@ function openLiverEditor(
 
                   <input
                     id="link${key}"
-
                     type="url"
-
                     placeholder="https://"
-
-                    value="${esc(
-                      current.links?.[key]
-                      ||
-                      ""
-                    )}"
+                    value="${
+                      esc(
+                        current.links?.[key]
+                        ||
+                        ""
+                      )
+                    }"
                   >
 
                 </label>
@@ -3492,15 +5179,11 @@ function openLiverEditor(
         }
 
 
-        <label
-          class="switch-row full-span"
-        >
+        <label class="switch-row full-span">
 
           <input
             id="liverPublished"
-
             type="checkbox"
-
             ${
               current.published
                 ? "checked"
@@ -3515,9 +5198,7 @@ function openLiverEditor(
         </label>
 
 
-        <div
-          class="form-actions full-span"
-        >
+        <div class="form-actions full-span">
 
           <button
             class="primary-button"
@@ -3536,13 +5217,34 @@ function openLiverEditor(
 
         </div>
 
-
       </form>
 
     `,
     true
   );
 
+
+  bindLiverEditorControls(
+    current,
+    talent
+  );
+
+
+  refreshLiverEditorPreview(
+    current
+  );
+
+}
+
+
+/* ============================================================
+   LIVER EDITOR EVENTS
+============================================================ */
+
+function bindLiverEditorControls(
+  current,
+  originalTalent
+) {
 
   $$(
     "input[name='platforms']"
@@ -3558,11 +5260,11 @@ function openLiverEditor(
               $(
                 "input[name='platforms'][value='IRIAM']"
               )
-                .checked;
+                ?.checked;
 
 
             $("#iriamGenerationField")
-              .classList
+              ?.classList
               .toggle(
                 "hidden",
                 !hasIriam
@@ -3571,6 +5273,8 @@ function openLiverEditor(
 
             if(
               !hasIriam
+              &&
+              $("#liverIriamGeneration")
             ) {
 
               $("#liverIriamGeneration")
@@ -3586,13 +5290,57 @@ function openLiverEditor(
     );
 
 
-  $("#removeLiverImage")
+  [
+
+    "#imageScale",
+
+    "#imagePositionX",
+
+    "#imagePositionY",
+
+    "#imageMode",
+
+    "#liverName"
+
+  ]
+    .forEach(
+      selector => {
+
+        $(selector)
+          ?.addEventListener(
+            "input",
+            () =>
+              refreshLiverEditorPreview(
+                current
+              )
+          );
+
+
+        $(selector)
+          ?.addEventListener(
+            "change",
+            () =>
+              refreshLiverEditorPreview(
+                current
+              )
+          );
+
+      }
+    );
+
+
+  $("#liverImageInput")
     ?.addEventListener(
-      "click",
-      () => {
+      "change",
+      async event => {
+
+        const file =
+          event.target
+            .files[0];
+
 
         if(
-          !talent
+          !file
         ) {
 
           return;
@@ -3600,26 +5348,338 @@ function openLiverEditor(
         }
 
 
-        talent.image =
-          "";
+        editorTempImage =
+          await fileToDataURL(
+            file
+          );
 
 
-        saveState();
+        editorDetectedTransparency =
+          await detectTransparency(
+            file
+          );
 
 
-        closeModal();
+        $("#imageMode")
+          .value =
+
+            editorDetectedTransparency
+
+              ? "transparent"
+
+              : "full";
 
 
-        openLiverEditor(
-          talent.id
+        const badgeNode =
+          $("#transparencyBadge");
+
+
+        if(
+          badgeNode
+        ) {
+
+          badgeNode.className =
+            `tag ${
+              editorDetectedTransparency
+
+                ? "green"
+
+                : "orange"
+            }`;
+
+
+          badgeNode.textContent =
+
+            editorDetectedTransparency
+
+              ? "透過あり"
+
+              : "背景込み / 非透過";
+
+        }
+
+
+        refreshLiverEditorPreview(
+          current
         );
 
       }
     );
 
 
+  $("#resetImagePosition")
+    ?.addEventListener(
+      "click",
+      () => {
+
+        $("#imageScale")
+          .value =
+            100;
+
+
+        $("#imagePositionX")
+          .value =
+            50;
+
+
+        $("#imagePositionY")
+          .value =
+            50;
+
+
+        refreshLiverEditorPreview(
+          current
+        );
+
+      }
+    );
+
+
+  $("#removeLiverImage")
+    ?.addEventListener(
+      "click",
+      () => {
+
+        editorTempImage =
+          "";
+
+
+        if(
+          originalTalent
+        ) {
+
+          originalTalent.image =
+            "";
+
+        }
+
+
+        refreshLiverEditorPreview(
+          current
+        );
+
+
+        toast(
+          "画像を解除しました。SAVEで確定します。"
+        );
+
+      }
+    );
+
+
+  $$(
+    "input[name='backgroundMode']"
+  )
+    .forEach(
+      input => {
+
+        input.addEventListener(
+          "change",
+          () =>
+            refreshLiverEditorPreview(
+              current
+            )
+        );
+
+      }
+    );
+
+
+  $$(
+    "[data-preset-key]"
+  )
+    .forEach(
+      button => {
+
+        button.addEventListener(
+          "click",
+          () => {
+
+            $$(
+              "[data-preset-key]"
+            )
+              .forEach(
+                item =>
+                  item.classList.remove(
+                    "active"
+                  )
+              );
+
+
+            button.classList.add(
+              "active"
+            );
+
+
+            const radio =
+              $(
+                "input[name='backgroundMode'][value='preset']"
+              );
+
+
+            if(
+              radio
+            ) {
+
+              radio.checked =
+                true;
+
+            }
+
+
+            refreshLiverEditorPreview(
+              current
+            );
+
+          }
+        );
+
+      }
+    );
+
+
+  $$(
+    "[data-background-image-id]"
+  )
+    .forEach(
+      button => {
+
+        button.addEventListener(
+          "click",
+          () => {
+
+            $$(
+              "[data-background-image-id]"
+            )
+              .forEach(
+                item =>
+                  item.classList.remove(
+                    "active"
+                  )
+              );
+
+
+            button.classList.add(
+              "active"
+            );
+
+
+            const radio =
+              $(
+                "input[name='backgroundMode'][value='image']"
+              );
+
+
+            if(
+              radio
+            ) {
+
+              radio.checked =
+                true;
+
+            }
+
+
+            refreshLiverEditorPreview(
+              current
+            );
+
+          }
+        );
+
+      }
+    );
+
+
+  const bindColorPair =
+    (
+      colorSelector,
+      textSelector
+    ) => {
+
+      const color =
+        $(
+          colorSelector
+        );
+
+
+      const text =
+        $(
+          textSelector
+        );
+
+
+      color
+        ?.addEventListener(
+          "input",
+          () => {
+
+            if(
+              text
+            ) {
+
+              text.value =
+                color.value;
+
+            }
+
+
+            refreshLiverEditorPreview(
+              current
+            );
+
+          }
+        );
+
+
+      text
+        ?.addEventListener(
+          "change",
+          () => {
+
+            if(
+              /^#[0-9a-fA-F]{6}$/
+                .test(
+                  text.value
+                )
+            ) {
+
+              if(
+                color
+              ) {
+
+                color.value =
+                  text.value;
+
+              }
+
+
+              refreshLiverEditorPreview(
+                current
+              );
+
+            }
+
+          }
+        );
+
+    };
+
+
+  bindColorPair(
+    "#customColorMain",
+    "#customColorMainText"
+  );
+
+
+  bindColorPair(
+    "#customColorSub",
+    "#customColorSubText"
+  );
+
+
   $("#liverForm")
-    .addEventListener(
+    ?.addEventListener(
       "submit",
       saveLiverForm
     );
@@ -3627,6 +5687,9 @@ function openLiverEditor(
 }
 
 
+/* ============================================================
+   SAVE LIVER
+============================================================ */
 
 async function saveLiverForm(
   event
@@ -3649,44 +5712,6 @@ async function saveLiverForm(
         )
 
       : null;
-
-
-  const file =
-    $("#liverImageInput")
-      .files[0];
-
-
-  let image =
-    existing?.image
-    ||
-    "";
-
-
-  if(file) {
-
-    image =
-      await fileToDataURL(
-        file
-      );
-
-
-    rememberUpload(
-
-      $("#liverName")
-        .value
-        .trim()
-
-      ||
-
-      "プロフィール画像",
-
-      image,
-
-      "PROFILE"
-
-    );
-
-  }
 
 
   const platforms =
@@ -3723,6 +5748,72 @@ async function saveLiverForm(
     );
 
 
+  const file =
+    $("#liverImageInput")
+      .files[0];
+
+
+  let image =
+    editorTempImage
+    ||
+    existing?.image
+    ||
+    "";
+
+
+  if(
+    file
+    &&
+    image
+  ) {
+
+    rememberUpload(
+
+      name
+      ||
+      "プロフィール画像",
+
+      image,
+
+      "PROFILE"
+
+    );
+
+  }
+
+
+  const backgroundMode =
+    $(
+      "input[name='backgroundMode']:checked"
+    )
+      ?.value
+
+    ||
+    "preset";
+
+
+  const selectedPreset =
+    $(
+      "[data-preset-key].active"
+    )
+      ?.dataset
+      .presetKey
+
+    ||
+    "orange";
+
+
+  const selectedBackgroundImage =
+    $(
+      "[data-background-image-id].active"
+    )
+      ?.dataset
+      .backgroundImageId
+
+    ||
+    "";
+
+
   const next = {
 
     id,
@@ -3735,7 +5826,7 @@ async function saveLiverForm(
 
           ? id
 
-          : "default"
+          : ""
       ),
 
     name,
@@ -3814,6 +5905,53 @@ async function saveLiverForm(
 
     },
 
+    imageSettings: {
+
+      scale:
+        Number(
+          $("#imageScale")
+            .value
+        ),
+
+      positionX:
+        Number(
+          $("#imagePositionX")
+            .value
+        ),
+
+      positionY:
+        Number(
+          $("#imagePositionY")
+            .value
+        ),
+
+      imageMode:
+        $("#imageMode")
+          .value
+
+    },
+
+    background: {
+
+      mode:
+        backgroundMode,
+
+      main:
+        $("#customColorMain")
+          .value,
+
+      sub:
+        $("#customColorSub")
+          .value,
+
+      preset:
+        selectedPreset,
+
+      imageId:
+        selectedBackgroundImage
+
+    },
+
     published:
       $("#liverPublished")
         .checked
@@ -3821,7 +5959,9 @@ async function saveLiverForm(
   };
 
 
-  if(existing) {
+  if(
+    existing
+  ) {
 
     Object.assign(
       existing,
@@ -3847,7 +5987,6 @@ async function saveLiverForm(
   );
 
 }
-
 
 
 /* ============================================================
@@ -3887,21 +6026,19 @@ function slugify(value) {
   }
 
 
-  return state.talents
-    .some(
-      item =>
-        item.id ===
-        slug
-    )
+  return state.talents.some(
+    item =>
+      item.id ===
+      slug
+  )
 
-      ? uid(
-          "liver"
-        )
+    ? uid(
+        "liver"
+      )
 
-      : slug;
+    : slug;
 
 }
-
 
 
 /* ============================================================
@@ -3915,7 +6052,8 @@ function openNewsEditor(
   const item =
     state.news.find(
       row =>
-        row.id === id
+        row.id ===
+        id
     )
 
     ||
@@ -3981,14 +6119,14 @@ function openNewsEditor(
         class="form-grid two-col"
       >
 
-
         <input
           id="newsId"
           type="hidden"
-
-          value="${esc(
-            item.id
-          )}"
+          value="${
+            esc(
+              item.id
+            )
+          }"
         >
 
 
@@ -4000,12 +6138,12 @@ function openNewsEditor(
 
           <input
             id="newsTitle"
-
             required
-
-            value="${esc(
-              item.title
-            )}"
+            value="${
+              esc(
+                item.title
+              )
+            }"
           >
 
         </label>
@@ -4019,10 +6157,11 @@ function openNewsEditor(
 
           <input
             id="newsCategory"
-
-            value="${esc(
-              item.category
-            )}"
+            value="${
+              esc(
+                item.category
+              )
+            }"
           >
 
         </label>
@@ -4036,12 +6175,12 @@ function openNewsEditor(
 
           <input
             id="newsDate"
-
             type="date"
-
-            value="${esc(
-              item.date
-            )}"
+            value="${
+              esc(
+                item.date
+              )
+            }"
           >
 
         </label>
@@ -4056,9 +6195,11 @@ function openNewsEditor(
           <textarea
             id="newsBody"
             rows="6"
-          >${esc(
-            item.body
-          )}</textarea>
+          >${
+            esc(
+              item.body
+            )
+          }</textarea>
 
         </label>
 
@@ -4071,14 +6212,13 @@ function openNewsEditor(
 
           <input
             id="newsUrl"
-
             type="url"
-
             placeholder="https://"
-
-            value="${esc(
-              item.url
-            )}"
+            value="${
+              esc(
+                item.url
+              )
+            }"
           >
 
         </label>
@@ -4092,44 +6232,18 @@ function openNewsEditor(
 
           <input
             id="newsImageInput"
-
             type="file"
-
             accept="image/*"
           >
 
         </label>
 
 
-        ${
-          item.image
-
-            ? `
-
-              <div class="current-image full-span">
-
-                <img
-                  src="${item.image}"
-                  alt=""
-                >
-
-              </div>
-
-            `
-
-            : ""
-        }
-
-
-        <label
-          class="switch-row full-span"
-        >
+        <label class="switch-row full-span">
 
           <input
             id="newsPublished"
-
             type="checkbox"
-
             ${
               item.published
                 ? "checked"
@@ -4144,9 +6258,7 @@ function openNewsEditor(
         </label>
 
 
-        <div
-          class="form-actions full-span"
-        >
+        <div class="form-actions full-span">
 
           <button
             class="primary-button"
@@ -4165,7 +6277,6 @@ function openNewsEditor(
 
         </div>
 
-
       </form>
 
     `,
@@ -4180,7 +6291,6 @@ function openNewsEditor(
     );
 
 }
-
 
 
 async function saveNewsForm(
@@ -4198,7 +6308,8 @@ async function saveNewsForm(
   const existing =
     state.news.find(
       item =>
-        item.id === id
+        item.id ===
+        id
     );
 
 
@@ -4213,7 +6324,9 @@ async function saveNewsForm(
     "";
 
 
-  if(file) {
+  if(
+    file
+  ) {
 
     image =
       await fileToDataURL(
@@ -4258,7 +6371,9 @@ async function saveNewsForm(
       $("#newsCategory")
         .value
         .trim()
+
       ||
+
       "NEWS",
 
     body:
@@ -4284,7 +6399,9 @@ async function saveNewsForm(
   };
 
 
-  if(existing) {
+  if(
+    existing
+  ) {
 
     Object.assign(
       existing,
@@ -4312,7 +6429,6 @@ async function saveNewsForm(
 }
 
 
-
 /* ============================================================
    EVENT EDITOR
 ============================================================ */
@@ -4325,11 +6441,13 @@ function openEventEditor(
   const existing =
     state.events.find(
       item =>
-        item.id === id
+        item.id ===
+        id
     );
 
 
   const item =
+
     existing
 
     ||
@@ -4413,26 +6531,24 @@ function openEventEditor(
         class="form-grid two-col"
       >
 
-
         <input
           id="eventId"
-
           type="hidden"
-
-          value="${esc(
-            item.id
-          )}"
+          value="${
+            esc(
+              item.id
+            )
+          }"
         >
-
 
         <input
           id="eventType"
-
           type="hidden"
-
-          value="${esc(
-            item.type
-          )}"
+          value="${
+            esc(
+              item.type
+            )
+          }"
         >
 
 
@@ -4444,12 +6560,12 @@ function openEventEditor(
 
           <input
             id="eventTitle"
-
             required
-
-            value="${esc(
-              item.title
-            )}"
+            value="${
+              esc(
+                item.title
+              )
+            }"
           >
 
         </label>
@@ -4471,9 +6587,13 @@ function openEventEditor(
 
                   ${
                     [
+
                       "IRIAM",
+
                       "TikTok",
+
                       "Mirrativ"
+
                     ]
 
                       .map(
@@ -4481,7 +6601,6 @@ function openEventEditor(
 
                           <option
                             value="${platform}"
-
                             ${
                               item.platform ===
                               platform
@@ -4491,9 +6610,7 @@ function openEventEditor(
                                 : ""
                             }
                           >
-
                             ${platform}
-
                           </option>
 
                         `
@@ -4512,9 +6629,7 @@ function openEventEditor(
 
               <input
                 id="eventPlatform"
-
                 type="hidden"
-
                 value=""
               >
 
@@ -4532,9 +6647,13 @@ function openEventEditor(
 
             ${
               [
+
                 "開催予定",
+
                 "開催中",
+
                 "終了"
+
               ]
 
                 .map(
@@ -4542,7 +6661,6 @@ function openEventEditor(
 
                     <option
                       value="${status}"
-
                       ${
                         item.status ===
                         status
@@ -4552,9 +6670,7 @@ function openEventEditor(
                           : ""
                       }
                     >
-
                       ${status}
-
                     </option>
 
                   `
@@ -4576,12 +6692,12 @@ function openEventEditor(
 
           <input
             id="eventStart"
-
             type="date"
-
-            value="${esc(
-              item.startDate
-            )}"
+            value="${
+              esc(
+                item.startDate
+              )
+            }"
           >
 
         </label>
@@ -4595,12 +6711,12 @@ function openEventEditor(
 
           <input
             id="eventEnd"
-
             type="date"
-
-            value="${esc(
-              item.endDate
-            )}"
+            value="${
+              esc(
+                item.endDate
+              )
+            }"
           >
 
         </label>
@@ -4614,11 +6730,12 @@ function openEventEditor(
 
           <textarea
             id="eventDescription"
-
             rows="5"
-          >${esc(
-            item.description
-          )}</textarea>
+          >${
+            esc(
+              item.description
+            )
+          }</textarea>
 
         </label>
 
@@ -4631,14 +6748,13 @@ function openEventEditor(
 
           <input
             id="eventUrl"
-
             type="url"
-
             placeholder="https://"
-
-            value="${esc(
-              item.url
-            )}"
+            value="${
+              esc(
+                item.url
+              )
+            }"
           >
 
         </label>
@@ -4652,46 +6768,18 @@ function openEventEditor(
 
           <input
             id="eventImageInput"
-
             type="file"
-
             accept="image/*"
           >
 
         </label>
 
 
-        ${
-          item.image
-
-            ? `
-
-              <div
-                class="current-image full-span"
-              >
-
-                <img
-                  src="${item.image}"
-                  alt=""
-                >
-
-              </div>
-
-            `
-
-            : ""
-        }
-
-
-        <label
-          class="switch-row full-span"
-        >
+        <label class="switch-row full-span">
 
           <input
             id="eventPublished"
-
             type="checkbox"
-
             ${
               item.published
                 ? "checked"
@@ -4706,9 +6794,7 @@ function openEventEditor(
         </label>
 
 
-        <div
-          class="form-actions full-span"
-        >
+        <div class="form-actions full-span">
 
           <button
             class="primary-button"
@@ -4727,7 +6813,6 @@ function openEventEditor(
 
         </div>
 
-
       </form>
 
     `,
@@ -4742,7 +6827,6 @@ function openEventEditor(
     );
 
 }
-
 
 
 async function saveEventForm(
@@ -4760,7 +6844,8 @@ async function saveEventForm(
   const existing =
     state.events.find(
       item =>
-        item.id === id
+        item.id ===
+        id
     );
 
 
@@ -4775,7 +6860,9 @@ async function saveEventForm(
     "";
 
 
-  if(file) {
+  if(
+    file
+  ) {
 
     image =
       await fileToDataURL(
@@ -4855,7 +6942,9 @@ async function saveEventForm(
   };
 
 
-  if(existing) {
+  if(
+    existing
+  ) {
 
     Object.assign(
       existing,
@@ -4883,9 +6972,236 @@ async function saveEventForm(
 }
 
 
+/* ============================================================
+   BACKGROUND UPLOAD
+============================================================ */
+
+function openBackgroundUploader() {
+
+  openModal(
+    `
+
+      <div class="modal-title-row">
+
+        <span class="mini-label">
+          BACKGROUND LIBRARY
+        </span>
+
+        <h2>
+          ADD BACKGROUND
+        </h2>
+
+      </div>
+
+
+      <form
+        id="backgroundUploadForm"
+        class="form-grid"
+      >
+
+        <label>
+
+          <span>
+            背景名
+          </span>
+
+          <input
+            id="backgroundName"
+            required
+            placeholder="例：ピンクルーム / 星柄ブルー"
+          >
+
+        </label>
+
+
+        <label>
+
+          <span>
+            背景画像
+          </span>
+
+          <input
+            id="backgroundImageInput"
+            type="file"
+            accept="image/*"
+            required
+          >
+
+          <small class="help">
+            背景無しで提出された立ち絵に合成して使用します。
+          </small>
+
+        </label>
+
+
+        <div
+          id="backgroundUploadPreview"
+          class="background-card-visual hidden"
+        ></div>
+
+
+        <div class="form-actions">
+
+          <button
+            class="primary-button"
+            type="submit"
+          >
+            ADD BACKGROUND ✦
+          </button>
+
+          <button
+            class="ghost-button"
+            type="button"
+            data-close-modal
+          >
+            キャンセル
+          </button>
+
+        </div>
+
+      </form>
+
+    `
+  );
+
+
+  let temp =
+    "";
+
+
+  $("#backgroundImageInput")
+    .addEventListener(
+      "change",
+      async event => {
+
+        const file =
+          event.target
+            .files[0];
+
+
+        if(
+          !file
+        ) {
+
+          return;
+
+        }
+
+
+        temp =
+          await fileToDataURL(
+
+            file,
+
+            1800,
+
+            0.86
+
+          );
+
+
+        const preview =
+          $("#backgroundUploadPreview");
+
+
+        preview.classList
+          .remove(
+            "hidden"
+          );
+
+
+        preview.innerHTML = `
+
+          <img
+            src="${temp}"
+            alt=""
+          >
+
+        `;
+
+      }
+    );
+
+
+  $("#backgroundUploadForm")
+    .addEventListener(
+      "submit",
+      async event => {
+
+        event.preventDefault();
+
+
+        const file =
+          $("#backgroundImageInput")
+            .files[0];
+
+
+        if(
+          !temp
+          &&
+          file
+        ) {
+
+          temp =
+            await fileToDataURL(
+
+              file,
+
+              1800,
+
+              0.86
+
+            );
+
+        }
+
+
+        if(
+          !temp
+        ) {
+
+          return;
+
+        }
+
+
+        state.backgrounds.unshift({
+
+          id:
+            uid(
+              "bg"
+            ),
+
+          name:
+            $("#backgroundName")
+              .value
+              .trim(),
+
+          image:
+            temp,
+
+          createdAt:
+            new Date()
+              .toISOString()
+
+        });
+
+
+        closeModal();
+
+
+        saveState(
+          "背景画像を追加しました"
+        );
+
+      }
+    );
+
+}
+
 
 /* ============================================================
-   IMAGE UPLOAD
+   GENERAL IMAGE UPLOAD
 ============================================================ */
 
 function openStandaloneImageUploader() {
@@ -4911,7 +7227,6 @@ function openStandaloneImageUploader() {
         class="form-grid"
       >
 
-
         <label>
 
           <span>
@@ -4920,9 +7235,7 @@ function openStandaloneImageUploader() {
 
           <input
             id="uploadLabel"
-
             required
-
             placeholder="例：12月イベントバナー"
           >
 
@@ -4970,11 +7283,8 @@ function openStandaloneImageUploader() {
 
           <input
             id="standaloneImageInput"
-
             type="file"
-
             accept="image/*"
-
             required
           >
 
@@ -4990,8 +7300,15 @@ function openStandaloneImageUploader() {
             UPLOAD ✦
           </button>
 
-        </div>
+          <button
+            class="ghost-button"
+            type="button"
+            data-close-modal
+          >
+            キャンセル
+          </button>
 
+        </div>
 
       </form>
 
@@ -5045,7 +7362,6 @@ function openStandaloneImageUploader() {
 }
 
 
-
 /* ============================================================
    TOAST
 ============================================================ */
@@ -5060,8 +7376,7 @@ function toast(message) {
     message;
 
 
-  node
-    .classList
+  node.classList
     .add(
       "show"
     );
@@ -5076,8 +7391,7 @@ function toast(message) {
     setTimeout(
       () => {
 
-        node
-          .classList
+        node.classList
           .remove(
             "show"
           );
@@ -5087,7 +7401,6 @@ function toast(message) {
     );
 
 }
-
 
 
 /* ============================================================
@@ -5153,7 +7466,6 @@ function bindEvents() {
     );
 
 
-
   $("#logoutButton")
     .addEventListener(
       "click",
@@ -5170,25 +7482,20 @@ function bindEvents() {
     );
 
 
-
   $$(".side-link")
     .forEach(
       button => {
 
         button.addEventListener(
           "click",
-          () => {
-
+          () =>
             setPanel(
               button.dataset.panel
-            );
-
-          }
+            )
         );
 
       }
     );
-
 
 
   $("#modalClose")
@@ -5196,7 +7503,6 @@ function bindEvents() {
       "click",
       closeModal
     );
-
 
 
   $("#modal")
@@ -5217,6 +7523,55 @@ function bindEvents() {
     );
 
 
+  $("#addLiverButton")
+    .addEventListener(
+      "click",
+      () =>
+        openLiverEditor()
+    );
+
+
+  $("#addNewsButton")
+    .addEventListener(
+      "click",
+      () =>
+        openNewsEditor()
+    );
+
+
+  $("#addOfficeEventButton")
+    .addEventListener(
+      "click",
+      () =>
+        openEventEditor(
+          "office"
+        )
+    );
+
+
+  $("#addPlatformEventButton")
+    .addEventListener(
+      "click",
+      () =>
+        openEventEditor(
+          "platform"
+        )
+    );
+
+
+  $("#uploadImageButton")
+    .addEventListener(
+      "click",
+      openStandaloneImageUploader
+    );
+
+
+  $("#addBackgroundButton")
+    .addEventListener(
+      "click",
+      openBackgroundUploader
+    );
+
 
   document.addEventListener(
     "click",
@@ -5234,14 +7589,15 @@ function bindEvents() {
       }
 
 
-
       const filter =
         event.target.closest(
           "[data-liver-filter]"
         );
 
 
-      if(filter) {
+      if(
+        filter
+      ) {
 
         currentLiverFilter =
           filter.dataset
@@ -5253,14 +7609,15 @@ function bindEvents() {
       }
 
 
-
       const editLiver =
         event.target.closest(
           "[data-edit-liver]"
         );
 
 
-      if(editLiver) {
+      if(
+        editLiver
+      ) {
 
         openLiverEditor(
           editLiver.dataset
@@ -5270,14 +7627,15 @@ function bindEvents() {
       }
 
 
-
       const toggleLiver =
         event.target.closest(
           "[data-toggle-liver]"
         );
 
 
-      if(toggleLiver) {
+      if(
+        toggleLiver
+      ) {
 
         const item =
           getTalent(
@@ -5286,18 +7644,19 @@ function bindEvents() {
           );
 
 
-        if(item) {
+        if(
+          item
+        ) {
 
           item.published =
             !item.published;
 
-
-          saveState();
-
         }
 
-      }
 
+        saveState();
+
+      }
 
 
       const deleteLiver =
@@ -5339,6 +7698,7 @@ function bindEvents() {
             .talentId =
               state.talents[0]
                 ?.id
+
               ||
               "";
 
@@ -5352,14 +7712,15 @@ function bindEvents() {
       }
 
 
-
       const editNews =
         event.target.closest(
           "[data-edit-news]"
         );
 
 
-      if(editNews) {
+      if(
+        editNews
+      ) {
 
         openNewsEditor(
           editNews.dataset
@@ -5369,14 +7730,15 @@ function bindEvents() {
       }
 
 
-
       const toggleNews =
         event.target.closest(
           "[data-toggle-news]"
         );
 
 
-      if(toggleNews) {
+      if(
+        toggleNews
+      ) {
 
         const item =
           state.news.find(
@@ -5387,18 +7749,19 @@ function bindEvents() {
           );
 
 
-        if(item) {
+        if(
+          item
+        ) {
 
           item.published =
             !item.published;
 
-
-          saveState();
-
         }
 
-      }
 
+        saveState();
+
+      }
 
 
       const deleteNews =
@@ -5433,14 +7796,15 @@ function bindEvents() {
       }
 
 
-
       const editEvent =
         event.target.closest(
           "[data-edit-event]"
         );
 
 
-      if(editEvent) {
+      if(
+        editEvent
+      ) {
 
         const item =
           state.events.find(
@@ -5451,7 +7815,9 @@ function bindEvents() {
           );
 
 
-        if(item) {
+        if(
+          item
+        ) {
 
           openEventEditor(
             item.type,
@@ -5463,14 +7829,15 @@ function bindEvents() {
       }
 
 
-
       const toggleEvent =
         event.target.closest(
           "[data-toggle-event]"
         );
 
 
-      if(toggleEvent) {
+      if(
+        toggleEvent
+      ) {
 
         const item =
           state.events.find(
@@ -5481,18 +7848,19 @@ function bindEvents() {
           );
 
 
-        if(item) {
+        if(
+          item
+        ) {
 
           item.published =
             !item.published;
 
-
-          saveState();
-
         }
 
-      }
 
+        saveState();
+
+      }
 
 
       const deleteEvent =
@@ -5527,108 +7895,66 @@ function bindEvents() {
       }
 
 
-    }
-  );
-
-
-
-  $("#addLiverButton")
-    .addEventListener(
-      "click",
-      () => {
-
-        openLiverEditor();
-
-      }
-    );
-
-
-
-  $("#addNewsButton")
-    .addEventListener(
-      "click",
-      () => {
-
-        openNewsEditor();
-
-      }
-    );
-
-
-
-  $("#addOfficeEventButton")
-    .addEventListener(
-      "click",
-      () => {
-
-        openEventEditor(
-          "office"
+      const deleteBackground =
+        event.target.closest(
+          "[data-delete-background]"
         );
 
-      }
-    );
+
+      if(
+        deleteBackground
+
+        &&
+
+        confirm(
+          "この背景画像を削除しますか？\nこの背景を使用しているライバーはプリセット背景に切り替わります。"
+        )
+      ) {
+
+        const id =
+          deleteBackground.dataset
+            .deleteBackground;
 
 
-
-  $("#addPlatformEventButton")
-    .addEventListener(
-      "click",
-      () => {
-
-        openEventEditor(
-          "platform"
-        );
-
-      }
-    );
-
-
-
-  $("#uploadImageButton")
-    .addEventListener(
-      "click",
-      openStandaloneImageUploader
-    );
-
-
-
-  $("#resetDemoButton")
-    .addEventListener(
-      "click",
-      () => {
-
-        if(
-          !confirm(
-            "保存内容を初期状態へ戻しますか？"
-          )
-        ) {
-
-          return;
-
-        }
-
-
-        state =
-          clone(
-            DEFAULT_DATA
+        state.backgrounds =
+          state.backgrounds.filter(
+            item =>
+              item.id !==
+              id
           );
 
 
-        localStorage.removeItem(
-          STORAGE_KEY
-        );
+        state.talents
+          .forEach(
+            talent => {
+
+              if(
+                talent.background
+                  ?.imageId ===
+                id
+              ) {
+
+                talent.background.mode =
+                  "preset";
 
 
-        renderAll();
+                talent.background.imageId =
+                  "";
+
+              }
+
+            }
+          );
 
 
-        toast(
-          "データを初期化しました"
+        saveState(
+          "背景画像を削除しました"
         );
 
       }
-    );
 
+    }
+  );
 
 
   document.addEventListener(
@@ -5647,13 +7973,11 @@ function bindEvents() {
     }
   );
 
-
 }
 
 
-
 /* ============================================================
-   INITIALIZE
+   INIT
 ============================================================ */
 
 function init() {
