@@ -126,24 +126,45 @@ img {
    BUTTON
 ========================================================= */
 
+.primary-button,
+.secondary-button,
+.ghost-button,
+.danger-button {
+  min-height: 42px;
+
+  padding:
+    0 16px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  border-radius: 999px;
+
+  font-family:
+    "Montserrat",
+    "Noto Sans JP",
+    sans-serif;
+
+  font-size: 10px;
+
+  font-weight: 900;
+}
+
+
 .primary-button {
   min-height: 46px;
 
   padding:
     0 20px;
 
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 8px;
-
   color: white;
 
   border: 0;
-
-  border-radius: 999px;
 
   background:
     linear-gradient(
@@ -151,15 +172,6 @@ img {
       var(--orange-deep),
       var(--orange)
     );
-
-  font-family:
-    "Montserrat",
-    "Noto Sans JP",
-    sans-serif;
-
-  font-size: 11px;
-
-  font-weight: 900;
 
   box-shadow:
     0 12px 30px
@@ -184,11 +196,24 @@ img {
 }
 
 
+.secondary-button {
+  color: var(--navy);
+
+  border:
+    1px solid
+    rgba(
+      23,
+      63,
+      135,
+      0.16
+    );
+
+  background: var(--yellow);
+}
+
+
 .ghost-button {
   min-height: 39px;
-
-  padding:
-    0 14px;
 
   color: var(--navy);
 
@@ -196,43 +221,18 @@ img {
     1px solid
     var(--blue-line);
 
-  border-radius: 999px;
-
   background: white;
-
-  font-family:
-    "Montserrat",
-    "Noto Sans JP",
-    sans-serif;
-
-  font-size: 10px;
-
-  font-weight: 900;
 }
 
 
 .danger-button {
   min-height: 39px;
 
-  padding:
-    0 14px;
-
   color: #b62c3d;
 
   border: 0;
 
-  border-radius: 999px;
-
   background: #ffecef;
-
-  font-family:
-    "Montserrat",
-    "Noto Sans JP",
-    sans-serif;
-
-  font-size: 10px;
-
-  font-weight: 900;
 }
 
 
@@ -265,6 +265,7 @@ img {
       ),
       transparent 27%
     ),
+
     linear-gradient(
       135deg,
       #fffaf1,
@@ -292,6 +293,7 @@ img {
       ) 1px,
       transparent 1px
     ),
+
     linear-gradient(
       90deg,
       rgba(
@@ -496,7 +498,7 @@ img {
 
 
 /* =========================================================
-   ADMIN LAYOUT
+   ADMIN
 ========================================================= */
 
 .admin-view {
@@ -549,26 +551,20 @@ img {
 .sidebar-brand > span {
   color: var(--yellow);
 
-  font-family:
+  font:
+    900 10px
     "Montserrat",
     sans-serif;
-
-  font-size: 10px;
-
-  font-weight: 900;
 }
 
 
 .sidebar-brand strong {
   margin-top: 3px;
 
-  font-family:
+  font:
+    900 32px
     "Montserrat",
     sans-serif;
-
-  font-size: 32px;
-
-  font-weight: 900;
 
   letter-spacing:
     -0.06em;
@@ -580,15 +576,13 @@ img {
 
   opacity: 0.45;
 
-  font-family:
+  font:
+    800 8px
     "Montserrat",
     sans-serif;
 
-  font-size: 8px;
-
-  font-weight: 800;
-
-  letter-spacing: 0.12em;
+  letter-spacing:
+    0.12em;
 }
 
 
@@ -630,13 +624,10 @@ img {
 
   background: transparent;
 
-  font-family:
+  font:
+    800 10px
     "Montserrat",
     sans-serif;
-
-  font-size: 10px;
-
-  font-weight: 800;
 }
 
 
@@ -652,11 +643,6 @@ img {
   color: var(--navy);
 
   background: var(--yellow);
-}
-
-
-.side-link.active > span {
-  opacity: 0.75;
 }
 
 
@@ -693,13 +679,10 @@ img {
 
   background: transparent;
 
-  font-family:
+  font:
+    900 9px
     "Montserrat",
     sans-serif;
-
-  font-size: 9px;
-
-  font-weight: 900;
 }
 
 
@@ -733,20 +716,14 @@ img {
   margin:
     8px 0 0;
 
-  font-family:
-    "Montserrat",
-    sans-serif;
-
-  font-size:
-    clamp(
+  font:
+    900 clamp(
       38px,
       5vw,
       62px
-    );
-
-  font-weight: 900;
-
-  line-height: 0.88;
+    ) / 0.88
+    "Montserrat",
+    sans-serif;
 
   letter-spacing:
     -0.06em;
@@ -769,13 +746,10 @@ img {
 
   background: var(--yellow);
 
-  font-family:
+  font:
+    900 9px
     "Montserrat",
     sans-serif;
-
-  font-size: 9px;
-
-  font-weight: 900;
 }
 
 
@@ -863,28 +837,20 @@ img {
 .stat-card > span {
   color: var(--orange-deep);
 
-  font-family:
+  font:
+    900 9px
     "Montserrat",
     sans-serif;
-
-  font-size: 9px;
-
-  font-weight: 900;
 }
 
 
 .stat-card strong {
   color: var(--navy);
 
-  font-family:
+  font:
+    900 54px / 1
     "Montserrat",
     sans-serif;
-
-  font-size: 54px;
-
-  font-weight: 900;
-
-  line-height: 1;
 }
 
 
@@ -924,11 +890,10 @@ img {
   margin:
     6px 0 21px;
 
-  font-family:
+  font:
+    900 28px
     "Montserrat",
     sans-serif;
-
-  font-size: 28px;
 }
 
 
@@ -954,25 +919,11 @@ img {
 .dashboard-top-visual {
   min-height: 230px;
 
+  position: relative;
+
   overflow: hidden;
 
-  display: grid;
-
-  place-items: center;
-
   border-radius: 22px;
-}
-
-
-.dashboard-top-visual img {
-  width: 100%;
-
-  height: 100%;
-
-  object-fit: contain;
-
-  object-position:
-    center bottom;
 }
 
 
@@ -989,13 +940,10 @@ img {
   margin:
     8px 0;
 
-  font-family:
+  font:
+    900 40px / 1
     "Montserrat",
     sans-serif;
-
-  font-size: 40px;
-
-  line-height: 1;
 }
 
 
@@ -1114,6 +1062,15 @@ img {
 }
 
 
+.toolbar-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+
 .filter-row {
   margin-bottom: 20px;
 
@@ -1141,13 +1098,10 @@ img {
 
   background: white;
 
-  font-family:
+  font:
+    900 9px
     "Montserrat",
     sans-serif;
-
-  font-size: 9px;
-
-  font-weight: 900;
 }
 
 
@@ -1162,7 +1116,7 @@ img {
 
 
 /* =========================================================
-   LIVER
+   LIVER CARD
 ========================================================= */
 
 .liver-grid {
@@ -1209,83 +1163,39 @@ img {
 
 
 .liver-card-visual {
-  height: 245px;
+  height: 280px;
 
   position: relative;
 
   overflow: hidden;
 
-  display: grid;
-
-  place-items: center;
+  background: #eeeeee;
 }
 
 
-.liver-card-visual > img {
-  width: 100%;
+.type-pill,
+.publish-dot {
+  position: absolute;
 
-  height: 100%;
+  top: 14px;
 
-  object-fit: contain;
+  z-index: 5;
 
-  object-position:
-    center bottom;
-}
+  padding:
+    7px 10px;
 
+  border-radius: 999px;
 
-.card-initial {
-  width: 125px;
-
-  height: 125px;
-
-  display: grid;
-
-  place-items: center;
-
-  color: white;
-
-  border:
-    1px solid
-    rgba(
-      255,
-      255,
-      255,
-      0.36
-    );
-
-  border-radius: 50%;
-
-  background:
-    rgba(
-      255,
-      255,
-      255,
-      0.11
-    );
-
-  font-family:
-    "Montserrat",
-    sans-serif;
-
-  font-size: 48px;
+  font-size: 8px;
 
   font-weight: 900;
 }
 
 
 .type-pill {
-  position: absolute;
-
   left: 14px;
 
-  top: 14px;
-
-  padding:
-    7px 10px;
-
   color: var(--navy);
-
-  border-radius: 999px;
 
   background:
     rgba(
@@ -1298,28 +1208,13 @@ img {
   font-family:
     "Montserrat",
     sans-serif;
-
-  font-size: 8px;
-
-  font-weight: 900;
 }
 
 
 .publish-dot {
-  position: absolute;
-
   right: 13px;
 
-  top: 13px;
-
-  padding:
-    6px 9px;
-
-  border-radius: 999px;
-
   font-size: 9px;
-
-  font-weight: 800;
 }
 
 
@@ -1345,11 +1240,10 @@ img {
 .liver-card-body h3 {
   margin: 0;
 
-  font-family:
+  font:
+    900 24px
     "Montserrat",
     sans-serif;
-
-  font-size: 24px;
 }
 
 
@@ -1392,14 +1286,11 @@ img {
 
   background: #f0f4ff;
 
-  font-family:
+  font:
+    900 8px
     "Montserrat",
     "Noto Sans JP",
     sans-serif;
-
-  font-size: 8px;
-
-  font-weight: 900;
 }
 
 
@@ -1418,7 +1309,7 @@ img {
 
 
 .tag.gray {
-  color: #777;
+  color: #777777;
 
   background: #eeeeee;
 }
@@ -1443,126 +1334,135 @@ img {
 
 
 /* =========================================================
-   LIST
+   STAGE / IMAGE CROP
 ========================================================= */
 
-.content-list {
-  display: grid;
+.talent-stage {
+  width: 100%;
 
-  gap: 12px;
-}
+  height: 100%;
 
-
-.list-card {
-  padding: 17px;
-
-  display: grid;
-
-  grid-template-columns:
-    90px
-    minmax(
-      0,
-      1fr
-    )
-    auto;
-
-  align-items: center;
-
-  gap: 17px;
-
-  border:
-    1px solid
-    var(--line);
-
-  border-radius: 20px;
-
-  background: white;
-}
-
-
-.list-thumb {
-  width: 90px;
-
-  height: 90px;
+  position: relative;
 
   overflow: hidden;
+
+  isolation: isolate;
+}
+
+
+.stage-background {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  background-size: cover;
+
+  background-position: center;
+
+  background-repeat: no-repeat;
+}
+
+
+.stage-image {
+  width: 100%;
+
+  height: 100%;
+
+  max-width: none;
+
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  z-index: 1;
+
+  object-fit: contain;
+
+  object-position: center;
+
+  transform-origin:
+    center center;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+
+.stage-image.full-image {
+  object-fit: cover;
+}
+
+
+.stage-placeholder {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
 
   display: grid;
 
   place-items: center;
 
-  color: white;
-
-  border-radius: 15px;
-
-  background:
-    linear-gradient(
-      145deg,
-      var(--orange),
-      #ffbe65
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.94
     );
 
-  font-family:
+  font:
+    900 58px
     "Montserrat",
     sans-serif;
-
-  font-size: 34px;
-
-  font-weight: 900;
 }
 
 
-.list-thumb.event-thumb {
+.stage-grid {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+
   background:
     linear-gradient(
-      145deg,
-      var(--navy),
-      #4d91cb
+      rgba(
+        255,
+        255,
+        255,
+        0.14
+      ) 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      90deg,
+      rgba(
+        255,
+        255,
+        255,
+        0.14
+      ) 1px,
+      transparent 1px
     );
-}
 
-
-.list-thumb img {
-  width: 100%;
-
-  height: 100%;
-
-  object-fit: cover;
-}
-
-
-.list-main h3 {
-  margin:
-    8px 0 6px;
-
-  font-size: 17px;
-}
-
-
-.list-main p {
-  margin:
-    4px 0;
-
-  color: var(--sub);
-
-  font-size: 12px;
-}
-
-
-.list-actions {
-  display: flex;
-
-  flex-wrap: wrap;
-
-  justify-content: flex-end;
-
-  gap: 6px;
+  background-size:
+    33.333% 33.333%;
 }
 
 
 
 /* =========================================================
-   TOP LIVER
+   TOP
 ========================================================= */
 
 .two-pane {
@@ -1574,8 +1474,8 @@ img {
       1fr
     )
     minmax(
-      300px,
-      0.75fr
+      320px,
+      0.8fr
     );
 
   gap: 18px;
@@ -1615,38 +1515,23 @@ img {
   margin:
     7px 0 0;
 
-  font-family:
+  font:
+    900 29px
     "Montserrat",
     sans-serif;
-
-  font-size: 29px;
 }
 
 
 .top-preview-visual {
-  height: 310px;
+  height: 330px;
 
   margin-top: 17px;
 
   overflow: hidden;
 
-  display: grid;
-
-  place-items: center;
-
   border-radius: 20px;
-}
 
-
-.top-preview-visual img {
-  width: 100%;
-
-  height: 100%;
-
-  object-fit: contain;
-
-  object-position:
-    center bottom;
+  position: relative;
 }
 
 
@@ -1659,11 +1544,10 @@ img {
   margin:
     11px 0 6px;
 
-  font-family:
+  font:
+    900 32px
     "Montserrat",
     sans-serif;
-
-  font-size: 32px;
 }
 
 
@@ -1776,6 +1660,8 @@ img {
   color: var(--muted);
 
   font-size: 11px;
+
+  line-height: 1.7;
 }
 
 
@@ -1838,7 +1724,8 @@ img {
 
 
 .switch-row {
-  display: flex !important;
+  display:
+    flex !important;
 
   align-items: center;
 
@@ -1847,7 +1734,8 @@ img {
 
 
 .switch-row input {
-  width: 18px !important;
+  width:
+    18px !important;
 
   height: 18px;
 
@@ -1879,50 +1767,528 @@ img {
 .section-divider span {
   color: var(--orange-deep);
 
-  font-family:
+  font:
+    900 10px
     "Montserrat",
     sans-serif;
 
-  font-size: 10px;
-
-  font-weight: 900;
-}
-
-
-.current-image {
-  padding: 14px;
-
-  display: flex;
-
-  align-items: flex-end;
-
-  gap: 15px;
-
-  border:
-    1px dashed
-    var(--blue-line);
-
-  border-radius: 16px;
-
-  background: var(--cream);
-}
-
-
-.current-image img {
-  max-width: 180px;
-
-  max-height: 180px;
-
-  object-fit: contain;
+  letter-spacing: 0.08em;
 }
 
 
 
 /* =========================================================
-   IMAGE LIBRARY
+   IMAGE EDITOR
 ========================================================= */
 
-.image-library {
+.image-editor-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(
+      280px,
+      0.8fr
+    )
+    minmax(
+      0,
+      1.2fr
+    );
+
+  gap: 20px;
+
+  align-items: start;
+}
+
+
+.live-preview-card {
+  position: sticky;
+
+  top: 0;
+
+  padding: 18px;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius: 20px;
+
+  background: white;
+}
+
+
+.live-preview-card h4 {
+  margin:
+    6px 0 13px;
+
+  font:
+    900 18px
+    "Montserrat",
+    sans-serif;
+}
+
+
+.profile-preview-stage {
+  aspect-ratio:
+    4 / 5;
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  background: #eeeeee;
+}
+
+
+.preview-meta {
+  margin-top: 13px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 8px;
+
+  align-items: center;
+}
+
+
+.preview-meta small {
+  color: var(--muted);
+}
+
+
+.crop-controls {
+  display: grid;
+
+  gap: 12px;
+}
+
+
+.range-row {
+  display: grid;
+
+  grid-template-columns:
+    80px 1fr 55px;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+.range-row strong {
+  color: var(--navy);
+
+  font-size: 11px;
+}
+
+
+.range-row output {
+  text-align: right;
+
+  color: var(--sub);
+
+  font-size: 11px;
+
+  font-weight: 800;
+}
+
+
+.range-row input[type="range"] {
+  padding: 0;
+
+  min-height: auto;
+
+  accent-color: var(--orange);
+}
+
+
+.image-mode-box,
+.background-settings {
+  padding: 16px;
+
+  border:
+    1px solid
+    var(--blue-line);
+
+  border-radius: 17px;
+
+  background: #fffdf8;
+}
+
+
+.background-settings.is-disabled {
+  opacity: 0.5;
+
+  pointer-events: none;
+}
+
+
+.background-mode-row {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 10px;
+}
+
+
+.background-mode-row
+.check-chip span {
+  min-height: 34px;
+}
+
+
+.color-pair {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 12px;
+
+  margin-top: 13px;
+}
+
+
+.color-field {
+  display: grid;
+
+  grid-template-columns:
+    50px 1fr;
+
+  gap: 8px;
+
+  align-items: center;
+}
+
+
+.color-field input[type="color"] {
+  width: 50px;
+
+  height: 46px;
+
+  padding: 3px;
+}
+
+
+.color-field input[type="text"] {
+  min-width: 0;
+}
+
+
+.registered-color-note {
+  margin-top: 10px;
+
+  padding:
+    10px 12px;
+
+  color: var(--sub);
+
+  border-radius: 12px;
+
+  background: #f6f8ff;
+
+  font-size: 11px;
+}
+
+
+.registered-color-note strong {
+  color: var(--navy);
+}
+
+
+.preset-grid,
+.background-choice-grid {
+  margin-top: 12px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(
+        0,
+        1fr
+      )
+    );
+
+  gap: 9px;
+}
+
+
+.preset-card,
+.background-choice {
+  min-width: 0;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  position: relative;
+
+  border:
+    2px solid transparent;
+
+  border-radius: 14px;
+
+  background: white;
+}
+
+
+.preset-card.active,
+.background-choice.active {
+  border-color: var(--orange);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(
+      255,
+      149,
+      0,
+      0.12
+    );
+}
+
+
+.preset-swatch,
+.background-choice-thumb {
+  height: 80px;
+
+  background-size: cover;
+
+  background-position: center;
+}
+
+
+.preset-card span,
+.background-choice span {
+  padding: 8px;
+
+  display: block;
+
+  overflow: hidden;
+
+  color: var(--navy);
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+.transparency-status {
+  padding:
+    10px 12px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  border-radius: 12px;
+
+  background: #f5f5f5;
+
+  font-size: 11px;
+}
+
+
+.transparency-status
+strong.transparent {
+  color: #147a50;
+}
+
+
+.transparency-status
+strong.full {
+  color: #7a5a2d;
+}
+
+
+
+/* =========================================================
+   LIST
+========================================================= */
+
+.content-list {
+  display: grid;
+
+  gap: 12px;
+}
+
+
+.list-card {
+  padding: 17px;
+
+  display: grid;
+
+  grid-template-columns:
+    90px
+    minmax(
+      0,
+      1fr
+    )
+    auto;
+
+  align-items: center;
+
+  gap: 17px;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius: 20px;
+
+  background: white;
+}
+
+
+.list-thumb {
+  width: 90px;
+
+  height: 90px;
+
+  overflow: hidden;
+
+  display: grid;
+
+  place-items: center;
+
+  color: white;
+
+  border-radius: 15px;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--orange),
+      #ffbe65
+    );
+
+  font:
+    900 34px
+    "Montserrat",
+    sans-serif;
+}
+
+
+.list-thumb.event-thumb {
+  background:
+    linear-gradient(
+      145deg,
+      var(--navy),
+      #4d91cb
+    );
+}
+
+
+.list-thumb img {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+.list-main h3 {
+  margin:
+    8px 0 6px;
+
+  font-size: 17px;
+}
+
+
+.list-main p {
+  margin:
+    4px 0;
+
+  color: var(--sub);
+
+  font-size: 12px;
+}
+
+
+.list-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: flex-end;
+
+  gap: 6px;
+}
+
+
+
+/* =========================================================
+   LIBRARIES
+========================================================= */
+
+.library-section {
+  margin-top: 20px;
+
+  padding: 22px;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius: 23px;
+
+  background: white;
+}
+
+
+.library-heading {
+  margin-bottom: 16px;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+
+.library-heading h3 {
+  margin:
+    5px 0 0;
+
+  font:
+    900 24px
+    "Montserrat",
+    sans-serif;
+}
+
+
+.library-heading p {
+  margin: 0;
+
+  color: var(--sub);
+
+  font-size: 12px;
+}
+
+
+.image-library,
+.background-library {
   display: grid;
 
   grid-template-columns:
@@ -1938,7 +2304,8 @@ img {
 }
 
 
-.image-card {
+.image-card,
+.background-card {
   overflow: hidden;
 
   border:
@@ -1951,7 +2318,8 @@ img {
 }
 
 
-.image-card-visual {
+.image-card-visual,
+.background-card-visual {
   height: 180px;
 
   display: grid;
@@ -1962,38 +2330,39 @@ img {
 }
 
 
-.image-card-visual img {
+.image-card-visual img,
+.background-card-visual img {
   width: 100%;
 
   height: 100%;
 
-  object-fit: contain;
+  object-fit: cover;
 }
 
 
-.image-card-copy {
-  padding: 14px;
+.image-card-copy,
+.background-card-copy {
+  padding: 13px;
 
   display: grid;
 
-  gap: 3px;
+  gap: 7px;
 }
 
 
-.image-card-copy span {
+.image-card-copy span,
+.background-card-copy span {
   color: var(--orange-deep);
 
-  font-family:
+  font:
+    900 8px
     "Montserrat",
     sans-serif;
-
-  font-size: 8px;
-
-  font-weight: 900;
 }
 
 
-.image-card-copy strong {
+.image-card-copy strong,
+.background-card-copy strong {
   overflow: hidden;
 
   font-size: 12px;
@@ -2004,10 +2373,12 @@ img {
 }
 
 
+.background-card-actions {
+  display: flex;
 
-/* =========================================================
-   EMPTY
-========================================================= */
+  gap: 6px;
+}
+
 
 .empty-state {
   padding: 40px;
@@ -2103,7 +2474,7 @@ img {
 .modal-card.wide {
   width:
     min(
-      900px,
+      1050px,
       100%
     );
 }
@@ -2120,7 +2491,7 @@ img {
 
   top: 15px;
 
-  z-index: 3;
+  z-index: 20;
 
   display: grid;
 
@@ -2149,13 +2520,10 @@ img {
   margin:
     8px 0 0;
 
-  font-family:
+  font:
+    900 35px / 1
     "Montserrat",
     sans-serif;
-
-  font-size: 35px;
-
-  line-height: 1;
 
   letter-spacing:
     -0.05em;
@@ -2185,8 +2553,7 @@ img {
 
   background: var(--navy);
 
-  box-shadow:
-    var(--shadow);
+  box-shadow: var(--shadow);
 
   font-size: 12px;
 
@@ -2222,7 +2589,7 @@ img {
 ========================================================= */
 
 @media
-(max-width: 1100px) {
+(max-width: 1150px) {
 
   .stat-grid {
     grid-template-columns:
@@ -2248,7 +2615,8 @@ img {
   }
 
 
-  .image-library {
+  .image-library,
+  .background-library {
     grid-template-columns:
       repeat(
         3,
@@ -2261,9 +2629,15 @@ img {
 
 
   .dashboard-grid,
-  .two-pane {
+  .two-pane,
+  .image-editor-layout {
     grid-template-columns:
       1fr;
+  }
+
+
+  .live-preview-card {
+    position: static;
   }
 
 }
@@ -2300,15 +2674,6 @@ img {
 
   .sidebar-bottom {
     margin-top: 20px;
-
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(
-          0,
-          1fr
-        )
-      );
   }
 
 
@@ -2343,6 +2708,19 @@ img {
       flex-start;
   }
 
+
+  .preset-grid,
+  .background-choice-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(
+          0,
+          1fr
+        )
+      );
+  }
+
 }
 
 
@@ -2361,7 +2739,9 @@ img {
   }
 
 
-  .admin-header {
+  .admin-header,
+  .panel-toolbar,
+  .library-heading {
     align-items:
       flex-start;
 
@@ -2372,24 +2752,24 @@ img {
 
   .stat-grid,
   .liver-grid,
-  .image-library {
+  .image-library,
+  .background-library {
     grid-template-columns:
       1fr;
   }
 
 
-  .panel-toolbar {
-    align-items:
-      flex-start;
-
-    flex-direction:
-      column;
+  .toolbar-actions,
+  .panel-toolbar
+  .primary-button,
+  .panel-toolbar
+  .secondary-button {
+    width: 100%;
   }
 
 
-  .panel-toolbar
-  .primary-button {
-    width: 100%;
+  .toolbar-actions button {
+    flex: 1;
   }
 
 
@@ -2399,7 +2779,8 @@ img {
   }
 
 
-  .form-grid.two-col {
+  .form-grid.two-col,
+  .color-pair {
     grid-template-columns:
       1fr;
   }
@@ -2425,6 +2806,12 @@ img {
   .sidebar-menu {
     grid-template-columns:
       1fr 1fr;
+  }
+
+
+  .range-row {
+    grid-template-columns:
+      70px 1fr 48px;
   }
 
 }
