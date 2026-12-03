@@ -1,55 +1,103 @@
+/* ============================================================
+   SCHRITT PRODUCTION ADMIN
+   LOCAL STORAGE TEST VERSION
+============================================================ */
+
+
 const DEMO_LOGIN = {
-  email: "admin@schritt.local",
-  password: "schritt123"
+
+  email:
+    "admin@schritt.local",
+
+  password:
+    "schritt123"
+
 };
 
 
 const STORAGE_KEY =
-  "schritt_admin_codepen_v1";
+  "schritt_production_admin_v1";
 
 
 const LOGIN_KEY =
-  "schritt_admin_codepen_login";
+  "schritt_production_admin_login";
 
 
 
 /* ============================================================
-   ライバー背景カラー
+   背景カラー
 
-   管理画面では変更しません。
-   公開HP側のコード管理を想定しています。
+   本番では管理画面から変更しません。
+   公式HP側のコード管理を想定しています。
+
+   ここにある色は管理画面プレビュー用です。
 ============================================================ */
 
 const TALENT_COLORS = {
 
   sora: {
-    main: "#ff9700",
-    sub: "#ffc36e"
+
+    main:
+      "#ff9700",
+
+    sub:
+      "#ffc36e"
+
   },
+
 
   rin: {
-    main: "#7a69ee",
-    sub: "#b39bff"
+
+    main:
+      "#7a69ee",
+
+    sub:
+      "#b39bff"
+
   },
+
 
   mio: {
-    main: "#ff8965",
-    sub: "#f45a75"
+
+    main:
+      "#ff8965",
+
+    sub:
+      "#f45a75"
+
   },
+
 
   ren: {
-    main: "#4d91cb",
-    sub: "#1b3a62"
+
+    main:
+      "#4d91cb",
+
+    sub:
+      "#1b3a62"
+
   },
+
 
   luna: {
-    main: "#d076d3",
-    sub: "#6958cc"
+
+    main:
+      "#d076d3",
+
+    sub:
+      "#6958cc"
+
   },
 
+
   default: {
-    main: "#ff9500",
-    sub: "#ffb34d"
+
+    main:
+      "#ff9500",
+
+    sub:
+      "#ffb34d"
+
   }
 
 };
@@ -57,25 +105,34 @@ const TALENT_COLORS = {
 
 
 /* ============================================================
-   DEMO DATA
+   DEFAULT DATA
 ============================================================ */
 
 const DEFAULT_DATA = {
 
+
   talents: [
 
+
     {
-      id: "sora",
 
-      colorKey: "sora",
+      id:
+        "sora",
 
-      name: "SORA",
+      colorKey:
+        "sora",
 
-      reading: "ソラ",
+      name:
+        "SORA",
 
-      birthday: "08.08",
+      reading:
+        "ソラ",
 
-      type: "V",
+      birthday:
+        "08.08",
+
+      type:
+        "V",
 
       platforms: [
         "IRIAM"
@@ -90,39 +147,64 @@ const DEFAULT_DATA = {
       bio:
         "明るい雑談とリスナーとのコミュニケーションを中心に活動しています。",
 
-      image: "",
+      image:
+        "",
 
       links: {
-        X: "",
-        IRIAM: "",
-        TikTok: "",
-        Mirrativ: "",
-        YouTube: "",
-        Twitch: ""
+
+        X:
+          "",
+
+        IRIAM:
+          "",
+
+        TikTok:
+          "",
+
+        Mirrativ:
+          "",
+
+        YouTube:
+          "",
+
+        Twitch:
+          ""
+
       },
 
-      published: true
+      published:
+        true
+
     },
 
 
+
     {
-      id: "rin",
 
-      colorKey: "rin",
+      id:
+        "rin",
 
-      name: "RIN",
+      colorKey:
+        "rin",
 
-      reading: "リン",
+      name:
+        "RIN",
 
-      birthday: "11.20",
+      reading:
+        "リン",
 
-      type: "V",
+      birthday:
+        "11.20",
+
+      type:
+        "V",
 
       platforms: [
         "Mirrativ"
       ],
 
-      iriamGeneration: "",
+      iriamGeneration:
+        "",
 
       message:
         "ゲームと雑談が大好き！",
@@ -130,39 +212,64 @@ const DEFAULT_DATA = {
       bio:
         "ゲームや雑談を中心に活動しています。",
 
-      image: "",
+      image:
+        "",
 
       links: {
-        X: "",
-        IRIAM: "",
-        TikTok: "",
-        Mirrativ: "",
-        YouTube: "",
-        Twitch: ""
+
+        X:
+          "",
+
+        IRIAM:
+          "",
+
+        TikTok:
+          "",
+
+        Mirrativ:
+          "",
+
+        YouTube:
+          "",
+
+        Twitch:
+          ""
+
       },
 
-      published: true
+      published:
+        true
+
     },
 
 
+
     {
-      id: "mio",
 
-      colorKey: "mio",
+      id:
+        "mio",
 
-      name: "MIO",
+      colorKey:
+        "mio",
 
-      reading: "ミオ",
+      name:
+        "MIO",
 
-      birthday: "09.21",
+      reading:
+        "ミオ",
 
-      type: "REAL",
+      birthday:
+        "09.21",
+
+      type:
+        "REAL",
 
       platforms: [
         "TikTok"
       ],
 
-      iriamGeneration: "",
+      iriamGeneration:
+        "",
 
       message:
         "雑談・美容を中心に活動中。",
@@ -170,39 +277,64 @@ const DEFAULT_DATA = {
       bio:
         "TikTok LIVEで雑談・美容・ライフスタイルを中心に活動しています。",
 
-      image: "",
+      image:
+        "",
 
       links: {
-        X: "",
-        IRIAM: "",
-        TikTok: "",
-        Mirrativ: "",
-        YouTube: "",
-        Twitch: ""
+
+        X:
+          "",
+
+        IRIAM:
+          "",
+
+        TikTok:
+          "",
+
+        Mirrativ:
+          "",
+
+        YouTube:
+          "",
+
+        Twitch:
+          ""
+
       },
 
-      published: true
+      published:
+        true
+
     },
 
 
+
     {
-      id: "ren",
 
-      colorKey: "ren",
+      id:
+        "ren",
 
-      name: "REN",
+      colorKey:
+        "ren",
 
-      reading: "レン",
+      name:
+        "REN",
 
-      birthday: "03.14",
+      reading:
+        "レン",
 
-      type: "REAL",
+      birthday:
+        "03.14",
+
+      type:
+        "REAL",
 
       platforms: [
         "TikTok"
       ],
 
-      iriamGeneration: "",
+      iriamGeneration:
+        "",
 
       message:
         "ゲーム・雑談配信中！",
@@ -210,33 +342,57 @@ const DEFAULT_DATA = {
       bio:
         "ゲーム・雑談・趣味を中心に活動しています。",
 
-      image: "",
+      image:
+        "",
 
       links: {
-        X: "",
-        IRIAM: "",
-        TikTok: "",
-        Mirrativ: "",
-        YouTube: "",
-        Twitch: ""
+
+        X:
+          "",
+
+        IRIAM:
+          "",
+
+        TikTok:
+          "",
+
+        Mirrativ:
+          "",
+
+        YouTube:
+          "",
+
+        Twitch:
+          ""
+
       },
 
-      published: true
+      published:
+        true
+
     },
 
 
+
     {
-      id: "luna",
 
-      colorKey: "luna",
+      id:
+        "luna",
 
-      name: "LUNA",
+      colorKey:
+        "luna",
 
-      reading: "ルナ",
+      name:
+        "LUNA",
 
-      birthday: "12.03",
+      reading:
+        "ルナ",
 
-      type: "V",
+      birthday:
+        "12.03",
+
+      type:
+        "V",
 
       platforms: [
         "IRIAM",
@@ -252,21 +408,39 @@ const DEFAULT_DATA = {
       bio:
         "IRIAM・TikTokで雑談・歌・ショートコンテンツなどで活動しています。",
 
-      image: "",
+      image:
+        "",
 
       links: {
-        X: "",
-        IRIAM: "",
-        TikTok: "",
-        Mirrativ: "",
-        YouTube: "",
-        Twitch: ""
+
+        X:
+          "",
+
+        IRIAM:
+          "",
+
+        TikTok:
+          "",
+
+        Mirrativ:
+          "",
+
+        YouTube:
+          "",
+
+        Twitch:
+          ""
+
       },
 
-      published: true
+      published:
+        true
+
     }
 
+
   ],
+
 
 
   topLiver: {
@@ -292,9 +466,11 @@ const DEFAULT_DATA = {
   },
 
 
+
   news: [
 
     {
+
       id:
         "news-1",
 
@@ -318,14 +494,18 @@ const DEFAULT_DATA = {
 
       published:
         true
+
     }
 
   ],
 
 
+
   events: [
 
+
     {
+
       id:
         "event-1",
 
@@ -358,10 +538,13 @@ const DEFAULT_DATA = {
 
       published:
         true
+
     },
 
 
+
     {
+
       id:
         "event-2",
 
@@ -394,12 +577,17 @@ const DEFAULT_DATA = {
 
       published:
         true
+
     }
+
 
   ],
 
 
-  uploads: []
+
+  uploads:
+    []
+
 
 };
 
@@ -423,9 +611,11 @@ const $ =
     selector,
     root = document
   ) =>
+
     root.querySelector(
       selector
     );
+
 
 
 const $$ =
@@ -433,6 +623,7 @@ const $$ =
     selector,
     root = document
   ) =>
+
     [
       ...root.querySelectorAll(
         selector
@@ -465,7 +656,9 @@ function loadState() {
 
     return saved
       ? JSON.parse(saved)
-      : clone(DEFAULT_DATA);
+      : clone(
+          DEFAULT_DATA
+        );
 
   }
 
@@ -487,7 +680,9 @@ function saveState() {
 
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify(state)
+      JSON.stringify(
+        state
+      )
     );
 
 
@@ -498,7 +693,7 @@ function saveState() {
   catch(error) {
 
     alert(
-      "保存容量を超えました。CodePenデモでは小さめの画像をご利用ください。"
+      "保存容量を超えました。画像サイズを小さくしてください。"
     );
 
   }
@@ -512,12 +707,17 @@ function uid(
 ) {
 
   return (
-    `${prefix}-` +
-    Date.now() +
-    "-" +
+
+    `${prefix}-`
+    +
+    Date.now()
+    +
+    "-"
+    +
     Math.random()
       .toString(16)
       .slice(2)
+
   );
 
 }
@@ -575,11 +775,14 @@ function getTalentColors(
 ) {
 
   return (
+
     TALENT_COLORS[
       talent?.colorKey
     ]
 
-    || TALENT_COLORS.default
+    ||
+    TALENT_COLORS.default
+
   );
 
 }
@@ -599,7 +802,9 @@ function typeLabel(type) {
 function formatDate(date) {
 
   if(!date) {
+
     return "未設定";
+
   }
 
 
@@ -623,7 +828,9 @@ async function fileToDataURL(
 ) {
 
   if(!file) {
+
     return "";
+
   }
 
 
@@ -681,7 +888,9 @@ async function fileToDataURL(
 
         img.onload =
           () =>
-            resolve(img);
+            resolve(
+              img
+            );
 
 
         img.onerror =
@@ -697,6 +906,7 @@ async function fileToDataURL(
 
   const scale =
     Math.min(
+
       1,
 
       maxSide /
@@ -704,6 +914,7 @@ async function fileToDataURL(
         image.width,
         image.height
       )
+
     );
 
 
@@ -715,21 +926,29 @@ async function fileToDataURL(
 
   canvas.width =
     Math.max(
+
       1,
+
       Math.round(
-        image.width *
+        image.width
+        *
         scale
       )
+
     );
 
 
   canvas.height =
     Math.max(
+
       1,
+
       Math.round(
-        image.height *
+        image.height
+        *
         scale
       )
+
     );
 
 
@@ -740,11 +959,15 @@ async function fileToDataURL(
 
 
   ctx.drawImage(
+
     image,
+
     0,
     0,
+
     canvas.width,
     canvas.height
+
   );
 
 
@@ -764,14 +987,18 @@ function rememberUpload(
 ) {
 
   if(!image) {
+
     return;
+
   }
 
 
   state.uploads.unshift({
 
     id:
-      uid("img"),
+      uid(
+        "img"
+      ),
 
     label,
 
@@ -846,7 +1073,9 @@ function initAuth() {
   if(
     sessionStorage.getItem(
       LOGIN_KEY
-    ) === "1"
+    )
+    ===
+    "1"
   ) {
 
     showAdmin();
@@ -871,21 +1100,25 @@ function setPanel(name) {
 
   $$(".panel")
     .forEach(
-      panel =>
+      panel => {
 
         panel.classList.remove(
           "active"
-        )
+        );
+
+      }
     );
 
 
   $$(".side-link")
     .forEach(
-      button =>
+      button => {
 
         button.classList.remove(
           "active"
-        )
+        );
+
+      }
     );
 
 
@@ -933,9 +1166,11 @@ function setPanel(name) {
   };
 
 
-  $("#pageTitle").textContent =
-    titles[name]
-    || "ADMIN";
+  $("#pageTitle")
+    .textContent =
+      titles[name]
+      ||
+      "ADMIN";
 
 }
 
@@ -1005,7 +1240,7 @@ function closeModal() {
 
 
 /* ============================================================
-   TAG
+   BADGE
 ============================================================ */
 
 function badge(
@@ -1014,58 +1249,15 @@ function badge(
 ) {
 
   return `
-    <span class="tag ${extra}">
-      ${esc(text)}
-    </span>
-  `;
 
-}
-
-
-
-function imageOrInitial(
-  talent,
-  className = ""
-) {
-
-  const colors =
-    getTalentColors(
-      talent
-    );
-
-
-  if(talent.image) {
-
-    return `
-      <img
-        class="${className}"
-        src="${talent.image}"
-        alt="${esc(talent.name)}"
-      >
-    `;
-
-  }
-
-
-  return `
-    <div
-      class="initial ${className}"
-      style="
-        background:
-        linear-gradient(
-          145deg,
-          ${colors.main},
-          ${colors.sub}
-        );
-      "
+    <span
+      class="tag ${extra}"
     >
-      ${esc(
-        (
-          talent.name
-          || "?"
-        ).charAt(0)
-      )}
-    </div>
+
+      ${esc(text)}
+
+    </span>
+
   `;
 
 }
@@ -1080,31 +1272,60 @@ function renderDashboard() {
 
   $("#statLivers")
     .textContent =
-      state.talents.length;
+      state
+        .talents
+        .length;
 
 
   $("#statPublished")
     .textContent =
-      state.talents.filter(
-        item =>
-          item.published
-      ).length;
+
+      state.talents
+
+        .filter(
+          item =>
+            item.published
+        )
+
+        .length;
 
 
   $("#statNews")
     .textContent =
-      state.news.length;
+      state
+        .news
+        .length;
 
 
   $("#statEvents")
     .textContent =
-      state.events.length;
+      state
+        .events
+        .length;
 
 
   const top =
     getTalent(
-      state.topLiver.talentId
+      state
+        .topLiver
+        .talentId
     );
+
+
+  if(!top) {
+
+    $("#dashboardTop")
+      .innerHTML = `
+
+        <div class="empty-state">
+          TOPライバーが未設定です。
+        </div>
+
+      `;
+
+    return;
+
+  }
 
 
   const colors =
@@ -1114,111 +1335,127 @@ function renderDashboard() {
 
 
   $("#dashboardTop")
-    .innerHTML =
+    .innerHTML = `
 
-      top
+      <div
+        class="dashboard-top-visual"
+        style="
+          background:
+          linear-gradient(
+            145deg,
+            ${colors.main},
+            ${colors.sub}
+          );
+        "
+      >
 
-        ? `
+        ${
+          state.topLiver.image
 
-          <div
-            class="dashboard-top-visual"
-            style="
-              background:
-              linear-gradient(
-                145deg,
-                ${colors.main},
-                ${colors.sub}
-              );
-            "
-          >
+            ? `
+              <img
+                src="${state.topLiver.image}"
+                alt=""
+              >
+            `
 
-            ${
-              state.topLiver.image
+            : top.image
 
-                ? `
-                  <img
-                    src="${state.topLiver.image}"
-                    alt=""
-                  >
-                `
+              ? `
+                <img
+                  src="${top.image}"
+                  alt=""
+                >
+              `
 
-                : imageOrInitial(
-                    top,
-                    "top-initial"
+              : `
+
+                <div class="card-initial">
+                  ${esc(
+                    top.name
+                      .charAt(0)
+                  )}
+                </div>
+
+              `
+        }
+
+      </div>
+
+
+
+      <div class="dashboard-top-copy">
+
+        <span class="mini-label">
+          MONTHLY TOP LIVER
+        </span>
+
+
+        <h3>
+
+          ${esc(
+            state
+              .topLiver
+              .displayName
+            ||
+            top.name
+          )}
+
+        </h3>
+
+
+        <p>
+
+          ${esc(
+            state
+              .topLiver
+              .message
+            ||
+            top.message
+            ||
+            ""
+          )}
+
+        </p>
+
+
+        <div class="tag-row">
+
+          ${
+            top.platforms
+
+              .map(
+                platform =>
+                  badge(
+                    platform
                   )
-            }
+              )
 
-          </div>
+              .join("")
+          }
 
 
-          <div class="dashboard-top-copy">
+          ${
+            top.platforms.includes(
+              "IRIAM"
+            )
 
-            <span class="mini-label">
-              MONTHLY TOP LIVER
-            </span>
+            &&
+            top.iriamGeneration
 
-            <h3>
-              ${
-                esc(
-                  state.topLiver.displayName
-                  || top.name
+              ? badge(
+                  `IRIAM ${top.iriamGeneration}`,
+                  "orange"
                 )
-              }
-            </h3>
 
-            <p>
-              ${
-                esc(
-                  state.topLiver.message
-                  || top.message
-                  || ""
-                )
-              }
-            </p>
+              : ""
+          }
 
+        </div>
 
-            <div class="tag-row">
+      </div>
 
-              ${
-                top.platforms
-
-                  .map(
-                    platform =>
-                      badge(
-                        platform
-                      )
-                  )
-
-                  .join("")
-              }
-
-
-              ${
-                top.platforms.includes(
-                  "IRIAM"
-                )
-                &&
-                top.iriamGeneration
-
-                  ? badge(
-                      `IRIAM ${top.iriamGeneration}`,
-                      "orange"
-                    )
-
-                  : ""
-              }
-
-            </div>
-
-          </div>
-
-        `
-
-        : `
-          <div class="empty-state">
-            TOPライバーが未設定です。
-          </div>
-        `;
+  `;
 
 }
 
@@ -1234,31 +1471,43 @@ function matchesLiverFilter(
 ) {
 
   if(
-    filter === "ALL"
+    filter ===
+    "ALL"
   ) {
+
     return true;
+
   }
 
 
   if(
-    filter === "V"
+    filter ===
+    "V"
   ) {
+
     return (
-      talent.type === "V"
+      talent.type ===
+      "V"
     );
+
   }
 
 
   if(
-    filter === "REAL"
+    filter ===
+    "REAL"
   ) {
+
     return (
-      talent.type === "REAL"
+      talent.type ===
+      "REAL"
     );
+
   }
 
 
-  return talent.platforms
+  return talent
+    .platforms
     .includes(
       filter
     );
@@ -1322,7 +1571,8 @@ function renderLiverFilters() {
                 filter-chip
                 ${
                   currentLiverFilter
-                  === value
+                  ===
+                  value
 
                     ? "active"
 
@@ -1331,7 +1581,9 @@ function renderLiverFilters() {
               "
               data-liver-filter="${value}"
             >
+
               ${label}
+
             </button>
 
           `
@@ -1367,200 +1619,220 @@ function renderLivers() {
 
       list.length
 
-        ? list
+        ? list.map(
+            talent => {
 
-            .map(
-              talent => {
-
-                const colors =
-                  getTalentColors(
-                    talent
-                  );
-
-
-                const generation =
-
-                  talent.platforms
-                    .includes(
-                      "IRIAM"
-                    )
-
-                  &&
+              const colors =
+                getTalentColors(
                   talent
-                    .iriamGeneration
-
-                    ? badge(
-                        `IRIAM ${talent.iriamGeneration}`,
-                        "orange"
-                      )
-
-                    : "";
+                );
 
 
-                return `
+              return `
 
-                  <article
-                    class="
-                      liver-card
-                      ${
-                        talent.published
-                          ? ""
-                          : "is-hidden"
-                      }
+                <article
+                  class="
+                    liver-card
+                    ${
+                      talent.published
+                        ? ""
+                        : "is-hidden"
+                    }
+                  "
+                >
+
+
+                  <div
+                    class="liver-card-visual"
+                    style="
+                      background:
+                      linear-gradient(
+                        145deg,
+                        ${colors.main},
+                        ${colors.sub}
+                      );
                     "
                   >
 
-                    <div
-                      class="liver-card-visual"
-                      style="
-                        background:
-                        linear-gradient(
-                          145deg,
-                          ${colors.main},
-                          ${colors.sub}
-                        );
+
+                    ${
+                      talent.image
+
+                        ? `
+
+                          <img
+                            src="${talent.image}"
+                            alt="${esc(talent.name)}"
+                          >
+
+                        `
+
+                        : `
+
+                          <div class="card-initial">
+                            ${esc(
+                              talent.name
+                                .charAt(0)
+                            )}
+                          </div>
+
+                        `
+                    }
+
+
+                    <span class="type-pill">
+                      ${typeLabel(
+                        talent.type
+                      )}
+                    </span>
+
+
+                    <span
+                      class="
+                        publish-dot
+                        ${
+                          talent.published
+                            ? "on"
+                            : "off"
+                        }
                       "
                     >
 
                       ${
-                        talent.image
+                        talent.published
+                          ? "公開"
+                          : "非公開"
+                      }
 
-                          ? `
-                            <img
-                              src="${talent.image}"
-                              alt="${esc(talent.name)}"
-                            >
-                          `
+                    </span>
 
-                          : `
-                            <div class="card-initial">
-                              ${esc(
-                                talent.name
-                                  .charAt(0)
-                              )}
-                            </div>
-                          `
+
+                  </div>
+
+
+
+                  <div class="liver-card-body">
+
+
+                    <h3>
+                      ${esc(
+                        talent.name
+                      )}
+                    </h3>
+
+
+                    <small>
+                      ${esc(
+                        talent.reading
+                      )}
+                    </small>
+
+
+                    <p>
+
+                      ${esc(
+                        talent.message
+                        ||
+                        talent.bio
+                        ||
+                        ""
+                      )}
+
+                    </p>
+
+
+                    <div class="tag-row">
+
+
+                      ${
+                        talent.platforms.includes(
+                          "IRIAM"
+                        )
+
+                        &&
+                        talent.iriamGeneration
+
+                          ? badge(
+                              `IRIAM ${talent.iriamGeneration}`,
+                              "orange"
+                            )
+
+                          : ""
                       }
 
 
-                      <span class="type-pill">
-                        ${typeLabel(
-                          talent.type
-                        )}
-                      </span>
+                      ${
+                        talent.platforms
+
+                          .map(
+                            platform =>
+                              badge(
+                                platform
+                              )
+                          )
+
+                          .join("")
+                      }
 
 
-                      <span
-                        class="
-                          publish-dot
-                          ${
-                            talent.published
-                              ? "on"
-                              : "off"
-                          }
-                        "
+                    </div>
+
+
+
+                    <div class="card-actions">
+
+
+                      <button
+                        class="ghost-button"
+                        data-edit-liver="${talent.id}"
                       >
+                        EDIT
+                      </button>
+
+
+                      <button
+                        class="ghost-button"
+                        data-toggle-liver="${talent.id}"
+                      >
+
                         ${
                           talent.published
-                            ? "公開"
-                            : "非公開"
+                            ? "HIDE"
+                            : "SHOW"
                         }
-                      </span>
+
+                      </button>
+
+
+                      <button
+                        class="danger-button"
+                        data-delete-liver="${talent.id}"
+                      >
+                        DELETE
+                      </button>
+
 
                     </div>
 
 
-                    <div class="liver-card-body">
-
-                      <h3>
-                        ${esc(
-                          talent.name
-                        )}
-                      </h3>
-
-                      <small>
-                        ${esc(
-                          talent.reading
-                        )}
-                      </small>
-
-                      <p>
-                        ${esc(
-                          talent.message
-                          ||
-                          talent.bio
-                          ||
-                          ""
-                        )}
-                      </p>
+                  </div>
 
 
-                      <div class="tag-row">
+                </article>
 
-                        ${generation}
+              `;
 
-                        ${
-                          talent.platforms
+            }
+          )
 
-                            .map(
-                              platform =>
-                                badge(
-                                  platform
-                                )
-                            )
-
-                            .join("")
-                        }
-
-                      </div>
-
-
-                      <div class="card-actions">
-
-                        <button
-                          class="ghost-button"
-                          data-edit-liver="${talent.id}"
-                        >
-                          EDIT
-                        </button>
-
-
-                        <button
-                          class="ghost-button"
-                          data-toggle-liver="${talent.id}"
-                        >
-                          ${
-                            talent.published
-                              ? "HIDE"
-                              : "SHOW"
-                          }
-                        </button>
-
-
-                        <button
-                          class="danger-button"
-                          data-delete-liver="${talent.id}"
-                        >
-                          DELETE
-                        </button>
-
-                      </div>
-
-                    </div>
-
-                  </article>
-
-                `;
-
-              }
-            )
-
-            .join("")
+          .join("")
 
         : `
+
           <div class="empty-state">
             該当するライバーはいません。
           </div>
+
         `;
 
 }
@@ -1585,13 +1857,22 @@ function renderTopPanel() {
 
           <option
             value="${talent.id}"
+
             ${
-              top.talentId === talent.id
+              top.talentId
+              ===
+              talent.id
+
                 ? "selected"
+
                 : ""
             }
           >
-            ${esc(talent.name)}
+
+            ${esc(
+              talent.name
+            )}
+
           </option>
 
         `
@@ -1615,6 +1896,7 @@ function renderTopPanel() {
   $("#topPanelContent")
     .innerHTML = `
 
+
       <div class="two-pane">
 
 
@@ -1623,7 +1905,9 @@ function renderTopPanel() {
           class="editor-card form-grid"
         >
 
+
           <div class="editor-head">
+
 
             <div>
 
@@ -1638,11 +1922,13 @@ function renderTopPanel() {
             </div>
 
 
+
             <label class="switch-row">
 
               <input
                 id="topPublished"
                 type="checkbox"
+
                 ${
                   top.published
                     ? "checked"
@@ -1656,7 +1942,9 @@ function renderTopPanel() {
 
             </label>
 
+
           </div>
+
 
 
           <label>
@@ -1669,10 +1957,13 @@ function renderTopPanel() {
               id="topTalentId"
               required
             >
+
               ${talentOptions}
+
             </select>
 
           </label>
+
 
 
           <label>
@@ -1684,15 +1975,16 @@ function renderTopPanel() {
             <input
               id="topDisplayName"
               maxlength="40"
-              value="${
-                esc(
-                  top.displayName
-                  || ""
-                )
-              }"
+
+              value="${esc(
+                top.displayName
+                ||
+                ""
+              )}"
             >
 
           </label>
+
 
 
           <label>
@@ -1704,15 +1996,16 @@ function renderTopPanel() {
             <input
               id="topMessage"
               maxlength="40"
-              value="${
-                esc(
-                  top.message
-                  || ""
-                )
-              }"
+
+              value="${esc(
+                top.message
+                ||
+                ""
+              )}"
             >
 
           </label>
+
 
 
           <label>
@@ -1724,16 +2017,18 @@ function renderTopPanel() {
             <input
               id="topLiveUrl"
               type="url"
+
               placeholder="https://"
-              value="${
-                esc(
-                  top.liveUrl
-                  || ""
-                )
-              }"
+
+              value="${esc(
+                top.liveUrl
+                ||
+                ""
+              )}"
             >
 
           </label>
+
 
 
           <label>
@@ -1755,13 +2050,17 @@ function renderTopPanel() {
           </label>
 
 
+
           <div class="form-actions">
+
 
             <button
               class="primary-button"
               type="submit"
             >
+
               SAVE TOP LIVER ✦
+
             </button>
 
 
@@ -1769,19 +2068,25 @@ function renderTopPanel() {
               top.image
 
                 ? `
+
                   <button
                     id="removeTopImage"
                     class="ghost-button"
                     type="button"
                   >
+
                     画像を解除
+
                   </button>
+
                 `
 
                 : ""
             }
 
+
           </div>
+
 
         </form>
 
@@ -1789,13 +2094,16 @@ function renderTopPanel() {
 
         <div class="preview-card">
 
+
           <span class="mini-label">
             PREVIEW
           </span>
 
 
+
           <div
             class="top-preview-visual"
+
             style="
               background:
               linear-gradient(
@@ -1806,32 +2114,58 @@ function renderTopPanel() {
             "
           >
 
+
             ${
               top.image
 
                 ? `
+
                   <img
                     src="${top.image}"
                     alt=""
                   >
+
                 `
 
-                : talent
+                : talent?.image
 
-                  ? imageOrInitial(
-                      talent,
-                      "top-preview-image"
-                    )
+                  ? `
 
-                  : ""
+                    <img
+                      src="${talent.image}"
+                      alt=""
+                    >
+
+                  `
+
+                  : `
+
+                    <div class="card-initial">
+
+                      ${
+                        talent
+                          ? esc(
+                              talent.name
+                                .charAt(0)
+                            )
+                          : "?"
+                      }
+
+                    </div>
+
+                  `
             }
+
 
           </div>
 
 
+
           <div class="top-preview-copy">
 
+
             <div class="tag-row">
+
 
               ${
                 talent
@@ -1850,41 +2184,47 @@ function renderTopPanel() {
                   : ""
               }
 
+
             </div>
 
 
+
             <h3>
-              ${
-                esc(
-                  top.displayName
-                  ||
-                  talent?.name
-                  ||
-                  "未設定"
-                )
-              }
+
+              ${esc(
+                top.displayName
+                ||
+                talent?.name
+                ||
+                "未設定"
+              )}
+
             </h3>
 
 
+
             <p>
-              ${
-                esc(
-                  top.message
-                  ||
-                  talent?.message
-                  ||
-                  ""
-                )
-              }
+
+              ${esc(
+                top.message
+                ||
+                talent?.message
+                ||
+                ""
+              )}
+
             </p>
+
 
           </div>
 
+
         </div>
+
 
       </div>
 
-    `;
+  `;
 
 
   $("#topForm")
@@ -1905,6 +2245,11 @@ function renderTopPanel() {
           );
 
 
+        state.topLiver
+          .talentId =
+            event.target.value;
+
+
         if(selected) {
 
           state.topLiver
@@ -1915,14 +2260,10 @@ function renderTopPanel() {
           state.topLiver
             .message =
               selected.message
-              || "";
+              ||
+              "";
 
         }
-
-
-        state.topLiver
-          .talentId =
-            event.target.value;
 
 
         renderTopPanel();
@@ -1975,9 +2316,13 @@ async function saveTopForm(
 
 
     rememberUpload(
+
       "TOP画像",
+
       image,
+
       "TOP LIVER"
+
     );
 
   }
@@ -1986,7 +2331,8 @@ async function saveTopForm(
   state.topLiver = {
 
     talentId:
-      $("#topTalentId").value,
+      $("#topTalentId")
+        .value,
 
     displayName:
       $("#topDisplayName")
@@ -2033,18 +2379,23 @@ function renderNews() {
     [
       ...state.news
     ]
+
       .sort(
         (
           a,
           b
         ) =>
+
           (
             b.date
-            || ""
+            ||
+            ""
           )
+
             .localeCompare(
               a.date
-              || ""
+              ||
+              ""
             )
       );
 
@@ -2054,127 +2405,146 @@ function renderNews() {
 
       items.length
 
-        ? items
+        ? items.map(
+            item => `
 
-            .map(
-              item => `
+              <article class="list-card">
 
-                <article class="list-card">
 
-                  <div class="list-thumb">
+                <div class="list-thumb">
+
+
+                  ${
+                    item.image
+
+                      ? `
+
+                        <img
+                          src="${item.image}"
+                          alt=""
+                        >
+
+                      `
+
+                      : `
+
+                        <span>
+                          N
+                        </span>
+
+                      `
+                  }
+
+
+                </div>
+
+
+
+                <div class="list-main">
+
+
+                  <div class="tag-row">
+
+
+                    ${badge(
+                      item.category
+                      ||
+                      "NEWS",
+                      "orange"
+                    )}
+
+
+                    ${badge(
+                      formatDate(
+                        item.date
+                      )
+                    )}
+
+
+                    ${badge(
+                      item.published
+                        ? "公開"
+                        : "非公開",
+
+                      item.published
+                        ? "green"
+                        : "gray"
+                    )}
+
+
+                  </div>
+
+
+
+                  <h3>
+                    ${esc(
+                      item.title
+                    )}
+                  </h3>
+
+
+                  <p>
+                    ${esc(
+                      item.body
+                      ||
+                      ""
+                    )}
+                  </p>
+
+
+                </div>
+
+
+
+                <div class="list-actions">
+
+
+                  <button
+                    class="ghost-button"
+                    data-edit-news="${item.id}"
+                  >
+                    EDIT
+                  </button>
+
+
+                  <button
+                    class="ghost-button"
+                    data-toggle-news="${item.id}"
+                  >
 
                     ${
-                      item.image
-
-                        ? `
-                          <img
-                            src="${item.image}"
-                            alt=""
-                          >
-                        `
-
-                        : `
-                          <span>
-                            N
-                          </span>
-                        `
+                      item.published
+                        ? "HIDE"
+                        : "SHOW"
                     }
 
-                  </div>
+                  </button>
 
 
-                  <div class="list-main">
-
-                    <div class="tag-row">
-
-                      ${
-                        badge(
-                          item.category
-                          || "NEWS",
-                          "orange"
-                        )
-                      }
-
-                      ${
-                        badge(
-                          formatDate(
-                            item.date
-                          )
-                        )
-                      }
-
-                      ${
-                        badge(
-                          item.published
-                            ? "公開"
-                            : "非公開",
-
-                          item.published
-                            ? "green"
-                            : "gray"
-                        )
-                      }
-
-                    </div>
+                  <button
+                    class="danger-button"
+                    data-delete-news="${item.id}"
+                  >
+                    DELETE
+                  </button>
 
 
-                    <h3>
-                      ${esc(
-                        item.title
-                      )}
-                    </h3>
+                </div>
 
 
-                    <p>
-                      ${esc(
-                        item.body
-                        || ""
-                      )}
-                    </p>
+              </article>
 
-                  </div>
+            `
+          )
 
-
-                  <div class="list-actions">
-
-                    <button
-                      class="ghost-button"
-                      data-edit-news="${item.id}"
-                    >
-                      EDIT
-                    </button>
-
-                    <button
-                      class="ghost-button"
-                      data-toggle-news="${item.id}"
-                    >
-                      ${
-                        item.published
-                          ? "HIDE"
-                          : "SHOW"
-                      }
-                    </button>
-
-                    <button
-                      class="danger-button"
-                      data-delete-news="${item.id}"
-                    >
-                      DELETE
-                    </button>
-
-                  </div>
-
-                </article>
-
-              `
-            )
-
-            .join("")
+          .join("")
 
         : `
+
           <div class="empty-state">
             NEWSはまだありません。
           </div>
+
         `;
 
 }
@@ -2185,12 +2555,11 @@ function renderNews() {
    EVENT
 ============================================================ */
 
-function renderEvents(
-  type
-) {
+function renderEvents(type) {
 
   const target =
-    type === "office"
+    type ===
+    "office"
 
       ? $("#officeEventList")
 
@@ -2202,7 +2571,8 @@ function renderEvents(
 
       .filter(
         event =>
-          event.type === type
+          event.type ===
+          type
       )
 
       .sort(
@@ -2210,13 +2580,17 @@ function renderEvents(
           a,
           b
         ) =>
+
           (
             b.startDate
-            || ""
+            ||
+            ""
           )
+
             .localeCompare(
               a.startDate
-              || ""
+              ||
+              ""
             )
       );
 
@@ -2225,164 +2599,178 @@ function renderEvents(
 
     items.length
 
-      ? items
+      ? items.map(
+          item => `
 
-          .map(
-            item => `
+            <article class="list-card">
 
-              <article class="list-card">
 
-                <div class="list-thumb event-thumb">
+              <div class="list-thumb event-thumb">
+
+
+                ${
+                  item.image
+
+                    ? `
+
+                      <img
+                        src="${item.image}"
+                        alt=""
+                      >
+
+                    `
+
+                    : `
+
+                      <span>
+                        E
+                      </span>
+
+                    `
+                }
+
+
+              </div>
+
+
+
+              <div class="list-main">
+
+
+                <div class="tag-row">
+
+
+                  ${badge(
+
+                    type === "office"
+
+                      ? "OFFICE"
+
+                      : (
+                          item.platform
+                          ||
+                          "PF"
+                        ),
+
+                    type === "office"
+                      ? "orange"
+                      : ""
+
+                  )}
+
+
+                  ${badge(
+                    item.status
+                    ||
+                    "開催予定"
+                  )}
+
+
+                  ${badge(
+
+                    item.published
+                      ? "公開"
+                      : "非公開",
+
+                    item.published
+                      ? "green"
+                      : "gray"
+
+                  )}
+
+
+                </div>
+
+
+
+                <h3>
+                  ${esc(
+                    item.title
+                  )}
+                </h3>
+
+
+                <p>
+
+                  ${esc(
+                    formatDate(
+                      item.startDate
+                    )
+                  )}
+
+                  -
+
+                  ${esc(
+                    formatDate(
+                      item.endDate
+                    )
+                  )}
+
+                </p>
+
+
+                <p>
+                  ${esc(
+                    item.description
+                    ||
+                    ""
+                  )}
+                </p>
+
+
+              </div>
+
+
+
+              <div class="list-actions">
+
+
+                <button
+                  class="ghost-button"
+                  data-edit-event="${item.id}"
+                >
+                  EDIT
+                </button>
+
+
+                <button
+                  class="ghost-button"
+                  data-toggle-event="${item.id}"
+                >
 
                   ${
-                    item.image
-
-                      ? `
-                        <img
-                          src="${item.image}"
-                          alt=""
-                        >
-                      `
-
-                      : `
-                        <span>
-                          E
-                        </span>
-                      `
+                    item.published
+                      ? "HIDE"
+                      : "SHOW"
                   }
 
-                </div>
+                </button>
 
 
-                <div class="list-main">
-
-                  <div class="tag-row">
-
-                    ${
-                      badge(
-
-                        type === "office"
-
-                          ? "OFFICE"
-
-                          : (
-                              item.platform
-                              || "PF"
-                            ),
-
-                        type === "office"
-                          ? "orange"
-                          : ""
-
-                      )
-                    }
+                <button
+                  class="danger-button"
+                  data-delete-event="${item.id}"
+                >
+                  DELETE
+                </button>
 
 
-                    ${
-                      badge(
-                        item.status
-                        || "開催予定"
-                      )
-                    }
+              </div>
 
 
-                    ${
-                      badge(
-                        item.published
-                          ? "公開"
-                          : "非公開",
+            </article>
 
-                        item.published
-                          ? "green"
-                          : "gray"
-                      )
-                    }
+          `
+        )
 
-                  </div>
-
-
-                  <h3>
-                    ${esc(
-                      item.title
-                    )}
-                  </h3>
-
-
-                  <p>
-
-                    ${
-                      esc(
-                        formatDate(
-                          item.startDate
-                        )
-                      )
-                    }
-
-                    -
-
-                    ${
-                      esc(
-                        formatDate(
-                          item.endDate
-                        )
-                      )
-                    }
-
-                  </p>
-
-
-                  <p>
-                    ${esc(
-                      item.description
-                      || ""
-                    )}
-                  </p>
-
-                </div>
-
-
-                <div class="list-actions">
-
-                  <button
-                    class="ghost-button"
-                    data-edit-event="${item.id}"
-                  >
-                    EDIT
-                  </button>
-
-
-                  <button
-                    class="ghost-button"
-                    data-toggle-event="${item.id}"
-                  >
-                    ${
-                      item.published
-                        ? "HIDE"
-                        : "SHOW"
-                    }
-                  </button>
-
-
-                  <button
-                    class="danger-button"
-                    data-delete-event="${item.id}"
-                  >
-                    DELETE
-                  </button>
-
-                </div>
-
-              </article>
-
-            `
-          )
-
-          .join("")
+        .join("")
 
       : `
+
         <div class="empty-state">
           イベントはまだありません。
         </div>
+
       `;
 
 }
@@ -2395,7 +2783,8 @@ function renderEvents(
 
 function renderImages() {
 
-  const derived = [];
+  const derived =
+    [];
 
 
   state.talents
@@ -2506,56 +2895,61 @@ function renderImages() {
 
       uploads.length
 
-        ? uploads
+        ? uploads.map(
+            (
+              item,
+              index
+            ) => `
 
-            .map(
-              (
-                item,
-                index
-              ) => `
-
-                <article class="image-card">
-
-                  <div class="image-card-visual">
-
-                    <img
-                      src="${item.image}"
-                      alt=""
-                    >
-
-                  </div>
+              <article class="image-card">
 
 
-                  <div class="image-card-copy">
+                <div class="image-card-visual">
 
-                    <span>
-                      ${esc(
-                        item.usage
-                        || "IMAGE"
-                      )}
-                    </span>
+                  <img
+                    src="${item.image}"
+                    alt=""
+                  >
 
-                    <strong>
-                      ${esc(
-                        item.label
-                        ||
-                        `IMAGE ${index + 1}`
-                      )}
-                    </strong>
+                </div>
 
-                  </div>
 
-                </article>
+                <div class="image-card-copy">
 
-              `
-            )
+                  <span>
+                    ${esc(
+                      item.usage
+                      ||
+                      "IMAGE"
+                    )}
+                  </span>
 
-            .join("")
+                  <strong>
+
+                    ${esc(
+                      item.label
+                      ||
+                      `IMAGE ${index + 1}`
+                    )}
+
+                  </strong>
+
+                </div>
+
+
+              </article>
+
+            `
+          )
+
+          .join("")
 
         : `
+
           <div class="empty-state">
             アップロード画像はまだありません。
           </div>
+
         `;
 
 }
@@ -2563,7 +2957,7 @@ function renderImages() {
 
 
 /* ============================================================
-   RENDER
+   RENDER ALL
 ============================================================ */
 
 function renderAll() {
@@ -2613,22 +3007,28 @@ function platformCheckboxes(
 
         <label class="check-chip">
 
+
           <input
             type="checkbox"
             name="platforms"
             value="${platform}"
+
             ${
               selected.includes(
                 platform
               )
+
                 ? "checked"
+
                 : ""
             }
           >
 
+
           <span>
             ${platform}
           </span>
+
 
         </label>
 
@@ -2657,35 +3057,59 @@ function openLiverEditor(
 
   const current =
     talent
-    || {
+    ||
+    {
 
-      id: "",
+      id:
+        "",
 
-      name: "",
+      name:
+        "",
 
-      reading: "",
+      reading:
+        "",
 
-      birthday: "",
+      birthday:
+        "",
 
-      type: "V",
+      type:
+        "V",
 
-      platforms: [],
+      platforms:
+        [],
 
-      iriamGeneration: "",
+      iriamGeneration:
+        "",
 
-      message: "",
+      message:
+        "",
 
-      bio: "",
+      bio:
+        "",
 
-      image: "",
+      image:
+        "",
 
       links: {
-        X: "",
-        IRIAM: "",
-        TikTok: "",
-        Mirrativ: "",
-        YouTube: "",
-        Twitch: ""
+
+        X:
+          "",
+
+        IRIAM:
+          "",
+
+        TikTok:
+          "",
+
+        Mirrativ:
+          "",
+
+        YouTube:
+          "",
+
+        Twitch:
+          ""
+
       },
 
       published:
@@ -2697,25 +3121,34 @@ function openLiverEditor(
   openModal(
     `
 
+
       <div class="modal-title-row">
 
+
         <div>
+
 
           <span class="mini-label">
             LIVER MANAGEMENT
           </span>
 
+
           <h2>
+
             ${
               talent
                 ? "EDIT LIVER"
                 : "ADD LIVER"
             }
+
           </h2>
+
 
         </div>
 
+
       </div>
+
 
 
       <form
@@ -2723,11 +3156,15 @@ function openLiverEditor(
         class="form-grid two-col"
       >
 
+
         <input
           id="liverId"
           type="hidden"
-          value="${esc(current.id)}"
+          value="${esc(
+            current.id
+          )}"
         >
+
 
 
         <label>
@@ -2740,10 +3177,13 @@ function openLiverEditor(
             id="liverName"
             required
             maxlength="50"
-            value="${esc(current.name)}"
+            value="${esc(
+              current.name
+            )}"
           >
 
         </label>
+
 
 
         <label>
@@ -2755,10 +3195,13 @@ function openLiverEditor(
           <input
             id="liverReading"
             maxlength="50"
-            value="${esc(current.reading)}"
+            value="${esc(
+              current.reading
+            )}"
           >
 
         </label>
+
 
 
         <label>
@@ -2771,10 +3214,13 @@ function openLiverEditor(
             id="liverBirthday"
             placeholder="09.21"
             maxlength="10"
-            value="${esc(current.birthday)}"
+            value="${esc(
+              current.birthday
+            )}"
           >
 
         </label>
+
 
 
         <label>
@@ -2785,56 +3231,76 @@ function openLiverEditor(
 
           <select id="liverType">
 
+
             <option
               value="V"
+
               ${
-                current.type === "V"
+                current.type ===
+                "V"
+
                   ? "selected"
+
                   : ""
               }
             >
+
               Vクリエイター
+
             </option>
+
 
             <option
               value="REAL"
+
               ${
-                current.type === "REAL"
+                current.type ===
+                "REAL"
+
                   ? "selected"
+
                   : ""
               }
             >
+
               リアルライバー
+
             </option>
+
 
           </select>
 
         </label>
 
 
+
         <fieldset class="full-span">
+
 
           <legend>
             配信PFタグ
           </legend>
 
+
           <div class="check-grid">
 
-            ${
-              platformCheckboxes(
-                current.platforms
-              )
-            }
+            ${platformCheckboxes(
+              current.platforms
+            )}
 
           </div>
+
 
         </fieldset>
 
 
+
         <label
           id="iriamGenerationField"
+
           class="
             full-span
+
             ${
               current.platforms
                 .includes(
@@ -2848,21 +3314,25 @@ function openLiverEditor(
           "
         >
 
+
           <span>
             IRIAM 〇期生
           </span>
 
+
           <input
             id="liverIriamGeneration"
+
             placeholder="例：1期生"
-            value="${
-              esc(
-                current.iriamGeneration
-              )
-            }"
+
+            value="${esc(
+              current.iriamGeneration
+            )}"
           >
 
+
         </label>
+
 
 
         <label class="full-span">
@@ -2874,14 +3344,14 @@ function openLiverEditor(
           <input
             id="liverMessage"
             maxlength="20"
-            value="${
-              esc(
-                current.message
-              )
-            }"
+
+            value="${esc(
+              current.message
+            )}"
           >
 
         </label>
+
 
 
         <label class="full-span">
@@ -2893,16 +3363,21 @@ function openLiverEditor(
           <textarea
             id="liverBio"
             rows="5"
-          >${esc(current.bio)}</textarea>
+          >${esc(
+            current.bio
+          )}</textarea>
 
         </label>
 
 
+
         <label class="full-span">
+
 
           <span>
             プロフィール画像
           </span>
+
 
           <input
             id="liverImageInput"
@@ -2910,11 +3385,14 @@ function openLiverEditor(
             accept="image/*"
           >
 
+
           <small class="help">
-            カラーは管理画面では変更せず、公開HP側のコードで管理します。
+            背景カラーは管理画面から変更しません。
           </small>
 
+
         </label>
+
 
 
         ${
@@ -2922,20 +3400,27 @@ function openLiverEditor(
 
             ? `
 
-              <div class="current-image full-span">
+              <div
+                class="current-image full-span"
+              >
+
 
                 <img
                   src="${current.image}"
                   alt=""
                 >
 
+
                 <button
                   id="removeLiverImage"
                   type="button"
                   class="ghost-button"
                 >
+
                   画像を解除
+
                 </button>
+
 
               </div>
 
@@ -2945,7 +3430,10 @@ function openLiverEditor(
         }
 
 
-        <div class="section-divider full-span">
+
+        <div
+          class="section-divider full-span"
+        >
 
           <span>
             X / 配信PFリンク
@@ -2954,14 +3442,17 @@ function openLiverEditor(
         </div>
 
 
+
         ${
           [
+
             "X",
             "IRIAM",
             "TikTok",
             "Mirrativ",
             "YouTube",
             "Twitch"
+
           ]
 
             .map(
@@ -2969,21 +3460,25 @@ function openLiverEditor(
 
                 <label>
 
+
                   <span>
                     ${key}
                   </span>
 
+
                   <input
                     id="link${key}"
                     type="url"
+
                     placeholder="https://"
-                    value="${
-                      esc(
-                        current.links?.[key]
-                        || ""
-                      )
-                    }"
+
+                    value="${esc(
+                      current.links?.[key]
+                      ||
+                      ""
+                    )}"
                   >
+
 
                 </label>
 
@@ -2994,11 +3489,16 @@ function openLiverEditor(
         }
 
 
-        <label class="switch-row full-span">
+
+        <label
+          class="switch-row full-span"
+        >
+
 
           <input
             id="liverPublished"
             type="checkbox"
+
             ${
               current.published
                 ? "checked"
@@ -3006,31 +3506,44 @@ function openLiverEditor(
             }
           >
 
+
           <span>
             公開する
           </span>
 
+
         </label>
 
 
-        <div class="form-actions full-span">
+
+        <div
+          class="form-actions full-span"
+        >
+
 
           <button
             class="primary-button"
             type="submit"
           >
+
             SAVE LIVER ✦
+
           </button>
+
 
           <button
             class="ghost-button"
             type="button"
             data-close-modal
           >
+
             キャンセル
+
           </button>
 
+
         </div>
+
 
       </form>
 
@@ -3064,7 +3577,9 @@ function openLiverEditor(
               );
 
 
-            if(!hasIriam) {
+            if(
+              !hasIriam
+            ) {
 
               $("#liverIriamGeneration")
                 .value =
@@ -3084,23 +3599,28 @@ function openLiverEditor(
       "click",
       () => {
 
-        if(talent) {
+        if(
+          !talent
+        ) {
 
-          talent.image =
-            "";
-
-
-          saveState();
-
-
-          closeModal();
-
-
-          openLiverEditor(
-            talent.id
-          );
+          return;
 
         }
+
+
+        talent.image =
+          "";
+
+
+        saveState();
+
+
+        closeModal();
+
+
+        openLiverEditor(
+          talent.id
+        );
 
       }
     );
@@ -3145,7 +3665,8 @@ async function saveLiverForm(
 
   let image =
     existing?.image
-    || "";
+    ||
+    "";
 
 
   if(file) {
@@ -3157,15 +3678,17 @@ async function saveLiverForm(
 
 
     rememberUpload(
+
       $("#liverName")
         .value
         .trim()
-        ||
-        "プロフィール画像",
+      ||
+      "プロフィール画像",
 
       image,
 
       "PROFILE"
+
     );
 
   }
@@ -3175,6 +3698,7 @@ async function saveLiverForm(
     $$(
       "input[name='platforms']:checked"
     )
+
       .map(
         input =>
           input.value
@@ -3190,9 +3714,13 @@ async function saveLiverForm(
   const id =
     existingId
     ||
-    slugify(name)
+    slugify(
+      name
+    )
     ||
-    uid("liver");
+    uid(
+      "liver"
+    );
 
 
   const next = {
@@ -3227,6 +3755,7 @@ async function saveLiverForm(
     platforms,
 
     iriamGeneration:
+
       platforms.includes(
         "IRIAM"
       )
@@ -3322,12 +3851,17 @@ async function saveLiverForm(
 
 
 
+/* ============================================================
+   SLUG
+============================================================ */
+
 function slugify(value) {
 
   const slug =
     String(
       value
-      || ""
+      ||
+      ""
     )
 
       .trim()
@@ -3343,6 +3877,13 @@ function slugify(value) {
         /^-+|-+$/g,
         ""
       );
+
+
+  if(!slug) {
+
+    return "";
+
+  }
 
 
   return state.talents
@@ -3374,17 +3915,22 @@ function openNewsEditor(
       row =>
         row.id === id
     )
+
     ||
+
     {
 
-      id: "",
+      id:
+        "",
 
-      title: "",
+      title:
+        "",
 
       category:
         "NEWS",
 
-      body: "",
+      body:
+        "",
 
       date:
         new Date()
@@ -3394,9 +3940,11 @@ function openNewsEditor(
             10
           ),
 
-      image: "",
+      image:
+        "",
 
-      url: "",
+      url:
+        "",
 
       published:
         true
@@ -3407,25 +3955,28 @@ function openNewsEditor(
   openModal(
     `
 
+
       <div class="modal-title-row">
 
-        <div>
 
-          <span class="mini-label">
-            NEWS
-          </span>
+        <span class="mini-label">
+          NEWS
+        </span>
 
-          <h2>
-            ${
-              id
-                ? "EDIT NEWS"
-                : "ADD NEWS"
-            }
-          </h2>
 
-        </div>
+        <h2>
+
+          ${
+            id
+              ? "EDIT NEWS"
+              : "ADD NEWS"
+          }
+
+        </h2>
+
 
       </div>
+
 
 
       <form
@@ -3433,11 +3984,15 @@ function openNewsEditor(
         class="form-grid two-col"
       >
 
+
         <input
           id="newsId"
           type="hidden"
-          value="${esc(item.id)}"
+          value="${esc(
+            item.id
+          )}"
         >
+
 
 
         <label class="full-span">
@@ -3449,10 +4004,14 @@ function openNewsEditor(
           <input
             id="newsTitle"
             required
-            value="${esc(item.title)}"
+
+            value="${esc(
+              item.title
+            )}"
           >
 
         </label>
+
 
 
         <label>
@@ -3463,10 +4022,14 @@ function openNewsEditor(
 
           <input
             id="newsCategory"
-            value="${esc(item.category)}"
+
+            value="${esc(
+              item.category
+            )}"
           >
 
         </label>
+
 
 
         <label>
@@ -3478,10 +4041,14 @@ function openNewsEditor(
           <input
             id="newsDate"
             type="date"
-            value="${esc(item.date)}"
+
+            value="${esc(
+              item.date
+            )}"
           >
 
         </label>
+
 
 
         <label class="full-span">
@@ -3493,9 +4060,12 @@ function openNewsEditor(
           <textarea
             id="newsBody"
             rows="6"
-          >${esc(item.body)}</textarea>
+          >${esc(
+            item.body
+          )}</textarea>
 
         </label>
+
 
 
         <label class="full-span">
@@ -3508,10 +4078,14 @@ function openNewsEditor(
             id="newsUrl"
             type="url"
             placeholder="https://"
-            value="${esc(item.url)}"
+
+            value="${esc(
+              item.url
+            )}"
           >
 
         </label>
+
 
 
         <label class="full-span">
@@ -3529,31 +4103,15 @@ function openNewsEditor(
         </label>
 
 
-        ${
-          item.image
 
-            ? `
-
-              <div class="current-image full-span">
-
-                <img
-                  src="${item.image}"
-                  alt=""
-                >
-
-              </div>
-
-            `
-
-            : ""
-        }
-
-
-        <label class="switch-row full-span">
+        <label
+          class="switch-row full-span"
+        >
 
           <input
             id="newsPublished"
             type="checkbox"
+
             ${
               item.published
                 ? "checked"
@@ -3568,7 +4126,10 @@ function openNewsEditor(
         </label>
 
 
-        <div class="form-actions full-span">
+
+        <div
+          class="form-actions full-span"
+        >
 
           <button
             class="primary-button"
@@ -3577,15 +4138,8 @@ function openNewsEditor(
             SAVE NEWS ✦
           </button>
 
-          <button
-            class="ghost-button"
-            type="button"
-            data-close-modal
-          >
-            キャンセル
-          </button>
-
         </div>
+
 
       </form>
 
@@ -3630,7 +4184,8 @@ async function saveNewsForm(
 
   let image =
     existing?.image
-    || "";
+    ||
+    "";
 
 
   if(file) {
@@ -3646,8 +4201,8 @@ async function saveNewsForm(
       $("#newsTitle")
         .value
         .trim()
-        ||
-        "NEWS画像",
+      ||
+      "NEWS画像",
 
       image,
 
@@ -3663,7 +4218,9 @@ async function saveNewsForm(
     id:
       id
       ||
-      uid("news"),
+      uid(
+        "news"
+      ),
 
     title:
       $("#newsTitle")
@@ -3750,32 +4307,44 @@ function openEventEditor(
 
   const item =
     existing
+
     ||
+
     {
 
-      id: "",
+      id:
+        "",
 
       type,
 
       platform:
-        type === "platform"
+        type ===
+        "platform"
+
           ? "IRIAM"
+
           : "",
 
-      title: "",
+      title:
+        "",
 
-      description: "",
+      description:
+        "",
 
-      startDate: "",
+      startDate:
+        "",
 
-      endDate: "",
+      endDate:
+        "",
 
       status:
         "開催予定",
 
-      image: "",
+      image:
+        "",
 
-      url: "",
+      url:
+        "",
 
       published:
         true
@@ -3786,33 +4355,37 @@ function openEventEditor(
   openModal(
     `
 
+
       <div class="modal-title-row">
 
-        <div>
 
-          <span class="mini-label">
+        <span class="mini-label">
 
-            ${
-              type === "office"
-                ? "OFFICE EVENT"
-                : "PF EVENT"
-            }
+          ${
+            type ===
+            "office"
 
-          </span>
+              ? "OFFICE EVENT"
 
-          <h2>
+              : "PF EVENT"
+          }
 
-            ${
-              id
-                ? "EDIT EVENT"
-                : "ADD EVENT"
-            }
+        </span>
 
-          </h2>
 
-        </div>
+        <h2>
+
+          ${
+            id
+              ? "EDIT EVENT"
+              : "ADD EVENT"
+          }
+
+        </h2>
+
 
       </div>
+
 
 
       <form
@@ -3820,17 +4393,24 @@ function openEventEditor(
         class="form-grid two-col"
       >
 
+
         <input
           id="eventId"
           type="hidden"
-          value="${esc(item.id)}"
+          value="${esc(
+            item.id
+          )}"
         >
+
 
         <input
           id="eventType"
           type="hidden"
-          value="${esc(item.type)}"
+          value="${esc(
+            item.type
+          )}"
         >
+
 
 
         <label class="full-span">
@@ -3842,14 +4422,19 @@ function openEventEditor(
           <input
             id="eventTitle"
             required
-            value="${esc(item.title)}"
+
+            value="${esc(
+              item.title
+            )}"
           >
 
         </label>
 
 
+
         ${
-          type === "platform"
+          type ===
+          "platform"
 
             ? `
 
@@ -3862,9 +4447,14 @@ function openEventEditor(
                 <select id="eventPlatform">
 
                   <option
+                    value="IRIAM"
+
                     ${
-                      item.platform === "IRIAM"
+                      item.platform ===
+                      "IRIAM"
+
                         ? "selected"
+
                         : ""
                     }
                   >
@@ -3872,9 +4462,14 @@ function openEventEditor(
                   </option>
 
                   <option
+                    value="TikTok"
+
                     ${
-                      item.platform === "TikTok"
+                      item.platform ===
+                      "TikTok"
+
                         ? "selected"
+
                         : ""
                     }
                   >
@@ -3882,9 +4477,14 @@ function openEventEditor(
                   </option>
 
                   <option
+                    value="Mirrativ"
+
                     ${
-                      item.platform === "Mirrativ"
+                      item.platform ===
+                      "Mirrativ"
+
                         ? "selected"
+
                         : ""
                     }
                   >
@@ -3909,6 +4509,7 @@ function openEventEditor(
         }
 
 
+
         <label>
 
           <span>
@@ -3918,9 +4519,14 @@ function openEventEditor(
           <select id="eventStatus">
 
             <option
+              value="開催予定"
+
               ${
-                item.status === "開催予定"
+                item.status ===
+                "開催予定"
+
                   ? "selected"
+
                   : ""
               }
             >
@@ -3928,9 +4534,14 @@ function openEventEditor(
             </option>
 
             <option
+              value="開催中"
+
               ${
-                item.status === "開催中"
+                item.status ===
+                "開催中"
+
                   ? "selected"
+
                   : ""
               }
             >
@@ -3938,9 +4549,14 @@ function openEventEditor(
             </option>
 
             <option
+              value="終了"
+
               ${
-                item.status === "終了"
+                item.status ===
+                "終了"
+
                   ? "selected"
+
                   : ""
               }
             >
@@ -3952,6 +4568,7 @@ function openEventEditor(
         </label>
 
 
+
         <label>
 
           <span>
@@ -3961,10 +4578,14 @@ function openEventEditor(
           <input
             id="eventStart"
             type="date"
-            value="${esc(item.startDate)}"
+
+            value="${esc(
+              item.startDate
+            )}"
           >
 
         </label>
+
 
 
         <label>
@@ -3976,10 +4597,14 @@ function openEventEditor(
           <input
             id="eventEnd"
             type="date"
-            value="${esc(item.endDate)}"
+
+            value="${esc(
+              item.endDate
+            )}"
           >
 
         </label>
+
 
 
         <label class="full-span">
@@ -3991,9 +4616,12 @@ function openEventEditor(
           <textarea
             id="eventDescription"
             rows="5"
-          >${esc(item.description)}</textarea>
+          >${esc(
+            item.description
+          )}</textarea>
 
         </label>
+
 
 
         <label class="full-span">
@@ -4006,10 +4634,14 @@ function openEventEditor(
             id="eventUrl"
             type="url"
             placeholder="https://"
-            value="${esc(item.url)}"
+
+            value="${esc(
+              item.url
+            )}"
           >
 
         </label>
+
 
 
         <label class="full-span">
@@ -4027,31 +4659,15 @@ function openEventEditor(
         </label>
 
 
-        ${
-          item.image
 
-            ? `
-
-              <div class="current-image full-span">
-
-                <img
-                  src="${item.image}"
-                  alt=""
-                >
-
-              </div>
-
-            `
-
-            : ""
-        }
-
-
-        <label class="switch-row full-span">
+        <label
+          class="switch-row full-span"
+        >
 
           <input
             id="eventPublished"
             type="checkbox"
+
             ${
               item.published
                 ? "checked"
@@ -4066,7 +4682,10 @@ function openEventEditor(
         </label>
 
 
-        <div class="form-actions full-span">
+
+        <div
+          class="form-actions full-span"
+        >
 
           <button
             class="primary-button"
@@ -4075,15 +4694,8 @@ function openEventEditor(
             SAVE EVENT ✦
           </button>
 
-          <button
-            class="ghost-button"
-            type="button"
-            data-close-modal
-          >
-            キャンセル
-          </button>
-
         </div>
+
 
       </form>
 
@@ -4128,7 +4740,8 @@ async function saveEventForm(
 
   let image =
     existing?.image
-    || "";
+    ||
+    "";
 
 
   if(file) {
@@ -4144,8 +4757,8 @@ async function saveEventForm(
       $("#eventTitle")
         .value
         .trim()
-        ||
-        "イベント画像",
+      ||
+      "イベント画像",
 
       image,
 
@@ -4161,7 +4774,9 @@ async function saveEventForm(
     id:
       id
       ||
-      uid("event"),
+      uid(
+        "event"
+      ),
 
     type:
       $("#eventType")
@@ -4248,27 +4863,26 @@ function openStandaloneImageUploader() {
   openModal(
     `
 
+
       <div class="modal-title-row">
 
-        <div>
+        <span class="mini-label">
+          IMAGE LIBRARY
+        </span>
 
-          <span class="mini-label">
-            IMAGE LIBRARY
-          </span>
-
-          <h2>
-            UPLOAD IMAGE
-          </h2>
-
-        </div>
+        <h2>
+          UPLOAD IMAGE
+        </h2>
 
       </div>
+
 
 
       <form
         id="imageUploadForm"
         class="form-grid"
       >
+
 
         <label>
 
@@ -4283,6 +4897,7 @@ function openStandaloneImageUploader() {
           >
 
         </label>
+
 
 
         <label>
@@ -4318,6 +4933,7 @@ function openStandaloneImageUploader() {
         </label>
 
 
+
         <label>
 
           <span>
@@ -4334,6 +4950,7 @@ function openStandaloneImageUploader() {
         </label>
 
 
+
         <div class="form-actions">
 
           <button
@@ -4344,6 +4961,7 @@ function openStandaloneImageUploader() {
           </button>
 
         </div>
+
 
       </form>
 
@@ -4427,26 +5045,15 @@ function toast(message) {
 
   toast.timer =
     setTimeout(
-      () =>
+      () => {
 
         node.classList.remove(
           "show"
-        ),
+        );
 
+      },
       2200
     );
-
-}
-
-
-
-function confirmDelete(
-  message
-) {
-
-  return window.confirm(
-    message
-  );
 
 }
 
@@ -4457,6 +5064,7 @@ function confirmDelete(
 ============================================================ */
 
 function bindEvents() {
+
 
   $("#loginForm")
     .addEventListener(
@@ -4479,11 +5087,12 @@ function bindEvents() {
 
         if(
           email ===
-            DEMO_LOGIN.email
+          DEMO_LOGIN.email
 
           &&
+
           password ===
-            DEMO_LOGIN.password
+          DEMO_LOGIN.password
         ) {
 
           sessionStorage.setItem(
@@ -4513,6 +5122,7 @@ function bindEvents() {
     );
 
 
+
   $("#logoutButton")
     .addEventListener(
       "click",
@@ -4529,19 +5139,25 @@ function bindEvents() {
     );
 
 
+
   $$(".side-link")
     .forEach(
-      button =>
+      button => {
 
         button.addEventListener(
           "click",
-          () =>
+          () => {
 
             setPanel(
               button.dataset.panel
-            )
-        )
+            );
+
+          }
+        );
+
+      }
     );
+
 
 
   $("#modalClose")
@@ -4549,6 +5165,7 @@ function bindEvents() {
       "click",
       closeModal
     );
+
 
 
   $("#modal")
@@ -4569,9 +5186,11 @@ function bindEvents() {
     );
 
 
+
   document.addEventListener(
     "click",
     event => {
+
 
       const close =
         event.target.closest(
@@ -4643,10 +5262,10 @@ function bindEvents() {
           item.published =
             !item.published;
 
+
+          saveState();
+
         }
-
-
-        saveState();
 
       }
 
@@ -4660,34 +5279,38 @@ function bindEvents() {
 
       if(
         deleteLiver
+
         &&
-        confirmDelete(
+
+        confirm(
           "このライバーを削除しますか？"
         )
       ) {
 
+        const id =
+          deleteLiver.dataset
+            .deleteLiver;
+
+
         state.talents =
           state.talents.filter(
             item =>
-              item.id !==
-              deleteLiver.dataset
-                .deleteLiver
+              item.id !== id
           );
 
 
         if(
           state.topLiver
-            .talentId
-          ===
-          deleteLiver.dataset
-            .deleteLiver
+            .talentId ===
+          id
         ) {
 
           state.topLiver
             .talentId =
               state.talents[0]
                 ?.id
-              || "";
+              ||
+              "";
 
         }
 
@@ -4737,10 +5360,10 @@ function bindEvents() {
           item.published =
             !item.published;
 
+
+          saveState();
+
         }
-
-
-        saveState();
 
       }
 
@@ -4754,8 +5377,10 @@ function bindEvents() {
 
       if(
         deleteNews
+
         &&
-        confirmDelete(
+
+        confirm(
           "このNEWSを削除しますか？"
         )
       ) {
@@ -4827,10 +5452,10 @@ function bindEvents() {
           item.published =
             !item.published;
 
+
+          saveState();
+
         }
-
-
-        saveState();
 
       }
 
@@ -4844,8 +5469,10 @@ function bindEvents() {
 
       if(
         deleteEvent
+
         &&
-        confirmDelete(
+
+        confirm(
           "このイベントを削除しますか？"
         )
       ) {
@@ -4863,44 +5490,62 @@ function bindEvents() {
 
       }
 
+
     }
   );
+
 
 
   $("#addLiverButton")
     .addEventListener(
       "click",
-      () =>
-        openLiverEditor()
+      () => {
+
+        openLiverEditor();
+
+      }
     );
+
 
 
   $("#addNewsButton")
     .addEventListener(
       "click",
-      () =>
-        openNewsEditor()
+      () => {
+
+        openNewsEditor();
+
+      }
     );
+
 
 
   $("#addOfficeEventButton")
     .addEventListener(
       "click",
-      () =>
+      () => {
+
         openEventEditor(
           "office"
-        )
+        );
+
+      }
     );
+
 
 
   $("#addPlatformEventButton")
     .addEventListener(
       "click",
-      () =>
+      () => {
+
         openEventEditor(
           "platform"
-        )
+        );
+
+      }
     );
+
 
 
   $("#uploadImageButton")
@@ -4910,17 +5555,20 @@ function bindEvents() {
     );
 
 
+
   $("#resetDemoButton")
     .addEventListener(
       "click",
       () => {
 
         if(
-          !confirmDelete(
-            "CodePenデモの内容を初期状態に戻しますか？"
+          !confirm(
+            "保存内容を初期状態へ戻しますか？"
           )
         ) {
+
           return;
+
         }
 
 
@@ -4939,11 +5587,12 @@ function bindEvents() {
 
 
         toast(
-          "デモデータを初期化しました"
+          "データを初期化しました"
         );
 
       }
     );
+
 
 
   document.addEventListener(
@@ -4962,23 +5611,27 @@ function bindEvents() {
     }
   );
 
+
 }
 
 
 
 /* ============================================================
-   INIT
+   INITIALIZE
 ============================================================ */
 
 function init() {
 
   bindEvents();
 
+
   initAuth();
+
 
   setPanel(
     "dashboard"
   );
+
 
   renderAll();
 
