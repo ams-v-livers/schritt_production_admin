@@ -1,15 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="robots"
+    content="noindex,nofollow"
+  >
+
+  <meta
+    name="theme-color"
+    content="#173f87"
+  >
+
+  <title>
+    Schritt Production Admin
+  </title>
+
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <link
+    rel="stylesheet"
+    href="./style.css"
+  >
+
+</head>
+
+
+<body>
+
+
 <div id="app">
 
-  <!-- ==========================================
+
+  <!-- =========================================================
        LOGIN
-  =========================================== -->
+  ========================================================== -->
 
-  <section id="loginView" class="login-view">
+  <section
+    id="loginView"
+    class="login-view"
+  >
 
-    <div class="login-decoration login-decoration-a"></div>
-    <div class="login-decoration login-decoration-b"></div>
+    <div
+      class="login-decoration login-decoration-a"
+    ></div>
+
+    <div
+      class="login-decoration login-decoration-b"
+    ></div>
+
 
     <div class="login-card">
+
 
       <div class="login-brand">
 
@@ -17,9 +83,11 @@
           SCHRITT PRODUCTION
         </span>
 
+
         <h1>
           ADMIN<span>.</span>
         </h1>
+
 
         <p>
           運営専用コンテンツ管理
@@ -28,10 +96,18 @@
       </div>
 
 
-      <form id="loginForm" class="login-form">
+
+      <form
+        id="loginForm"
+        class="login-form"
+      >
+
 
         <label>
-          <span>EMAIL</span>
+
+          <span>
+            EMAIL
+          </span>
 
           <input
             id="loginEmail"
@@ -40,11 +116,16 @@
             autocomplete="email"
             required
           >
+
         </label>
 
 
+
         <label>
-          <span>PASSWORD</span>
+
+          <span>
+            PASSWORD
+          </span>
 
           <input
             id="loginPassword"
@@ -53,18 +134,26 @@
             autocomplete="current-password"
             required
           >
+
         </label>
+
 
 
         <button
           type="submit"
           class="primary-button login-button"
         >
+
           LOGIN
-          <span>✦</span>
+
+          <span>
+            ✦
+          </span>
+
         </button>
 
       </form>
+
 
 
       <p
@@ -73,10 +162,11 @@
       ></p>
 
 
+
       <div class="demo-login-note">
 
         <strong>
-          CODEPEN DEMO
+          TEST LOGIN
         </strong>
 
         <span>
@@ -85,15 +175,16 @@
 
       </div>
 
+
     </div>
 
   </section>
 
 
 
-  <!-- ==========================================
+  <!-- =========================================================
        ADMIN
-  =========================================== -->
+  ========================================================== -->
 
   <section
     id="adminView"
@@ -101,9 +192,12 @@
   >
 
 
-    <!-- SIDEBAR -->
+    <!-- =======================================================
+         SIDEBAR
+    ======================================================== -->
 
     <aside class="sidebar">
+
 
       <div class="sidebar-brand">
 
@@ -122,14 +216,21 @@
       </div>
 
 
+
       <nav class="sidebar-menu">
+
 
         <button
           class="side-link active"
           data-panel="dashboard"
         >
-          <span>01</span>
+
+          <span>
+            01
+          </span>
+
           DASHBOARD
+
         </button>
 
 
@@ -137,8 +238,13 @@
           class="side-link"
           data-panel="livers"
         >
-          <span>02</span>
+
+          <span>
+            02
+          </span>
+
           LIVER
+
         </button>
 
 
@@ -146,8 +252,13 @@
           class="side-link"
           data-panel="top"
         >
-          <span>03</span>
+
+          <span>
+            03
+          </span>
+
           TOP LIVER
+
         </button>
 
 
@@ -155,8 +266,13 @@
           class="side-link"
           data-panel="news"
         >
-          <span>04</span>
+
+          <span>
+            04
+          </span>
+
           NEWS
+
         </button>
 
 
@@ -164,8 +280,13 @@
           class="side-link"
           data-panel="office"
         >
-          <span>05</span>
+
+          <span>
+            05
+          </span>
+
           OFFICE EVENT
+
         </button>
 
 
@@ -173,8 +294,13 @@
           class="side-link"
           data-panel="platform"
         >
-          <span>06</span>
+
+          <span>
+            06
+          </span>
+
           PF EVENT
+
         </button>
 
 
@@ -182,21 +308,30 @@
           class="side-link"
           data-panel="images"
         >
-          <span>07</span>
+
+          <span>
+            07
+          </span>
+
           IMAGE
+
         </button>
+
 
       </nav>
 
 
+
       <div class="sidebar-bottom">
+
 
         <button
           id="resetDemoButton"
           class="sidebar-small-button"
         >
-          DEMO RESET
+          DATA RESET
         </button>
+
 
         <button
           id="logoutButton"
@@ -205,20 +340,27 @@
           LOGOUT
         </button>
 
+
       </div>
+
 
     </aside>
 
 
 
-    <!-- MAIN -->
+    <!-- =======================================================
+         MAIN
+    ======================================================== -->
 
     <main class="admin-main">
 
 
-      <!-- HEADER -->
+      <!-- =====================================================
+           HEADER
+      ====================================================== -->
 
       <header class="admin-header">
+
 
         <div>
 
@@ -233,28 +375,32 @@
         </div>
 
 
+
         <div class="connection-status">
 
           <span class="status-dot"></span>
 
-          CODEPEN DEMO
+          LOCAL DATA
 
         </div>
+
 
       </header>
 
 
 
-      <!-- ==========================================
+      <!-- =====================================================
            DASHBOARD
-      =========================================== -->
+      ====================================================== -->
 
       <section
         id="panel-dashboard"
         class="panel active"
       >
 
+
         <div class="stat-grid">
+
 
           <article class="stat-card">
 
@@ -267,6 +413,7 @@
             </strong>
 
           </article>
+
 
 
           <article class="stat-card">
@@ -282,6 +429,7 @@
           </article>
 
 
+
           <article class="stat-card">
 
             <span>
@@ -293,6 +441,7 @@
             </strong>
 
           </article>
+
 
 
           <article class="stat-card">
@@ -307,12 +456,16 @@
 
           </article>
 
+
         </div>
+
 
 
         <div class="dashboard-grid">
 
+
           <article class="dashboard-section">
+
 
             <div class="dashboard-section-head">
 
@@ -336,7 +489,9 @@
               class="dashboard-top"
             ></div>
 
+
           </article>
+
 
 
           <article class="dashboard-help">
@@ -345,47 +500,57 @@
               ✦
             </span>
 
+
             <div>
 
               <span class="mini-label">
                 ADMIN GUIDE
               </span>
 
+
               <h3>
                 コードを触らず更新
               </h3>
 
+
               <p>
                 ライバー情報、プロフィール画像、
                 TOPライバー、NEWS、事務所イベント、
-                PFイベントをここから管理する想定です。
+                PFイベントをここから管理します。
               </p>
 
+
               <p>
-                ライバー背景カラーのみ、
+                ライバー画像背景のメインカラーは
+                管理画面から変更せず、
                 公式HP側のコードで管理します。
               </p>
 
             </div>
 
+
           </article>
 
+
         </div>
+
 
       </section>
 
 
 
-      <!-- ==========================================
+      <!-- =====================================================
            LIVER
-      =========================================== -->
+      ====================================================== -->
 
       <section
         id="panel-livers"
         class="panel"
       >
 
+
         <div class="panel-toolbar">
+
 
           <div>
 
@@ -400,6 +565,7 @@
           </div>
 
 
+
           <button
             id="addLiverButton"
             class="primary-button"
@@ -407,7 +573,9 @@
             ＋ ADD LIVER
           </button>
 
+
         </div>
+
 
 
         <div
@@ -416,25 +584,29 @@
         ></div>
 
 
+
         <div
           id="liverGrid"
           class="liver-grid"
         ></div>
 
+
       </section>
 
 
 
-      <!-- ==========================================
+      <!-- =====================================================
            TOP LIVER
-      =========================================== -->
+      ====================================================== -->
 
       <section
         id="panel-top"
         class="panel"
       >
 
+
         <div class="panel-toolbar">
+
 
           <div>
 
@@ -448,25 +620,30 @@
 
           </div>
 
+
         </div>
 
 
+
         <div id="topPanelContent"></div>
+
 
       </section>
 
 
 
-      <!-- ==========================================
+      <!-- =====================================================
            NEWS
-      =========================================== -->
+      ====================================================== -->
 
       <section
         id="panel-news"
         class="panel"
       >
 
+
         <div class="panel-toolbar">
+
 
           <div>
 
@@ -481,6 +658,7 @@
           </div>
 
 
+
           <button
             id="addNewsButton"
             class="primary-button"
@@ -488,7 +666,9 @@
             ＋ ADD NEWS
           </button>
 
+
         </div>
+
 
 
         <div
@@ -496,20 +676,23 @@
           class="content-list"
         ></div>
 
+
       </section>
 
 
 
-      <!-- ==========================================
+      <!-- =====================================================
            OFFICE EVENT
-      =========================================== -->
+      ====================================================== -->
 
       <section
         id="panel-office"
         class="panel"
       >
 
+
         <div class="panel-toolbar">
+
 
           <div>
 
@@ -524,6 +707,7 @@
           </div>
 
 
+
           <button
             id="addOfficeEventButton"
             class="primary-button"
@@ -531,7 +715,9 @@
             ＋ ADD EVENT
           </button>
 
+
         </div>
+
 
 
         <div
@@ -539,20 +725,23 @@
           class="content-list"
         ></div>
 
+
       </section>
 
 
 
-      <!-- ==========================================
+      <!-- =====================================================
            PLATFORM EVENT
-      =========================================== -->
+      ====================================================== -->
 
       <section
         id="panel-platform"
         class="panel"
       >
 
+
         <div class="panel-toolbar">
+
 
           <div>
 
@@ -567,6 +756,7 @@
           </div>
 
 
+
           <button
             id="addPlatformEventButton"
             class="primary-button"
@@ -574,7 +764,9 @@
             ＋ ADD PF EVENT
           </button>
 
+
         </div>
+
 
 
         <div
@@ -582,20 +774,23 @@
           class="content-list"
         ></div>
 
+
       </section>
 
 
 
-      <!-- ==========================================
+      <!-- =====================================================
            IMAGE
-      =========================================== -->
+      ====================================================== -->
 
       <section
         id="panel-images"
         class="panel"
       >
 
+
         <div class="panel-toolbar">
+
 
           <div>
 
@@ -604,10 +799,11 @@
             </span>
 
             <p>
-              使用中・アップロード済み画像
+              使用中 / アップロード済み画像
             </p>
 
           </div>
+
 
 
           <button
@@ -617,7 +813,9 @@
             ＋ UPLOAD IMAGE
           </button>
 
+
         </div>
+
 
 
         <div
@@ -625,28 +823,32 @@
           class="image-library"
         ></div>
 
+
       </section>
 
 
     </main>
 
+
   </section>
 
 
 
-  <!-- ==========================================
+  <!-- =========================================================
        MODAL
-  =========================================== -->
+  ========================================================== -->
 
   <div
     id="modal"
     class="modal hidden"
   >
 
+
     <div
       id="modalCard"
       class="modal-card"
     >
+
 
       <button
         id="modalClose"
@@ -659,17 +861,30 @@
 
       <div id="modalBody"></div>
 
+
     </div>
+
 
   </div>
 
 
 
-  <!-- TOAST -->
+  <!-- =========================================================
+       TOAST
+  ========================================================== -->
 
   <div
     id="toast"
     class="toast"
   ></div>
 
+
 </div>
+
+
+<script src="./app.js"></script>
+
+
+</body>
+
+</html>
