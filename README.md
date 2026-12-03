@@ -12,10 +12,10 @@ GitHub Pages動作確認用 / localStorage版
 
 テストログイン情報▽
 
-Email
+Email ▶ 
 admin@schritt.local
 
-Password
+Password ▶ 
 schritt123
 
 管理内容▽
