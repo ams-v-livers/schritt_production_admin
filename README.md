@@ -3,7 +3,8 @@ Schritt Production Admin
 しゅりっとプロダクション運営専用管理サイト
 公式HPと別サイトとして運用
 
-version -test1.2
+version - test1.2.2
+- test1.2
 - test1.1
 - test1.0
 
