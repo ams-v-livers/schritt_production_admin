@@ -3,18 +3,8 @@
    localStorage test version
 ============================================================ */
 
-const DEMO_LOGIN = {
-  email: "admin@schritt.local",
-  password: "schritt123"
-};
-
-
 const STORAGE_KEY =
   "schritt_production_admin_v3";
-
-
-const LOGIN_KEY =
-  "schritt_production_admin_login";
 
 
 /* ============================================================
@@ -642,16 +632,19 @@ const DEFAULT_DATA = {
 };
 
 
-let state =
-  loadState();
+let state = loadState();
+let cmsRevision = null;
+let cmsLastSavedState = null;
+let cmsSaveInProgress = false;
+let cmsImportCandidate = null;
 
 
 let currentLiverFilter =
   "ALL";
 
 
-let editorTempImage =
-  "";
+let editorTempImage = "";
+let editorImageRemoved = false;
 
 
 let editorDetectedTransparency =
@@ -821,88 +814,52 @@ function normalizeState(raw) {
     );
 
 
+  next.talents.forEach(t => {
+    delete t.bio;
+    for (const k of Object.keys(t.links || {})) if (t.links[k] === "#") t.links[k] = "";
+  });
+  if (next.topLiver?.liveUrl === "#") next.topLiver.liveUrl = "";
+  for (const item of [...next.news, ...next.events]) if (item.url === "#") item.url = "";
   return next;
 
 }
 
 
 function loadState() {
-
-  try {
-
-    const saved =
-      localStorage.getItem(
-        STORAGE_KEY
-      );
-
-
-    return normalizeState(
-
-      saved
-
-        ? JSON.parse(
-            saved
-          )
-
-        : clone(
-            DEFAULT_DATA
-          )
-
-    );
-
-  }
-
-  catch(error) {
-
-    return normalizeState(
-      clone(
-        DEFAULT_DATA
-      )
-    );
-
-  }
-
+  // Default data is never published automatically. The official HP's existing
+  // content is imported after successful ADMIN authentication.
+  return normalizeState(clone(DEFAULT_DATA));
 }
 
-
-function saveState(
-  message = ""
-) {
-
+async function saveState(message = "") {
+  if (!cmsEnabled()) {
+    alert("Supabaseが未設定のため保存できません。");
+    return;
+  }
+  if (cmsSaveInProgress) {
+    toast("保存処理中です。");
+    return;
+  }
+  cmsSaveInProgress = true;
+  $("#adminView")?.classList.add("cms-saving");
   try {
-
-    localStorage.setItem(
-
-      STORAGE_KEY,
-
-      JSON.stringify(
-        state
-      )
-
-    );
-
-
+    const prepared = await cmsPrepareStateForStorage(state);
+    cmsRevision = await cmsWritePrivateState(prepared, cmsRevision);
+    state = normalizeState(prepared);
+    cmsLastSavedState = clone(state);
     renderAll();
-
-
-    if(message) {
-
-      toast(
-        message
-      );
-
+    toast(message || "保存しました。公式HPにも反映されます。");
+  } catch (error) {
+    console.error("CMS保存失敗", error);
+    if (cmsLastSavedState) {
+      state = normalizeState(clone(cmsLastSavedState));
+      renderAll();
     }
-
+    alert("保存できませんでした。変更は公開HPに反映されていません。\n" + (error.message || error));
+  } finally {
+    cmsSaveInProgress = false;
+    $("#adminView")?.classList.remove("cms-saving");
   }
-
-  catch(error) {
-
-    alert(
-      "保存容量を超えました。画像サイズを小さくして再度お試しください。"
-    );
-
-  }
-
 }
 
 
@@ -1833,6 +1790,7 @@ function rememberUpload(
 ============================================================ */
 
 function showLogin() {
+  $("#cmsSetupView")?.classList.add("hidden");
 
   $("#loginView")
     .classList
@@ -1851,6 +1809,7 @@ function showLogin() {
 
 
 function showAdmin() {
+  $("#cmsSetupView")?.classList.add("hidden");
 
   $("#loginView")
     .classList
@@ -1871,22 +1830,108 @@ function showAdmin() {
 }
 
 
-function initAuth() {
+function cmsSetImportCandidate(raw, source) {
+  if (!raw || typeof raw !== "object" ||
+      !["talents","news","events"].every(k => Array.isArray(raw[k])) ||
+      !["talents","news","events","uploads","backgrounds"].every(k =>
+        raw[k] == null || (Array.isArray(raw[k]) &&
+          raw[k].every(item => item && typeof item === "object" && !Array.isArray(item)))))
+    throw new Error("ADMINのバックアップデータ形式ではありません。");
+  cmsImportCandidate = clone(raw);
+  $("#cmsSetupSource").textContent = source + " / ライバー " + raw.talents.length +
+    "名 / NEWS " + raw.news.length + "件 / イベント " + raw.events.length +
+    "件 / 登録画像 " + (raw.uploads || []).length + "件 / 背景 " + (raw.backgrounds || []).length + "件";
+  $("#cmsSetupNames").textContent = raw.talents.map(t => t.name || "名称未設定").join(" / ");
+  $("#cmsSetupBackup").disabled = false;
+  $("#cmsSetupImport").disabled = false;
+  $("#cmsSetupStatus").textContent = "内容を確認し、先にバックアップを保存してください。";
+}
+function cmsDownloadBackup(raw) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(raw,null,2)], {type:"application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "schritt-admin-backup-" + new Date().toISOString().slice(0,10) + ".json";
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+function cmsShowFirstSetup() {
+  cmsImportCandidate = null;
+  $("#loginView").classList.add("hidden");
+  $("#adminView").classList.add("hidden");
+  $("#cmsSetupView").classList.remove("hidden");
+  $("#cmsSetupBackup").disabled = true;
+  $("#cmsSetupImport").disabled = true;
+  $("#cmsSetupNames").textContent = "";
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored !== null) {
+      cmsSetImportCandidate(JSON.parse(stored), "このブラウザに保存されていたADMINデータ");
+      return;
+    }
+    $("#cmsSetupSource").textContent = "このブラウザに既存ADMINデータが見つかりません。";
+    $("#cmsSetupStatus").textContent = "以前のADMINを使ったブラウザでログインするか、バックアップJSONを選択してください。";
+  } catch (error) {
+    $("#cmsSetupSource").textContent = "既存ADMINデータを読み込めませんでした。";
+    $("#cmsSetupStatus").textContent = error.message || String(error);
+  }
+}
+async function cmsImportInitialState() {
+  if (cmsSaveInProgress || !cmsImportCandidate || cmsRevision !== null) return;
+  if (!confirm("表示中のデータをSupabaseに初回登録します。公開設定がONの情報は公開用データにも保存されます。よろしいですか？")) return;
+  cmsSaveInProgress = true;
+  const controls = $$("#cmsSetupView button, #cmsSetupView input");
+  controls.forEach(el => el.disabled = true);
+  $("#cmsSetupStatus").textContent = "画像をアップロードし、初回データを保存しています。画面を閉じないでください。";
+  try {
+    await cmsAssertEditor();
+    if (await cmsReadPrivateState()) throw new Error("既に他の運営が初回登録しました。再ログインしてください。");
+    const prepared = await cmsPrepareStateForStorage(normalizeState(clone(cmsImportCandidate)));
+    cmsRevision = await cmsWritePrivateState(prepared, null);
+    state = normalizeState(prepared);
+    cmsLastSavedState = clone(state);
+    cmsImportCandidate = null;
+    $(".connection-status").textContent = "SUPABASE CONNECTED";
+    showAdmin();
+    alert("初回登録が完了しました。旧ブラウザデータは削除していません。");
+  } catch (error) {
+    console.error("初回登録失敗",error);
+    $("#cmsSetupStatus").textContent = "初回登録できませんでした。既存ブラウザデータは保持しています。 " + (error.message || error);
+  } finally {
+    cmsSaveInProgress = false;
+    controls.forEach(el => el.disabled = false);
+    $("#cmsSetupBackup").disabled = !cmsImportCandidate;
+    $("#cmsSetupImport").disabled = !cmsImportCandidate;
+  }
+}
 
-  sessionStorage.getItem(
-    LOGIN_KEY
-  )
-  ===
-  "1"
-
-    ? showAdmin()
-
-    : showLogin();
-
+async function initAuth() {
+  showLogin();
+  const messageNode = $("#loginMessage");
+  if (!cmsEnabled()) {
+    messageNode.textContent = "Supabase未設定：cms-config.jsにURLと公開キーを設定してください。";
+    return;
+  }
+  try {
+    const session = await cmsSession();
+    if (!session) return;
+    await cmsAssertEditor();
+    const record = await cmsReadPrivateState();
+    cmsRevision = record?.revision ?? null;
+    if (!record) { cmsShowFirstSetup(); return; }
+    state = normalizeState(clone(record.content));
+    cmsLastSavedState = clone(state);
+    $(".connection-status").textContent = "SUPABASE CONNECTED";
+    showAdmin();
+  } catch (error) {
+    console.error("CMS認証失敗", error);
+    messageNode.textContent = "管理者ログインを確認できません：" + (error.message || error);
+    showLogin();
+  }
 }
 
 
 /* ============================================================
+   PANEL/* ============================================================
    PANEL
 ============================================================ */
 
@@ -1930,26 +1975,13 @@ function setPanel(name) {
 
   const titles = {
 
-    dashboard:
-      "DASHBOARD",
-
-    livers:
-      "LIVER MANAGEMENT",
-
-    top:
-      "TOP LIVER",
-
-    news:
-      "NEWS",
-
-    office:
-      "OFFICE EVENT",
-
-    platform:
-      "PF EVENT",
-
-    images:
-      "IMAGE LIBRARY"
+    dashboard: "ダッシュボード",
+    livers: "ライバー管理",
+    top: "月間TOPライバー",
+    news: "ニュース管理",
+    office: "事務所内イベント",
+    platform: "PFイベント",
+    images: "画像管理"
 
   };
 
@@ -2022,12 +2054,9 @@ function closeModal() {
     );
 
 
-  editorTempImage =
-    "";
-
-
-  editorDetectedTransparency =
-    null;
+  editorTempImage = "";
+  editorImageRemoved = false;
+  editorDetectedTransparency = null;
 
 }
 
@@ -2411,11 +2440,7 @@ function renderLivers() {
                     <p>
 
                       ${esc(
-                        talent.message
-                        ||
-                        talent.bio
-                        ||
-                        ""
+                        talent.message || ""
                       )}
 
                     </p>
@@ -2463,7 +2488,7 @@ function renderLivers() {
                         class="ghost-button"
                         data-edit-liver="${talent.id}"
                       >
-                        EDIT
+                        編集
                       </button>
 
                       <button
@@ -2473,8 +2498,8 @@ function renderLivers() {
 
                         ${
                           talent.published
-                            ? "HIDE"
-                            : "SHOW"
+                            ? "非公開"
+                            : "公開"
                         }
 
                       </button>
@@ -2483,7 +2508,7 @@ function renderLivers() {
                         class="danger-button"
                         data-delete-liver="${talent.id}"
                       >
-                        DELETE
+                        削除
                       </button>
 
                     </div>
@@ -2721,7 +2746,7 @@ function renderTopPanel() {
               class="primary-button"
               type="submit"
             >
-              SAVE TOP LIVER ✦
+              TOPライバーを保存 ✦
             </button>
 
             ${
@@ -3097,7 +3122,7 @@ function renderNews() {
                       class="ghost-button"
                       data-edit-news="${item.id}"
                     >
-                      EDIT
+                      編集
                     </button>
 
                     <button
@@ -3107,8 +3132,8 @@ function renderNews() {
 
                       ${
                         item.published
-                          ? "HIDE"
-                          : "SHOW"
+                          ? "非公開"
+                          : "公開"
                       }
 
                     </button>
@@ -3117,7 +3142,7 @@ function renderNews() {
                       class="danger-button"
                       data-delete-news="${item.id}"
                     >
-                      DELETE
+                      削除
                     </button>
 
                   </div>
@@ -3312,7 +3337,7 @@ function renderEvents(
                     class="ghost-button"
                     data-edit-event="${item.id}"
                   >
-                    EDIT
+                    編集
                   </button>
 
                   <button
@@ -3322,8 +3347,8 @@ function renderEvents(
 
                     ${
                       item.published
-                        ? "HIDE"
-                        : "SHOW"
+                        ? "非公開"
+                        : "公開"
                     }
 
                   </button>
@@ -3332,7 +3357,7 @@ function renderEvents(
                     class="danger-button"
                     data-delete-event="${item.id}"
                   >
-                    DELETE
+                    削除
                   </button>
 
                 </div>
@@ -3402,7 +3427,7 @@ function renderBackgroundLibrary() {
                         class="danger-button"
                         data-delete-background="${item.id}"
                       >
-                        DELETE
+                        削除
                       </button>
 
                     </div>
@@ -3845,12 +3870,7 @@ function editorTalentSnapshot(
       ||
       "PREVIEW",
 
-    image:
-      editorTempImage
-      ||
-      current.image
-      ||
-      "",
+    image: editorImageRemoved ? "" : (editorTempImage || current.image || ""),
 
     imageSettings: {
 
@@ -4274,10 +4294,8 @@ function openLiverEditor(
   };
 
 
-  editorTempImage =
-    current.image
-    ||
-    "";
+  editorTempImage = current.image || "";
+  editorImageRemoved = false;
 
 
   editorDetectedTransparency =
@@ -4500,22 +4518,7 @@ function openLiverEditor(
         </label>
 
 
-        <label class="full-span">
 
-          <span>
-            プロフィール
-          </span>
-
-          <textarea
-            id="liverBio"
-            rows="5"
-          >${
-            esc(
-              current.bio
-            )
-          }</textarea>
-
-        </label>
 
 
         <div class="section-divider full-span">
@@ -5204,7 +5207,7 @@ function openLiverEditor(
             class="primary-button"
             type="submit"
           >
-            SAVE LIVER ✦
+            ライバー情報を保存 ✦
           </button>
 
           <button
@@ -5435,37 +5438,12 @@ function bindLiverEditorControls(
     );
 
 
-  $("#removeLiverImage")
-    ?.addEventListener(
-      "click",
-      () => {
-
-        editorTempImage =
-          "";
-
-
-        if(
-          originalTalent
-        ) {
-
-          originalTalent.image =
-            "";
-
-        }
-
-
-        refreshLiverEditorPreview(
-          current
-        );
-
-
-        toast(
-          "画像を解除しました。SAVEで確定します。"
-        );
-
-      }
-    );
-
+  $("#removeLiverImage")?.addEventListener("click", () => {
+    editorTempImage = "";
+    editorImageRemoved = true;
+    refreshLiverEditorPreview(current);
+    toast("画像を解除しました。保存すると確定します。");
+  });
 
   $$(
     "input[name='backgroundMode']"
@@ -5753,12 +5731,7 @@ async function saveLiverForm(
       .files[0];
 
 
-  let image =
-    editorTempImage
-    ||
-    existing?.image
-    ||
-    "";
+  let image = editorImageRemoved ? "" : (editorTempImage || existing?.image || "");
 
 
   if(
@@ -5864,10 +5837,7 @@ async function saveLiverForm(
         .value
         .trim(),
 
-    bio:
-      $("#liverBio")
-        .value
-        .trim(),
+
 
     image,
 
@@ -6264,7 +6234,7 @@ function openNewsEditor(
             class="primary-button"
             type="submit"
           >
-            SAVE NEWS ✦
+            ニュースを保存 ✦
           </button>
 
           <button
@@ -6800,7 +6770,7 @@ function openEventEditor(
             class="primary-button"
             type="submit"
           >
-            SAVE EVENT ✦
+            イベントを保存 ✦
           </button>
 
           <button
@@ -6988,7 +6958,7 @@ function openBackgroundUploader() {
         </span>
 
         <h2>
-          ADD BACKGROUND
+          背景画像を追加
         </h2>
 
       </div>
@@ -7046,7 +7016,7 @@ function openBackgroundUploader() {
             class="primary-button"
             type="submit"
           >
-            ADD BACKGROUND ✦
+            背景画像を追加 ✦
           </button>
 
           <button
@@ -7216,7 +7186,7 @@ function openStandaloneImageUploader() {
         </span>
 
         <h2>
-          UPLOAD IMAGE
+          画像をアップロード
         </h2>
 
       </div>
@@ -7297,7 +7267,7 @@ function openStandaloneImageUploader() {
             class="primary-button"
             type="submit"
           >
-            UPLOAD ✦
+            アップロード ✦
           </button>
 
           <button
@@ -7408,78 +7378,53 @@ function toast(message) {
 ============================================================ */
 
 function bindEvents() {
+  $("#cmsSetupBackup").addEventListener("click", () => cmsImportCandidate && cmsDownloadBackup(cmsImportCandidate));
+  $("#cmsSetupFile").addEventListener("change", async event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try { cmsSetImportCandidate(JSON.parse(await file.text()), "バックアップJSON"); }
+    catch (error) { $("#cmsSetupStatus").textContent = error.message || String(error); }
+    finally { event.target.value = ""; }
+  });
+  $("#cmsSetupFallback").addEventListener("click", () => {
+    if (!confirm("現在のADMINデータではなく、旧公式HP掲載データを初回登録候補にしますか？")) return;
+    try { cmsSetImportCandidate(window.CMS_BOOTSTRAP_DATA, "旧公式HP掲載データ"); }
+    catch (error) { $("#cmsSetupStatus").textContent = error.message || String(error); }
+  });
+  $("#cmsSetupImport").addEventListener("click", cmsImportInitialState);
+  $("#cmsSetupLogout").addEventListener("click", async () => {
+    try { await cmsSignOut(); cmsImportCandidate = null; showLogin(); }
+    catch (error) { $("#cmsSetupStatus").textContent = error.message || String(error); }
+  });
+  $("#cmsBackupCurrent").addEventListener("click", () => cmsDownloadBackup(state));
 
 
-  $("#loginForm")
-    .addEventListener(
-      "submit",
-      event => {
 
-        event.preventDefault();
+  $("#loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const email = $("#loginEmail").value.trim();
+    const password = $("#loginPassword").value;
+    $("#loginMessage").textContent = "ログインを確認しています...";
+    try {
+      await cmsSignIn(email, password);
+      await cmsAssertEditor();
+      $("#loginPassword").value = "";
+      $("#loginMessage").textContent = "";
+      await initAuth();
+    } catch (error) {
+      $("#loginMessage").textContent = "ログインできません：" + (error.message || error);
+      try { await cmsSignOut(); } catch (_) {}
+    }
+  });
 
-
-        const email =
-          $("#loginEmail")
-            .value
-            .trim();
-
-
-        const password =
-          $("#loginPassword")
-            .value;
-
-
-        if(
-          email ===
-          DEMO_LOGIN.email
-
-          &&
-
-          password ===
-          DEMO_LOGIN.password
-        ) {
-
-          sessionStorage.setItem(
-            LOGIN_KEY,
-            "1"
-          );
-
-
-          $("#loginMessage")
-            .textContent =
-              "";
-
-
-          showAdmin();
-
-
-          return;
-
-        }
-
-
-        $("#loginMessage")
-          .textContent =
-            "メールアドレスまたはパスワードが違います。";
-
-      }
-    );
-
-
-  $("#logoutButton")
-    .addEventListener(
-      "click",
-      () => {
-
-        sessionStorage.removeItem(
-          LOGIN_KEY
-        );
-
-
-        showLogin();
-
-      }
-    );
+  $("#logoutButton").addEventListener("click", async () => {
+    try { await cmsSignOut(); }
+    catch (error) { alert("ログアウトに失敗しました：" + error.message); return; }
+    cmsLastSavedState = null;
+    cmsRevision = null;
+    state = normalizeState(clone(DEFAULT_DATA));
+    showLogin();
+  });
 
 
   $$(".side-link")

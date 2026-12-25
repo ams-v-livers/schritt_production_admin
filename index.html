@@ -96,7 +96,7 @@
 
   <link
     rel="stylesheet"
-    href="./style.css?v=20261204-02"
+    href="./style.css?v=20261225-cms1"
   >
 </head>
 
@@ -175,7 +175,7 @@
           type="submit"
           class="primary-button login-button"
         >
-          LOGIN
+          ログイン
           <span>✦</span>
         </button>
 
@@ -190,6 +190,28 @@
 
   </section>
 
+
+  <section id="cmsSetupView" class="login-view hidden">
+    <div class="login-card" style="max-width:640px;width:calc(100% - 32px);max-height:90vh;overflow:auto">
+      <div class="login-brand">
+        <span class="mini-label">SCHRITT PRODUCTION</span>
+        <h1>初回データ移行</h1>
+        <p>既存ADMINデータを優先してSupabaseへ登録します。</p>
+      </div>
+      <div class="login-form">
+        <p id="cmsSetupSource" style="overflow-wrap:anywhere"></p>
+        <p id="cmsSetupNames" style="overflow-wrap:anywhere"></p>
+        <button id="cmsSetupBackup" type="button" class="primary-button login-button" disabled>バックアップを保存</button>
+        <label><span>バックアップJSONから読み込む（任意）</span>
+          <input id="cmsSetupFile" type="file" accept=".json,application/json">
+        </label>
+        <button id="cmsSetupImport" type="button" class="primary-button login-button" disabled>Supabaseに初回登録</button>
+        <p id="cmsSetupStatus" class="login-message" role="status" style="overflow-wrap:anywhere"></p>
+        <button id="cmsSetupFallback" type="button" class="sidebar-small-button">代わりに旧公式HPのデータを読み込む</button>
+        <button id="cmsSetupLogout" type="button" class="sidebar-small-button logout">ログアウト</button>
+      </div>
+    </div>
+  </section>
 
   <!-- ADMIN -->
   <section
@@ -222,7 +244,7 @@
           data-panel="dashboard"
         >
           <span>01</span>
-          DASHBOARD
+          ダッシュボード
         </button>
 
         <button
@@ -230,7 +252,7 @@
           data-panel="livers"
         >
           <span>02</span>
-          LIVER
+          ライバー管理
         </button>
 
         <button
@@ -238,7 +260,7 @@
           data-panel="top"
         >
           <span>03</span>
-          TOP LIVER
+          月間TOPライバー
         </button>
 
         <button
@@ -246,7 +268,7 @@
           data-panel="news"
         >
           <span>04</span>
-          NEWS
+          ニュース
         </button>
 
         <button
@@ -254,7 +276,7 @@
           data-panel="office"
         >
           <span>05</span>
-          OFFICE EVENT
+          事務所内イベント
         </button>
 
         <button
@@ -262,7 +284,7 @@
           data-panel="platform"
         >
           <span>06</span>
-          PF EVENT
+          PFイベント
         </button>
 
         <button
@@ -270,18 +292,19 @@
           data-panel="images"
         >
           <span>07</span>
-          IMAGE
+          画像管理
         </button>
 
       </nav>
 
       <div class="sidebar-bottom">
+        <button id="cmsBackupCurrent" class="sidebar-small-button" type="button">データのバックアップ</button>
 
         <button
           id="logoutButton"
           class="sidebar-small-button logout"
         >
-          LOGOUT
+          ログアウト
         </button>
 
       </div>
@@ -308,9 +331,7 @@
         <div class="connection-status">
 
           <span class="status-dot"></span>
-
-          LOCAL DATA
-
+          SUPABASE
         </div>
 
       </header>
@@ -443,7 +464,7 @@
             </span>
 
             <p>
-              所属ライバーのプロフィール・立ち絵・背景・PFを管理
+              所属ライバーの一言・立ち絵・背景・PFを管理
             </p>
 
           </div>
@@ -745,7 +766,11 @@
 </div>
 
 
-<script src="./app.js?v=20261204-02"></script>
+<script src="./cms-config.js?v=20261225-cms2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./cms-initial-data.js"></script>
+<script src="./cms-bridge.js?v=20261225-cms2"></script>
+<script src="./app.js?v=20261225-cms2"></script>
 
 </body>
 </html>
