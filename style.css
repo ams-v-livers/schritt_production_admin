@@ -2815,3 +2815,6 @@ strong.full {
   }
 
 }
+
+/* Do not accept another edit while a save is being verified by Supabase. */
+.admin-view.cms-saving { pointer-events: none; opacity: .85; }
