@@ -636,6 +636,7 @@ let state = loadState();
 let cmsRevision = null;
 let cmsLastSavedState = null;
 let cmsSaveInProgress = false;
+let cmsImportCandidate = null;
 
 
 let currentLiverFilter =
@@ -813,6 +814,12 @@ function normalizeState(raw) {
     );
 
 
+  next.talents.forEach(t => {
+    delete t.bio;
+    for (const k of Object.keys(t.links || {})) if (t.links[k] === "#") t.links[k] = "";
+  });
+  if (next.topLiver?.liveUrl === "#") next.topLiver.liveUrl = "";
+  for (const item of [...next.news, ...next.events]) if (item.url === "#") item.url = "";
   return next;
 
 }
@@ -1783,6 +1790,7 @@ function rememberUpload(
 ============================================================ */
 
 function showLogin() {
+  $("#cmsSetupView")?.classList.add("hidden");
 
   $("#loginView")
     .classList
@@ -1801,6 +1809,7 @@ function showLogin() {
 
 
 function showAdmin() {
+  $("#cmsSetupView")?.classList.add("hidden");
 
   $("#loginView")
     .classList
@@ -1821,6 +1830,80 @@ function showAdmin() {
 }
 
 
+function cmsSetImportCandidate(raw, source) {
+  if (!raw || typeof raw !== "object" ||
+      !["talents","news","events"].every(k => Array.isArray(raw[k])) ||
+      !["talents","news","events","uploads","backgrounds"].every(k =>
+        raw[k] == null || (Array.isArray(raw[k]) &&
+          raw[k].every(item => item && typeof item === "object" && !Array.isArray(item)))))
+    throw new Error("ADMINのバックアップデータ形式ではありません。");
+  cmsImportCandidate = clone(raw);
+  $("#cmsSetupSource").textContent = source + " / ライバー " + raw.talents.length +
+    "名 / NEWS " + raw.news.length + "件 / イベント " + raw.events.length +
+    "件 / 登録画像 " + (raw.uploads || []).length + "件 / 背景 " + (raw.backgrounds || []).length + "件";
+  $("#cmsSetupNames").textContent = raw.talents.map(t => t.name || "名称未設定").join(" / ");
+  $("#cmsSetupBackup").disabled = false;
+  $("#cmsSetupImport").disabled = false;
+  $("#cmsSetupStatus").textContent = "内容を確認し、先にバックアップを保存してください。";
+}
+function cmsDownloadBackup(raw) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(raw,null,2)], {type:"application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "schritt-admin-backup-" + new Date().toISOString().slice(0,10) + ".json";
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+function cmsShowFirstSetup() {
+  cmsImportCandidate = null;
+  $("#loginView").classList.add("hidden");
+  $("#adminView").classList.add("hidden");
+  $("#cmsSetupView").classList.remove("hidden");
+  $("#cmsSetupBackup").disabled = true;
+  $("#cmsSetupImport").disabled = true;
+  $("#cmsSetupNames").textContent = "";
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored !== null) {
+      cmsSetImportCandidate(JSON.parse(stored), "このブラウザに保存されていたADMINデータ");
+      return;
+    }
+    $("#cmsSetupSource").textContent = "このブラウザに既存ADMINデータが見つかりません。";
+    $("#cmsSetupStatus").textContent = "以前のADMINを使ったブラウザでログインするか、バックアップJSONを選択してください。";
+  } catch (error) {
+    $("#cmsSetupSource").textContent = "既存ADMINデータを読み込めませんでした。";
+    $("#cmsSetupStatus").textContent = error.message || String(error);
+  }
+}
+async function cmsImportInitialState() {
+  if (cmsSaveInProgress || !cmsImportCandidate || cmsRevision !== null) return;
+  if (!confirm("表示中のデータをSupabaseに初回登録します。公開設定がONの情報は公開用データにも保存されます。よろしいですか？")) return;
+  cmsSaveInProgress = true;
+  const controls = $$("#cmsSetupView button, #cmsSetupView input");
+  controls.forEach(el => el.disabled = true);
+  $("#cmsSetupStatus").textContent = "画像をアップロードし、初回データを保存しています。画面を閉じないでください。";
+  try {
+    await cmsAssertEditor();
+    if (await cmsReadPrivateState()) throw new Error("既に他の運営が初回登録しました。再ログインしてください。");
+    const prepared = await cmsPrepareStateForStorage(normalizeState(clone(cmsImportCandidate)));
+    cmsRevision = await cmsWritePrivateState(prepared, null);
+    state = normalizeState(prepared);
+    cmsLastSavedState = clone(state);
+    cmsImportCandidate = null;
+    $(".connection-status").textContent = "SUPABASE CONNECTED";
+    showAdmin();
+    alert("初回登録が完了しました。旧ブラウザデータは削除していません。");
+  } catch (error) {
+    console.error("初回登録失敗",error);
+    $("#cmsSetupStatus").textContent = "初回登録できませんでした。既存ブラウザデータは保持しています。 " + (error.message || error);
+  } finally {
+    cmsSaveInProgress = false;
+    controls.forEach(el => el.disabled = false);
+    $("#cmsSetupBackup").disabled = !cmsImportCandidate;
+    $("#cmsSetupImport").disabled = !cmsImportCandidate;
+  }
+}
+
 async function initAuth() {
   showLogin();
   const messageNode = $("#loginMessage");
@@ -1834,17 +1917,11 @@ async function initAuth() {
     await cmsAssertEditor();
     const record = await cmsReadPrivateState();
     cmsRevision = record?.revision ?? null;
-    state = normalizeState(
-      record?.content ||
-      window.CMS_BOOTSTRAP_DATA ||
-      clone(DEFAULT_DATA)
-    );
+    if (!record) { cmsShowFirstSetup(); return; }
+    state = normalizeState(clone(record.content));
     cmsLastSavedState = clone(state);
     $(".connection-status").textContent = "SUPABASE CONNECTED";
     showAdmin();
-    if (!record) {
-      toast("既存公式HPの掲載情報を読み込みました。編集して保存するとCMSが有効になります。");
-    }
   } catch (error) {
     console.error("CMS認証失敗", error);
     messageNode.textContent = "管理者ログインを確認できません：" + (error.message || error);
@@ -2363,11 +2440,7 @@ function renderLivers() {
                     <p>
 
                       ${esc(
-                        talent.message
-                        ||
-                        talent.bio
-                        ||
-                        ""
+                        talent.message || ""
                       )}
 
                     </p>
@@ -4445,22 +4518,7 @@ function openLiverEditor(
         </label>
 
 
-        <label class="full-span">
 
-          <span>
-            プロフィール
-          </span>
-
-          <textarea
-            id="liverBio"
-            rows="5"
-          >${
-            esc(
-              current.bio
-            )
-          }</textarea>
-
-        </label>
 
 
         <div class="section-divider full-span">
@@ -5779,10 +5837,7 @@ async function saveLiverForm(
         .value
         .trim(),
 
-    bio:
-      $("#liverBio")
-        .value
-        .trim(),
+
 
     image,
 
@@ -7323,6 +7378,26 @@ function toast(message) {
 ============================================================ */
 
 function bindEvents() {
+  $("#cmsSetupBackup").addEventListener("click", () => cmsImportCandidate && cmsDownloadBackup(cmsImportCandidate));
+  $("#cmsSetupFile").addEventListener("change", async event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try { cmsSetImportCandidate(JSON.parse(await file.text()), "バックアップJSON"); }
+    catch (error) { $("#cmsSetupStatus").textContent = error.message || String(error); }
+    finally { event.target.value = ""; }
+  });
+  $("#cmsSetupFallback").addEventListener("click", () => {
+    if (!confirm("現在のADMINデータではなく、旧公式HP掲載データを初回登録候補にしますか？")) return;
+    try { cmsSetImportCandidate(window.CMS_BOOTSTRAP_DATA, "旧公式HP掲載データ"); }
+    catch (error) { $("#cmsSetupStatus").textContent = error.message || String(error); }
+  });
+  $("#cmsSetupImport").addEventListener("click", cmsImportInitialState);
+  $("#cmsSetupLogout").addEventListener("click", async () => {
+    try { await cmsSignOut(); cmsImportCandidate = null; showLogin(); }
+    catch (error) { $("#cmsSetupStatus").textContent = error.message || String(error); }
+  });
+  $("#cmsBackupCurrent").addEventListener("click", () => cmsDownloadBackup(state));
+
 
 
   $("#loginForm").addEventListener("submit", async event => {
