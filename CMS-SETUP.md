@@ -8,7 +8,7 @@
 - 公式HPにADMINへのリンクは追加しません。
 
 ## 状態
-GitHub内のコードとSQLは用意済み。**Supabase実プロジェクトは未接続**です。
+GitHub内のコードとSQL、Supabaseの接続先は設定済みです。初回ログインと移行が必要です。
 `cms-config.js` のURL/公開キーが未設定の間、ADMINはログインを許可しません。
 以前のJavaScript直書きデモパスワードは削除しています。
 
@@ -19,11 +19,11 @@ GitHub内のコードとSQLは用意済み。**Supabase実プロジェクトは�
 4. SQL Editorで次を実行（UUIDは実値へ差し替え）。  
    `insert into public.cms_editors(user_id) values ('ADMIN_USER_UUID');`
 5. ADMIN と公式HP両方の `cms-config.js` に同じプロジェクトURLと **publishable key** を入力。
-6. ADMINにログイン。DBがまだ空なら、ADMIN同梱の `cms-initial-data.js` に保存した **現時点の公式HP掲載データ** が初期表示される。仮のデモデータは使用しない。
-7. 管理者が最初の「保存」を行うと、DBの `cms_private_state` に全管理データを保存し、DBトリガーが `cms_public_state` に公開可能なデータだけ出力。
+6. 以前のADMINを使用した同じブラウザ・URLでログイン。DBが空ならブラウザ内の既存データを優先して読み込みます。バックアップを保存し、内容を確認して初回登録してください。データがない場合はJSONバックアップまたは明示的に旧公式HPデータを選択できます。
+7. 管理者が初回登録を行うと、DBの `cms_private_state` に全管理データを保存し、DBトリガーが `cms_public_state` に公開可能なデータだけ出力。
 8. Supabase SQL Editorで `select content from public.cms_public_state where id = 'main';` を確認。非公開ライバー・NEWS・イベント・未使用背景が入っていないことを確認。
 9. **それから**公式HP側 `cms-config.js` の `active` を `true` にして表示検証。
-10. ADMINと公式HPのそれぞれのPR内容と表示結果を確認した後に、本番 `main` への反映を判断する。
+10. ADMIN側を先に本番反映し、初回移行が完了してから公式HPを切り替える。
 
 ## セキュリティ
 - ADMINではSupabase Auth + `cms_editors` 所属 + RLSを必須にしています。
