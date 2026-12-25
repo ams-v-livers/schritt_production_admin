@@ -6,7 +6,7 @@ const cmsClient = (() => {
   if (!/^https:\/\/[^/]+\.supabase\.co\/?$/.test(cfg.url || "") ||
       !cfg.publishableKey || !window.supabase?.createClient) return null;
   return window.supabase.createClient(cfg.url.replace(/\/$/, ""), cfg.publishableKey, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+    auth: { persistSession: true, storage: window.sessionStorage, autoRefreshToken: true, detectSessionInUrl: false }
   });
 })();
 
@@ -85,7 +85,7 @@ async function cmsUploadInlineImage(dataURL) {
   if (!blob.type.startsWith("image/")) throw new Error("画像以外はアップロードできません。");
   if (blob.size > 10 * 1024 * 1024) throw new Error("画像サイズの上限は10MBです。");
   const ext = blob.type === "image/png" ? "png" :
-    blob.type === "image/jpeg" ? "jpg" : "webp";
+    blob.type === "image/jpeg" ? "jpg" : blob.type === "image/gif" ? "gif" : "webp";
   const unique = typeof crypto !== "undefined" && crypto.randomUUID
     ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const path = `content/${unique}.${ext}`;
@@ -98,6 +98,7 @@ async function cmsUploadInlineImage(dataURL) {
 
 async function cmsPrepareStateForStorage(input) {
   const output = JSON.parse(JSON.stringify(input));
+  for (const talent of output.talents || []) delete talent.bio;
   const cache = new Map();
   async function uploadValue(value) {
     if (typeof value !== "string" || !value.startsWith("data:image/")) return value;
