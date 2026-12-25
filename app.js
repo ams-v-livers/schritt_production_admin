@@ -3284,7 +3284,7 @@ function renderEvents(
                     class="danger-button"
                     data-delete-event="${item.id}"
                   >
-                    DELETE
+                    削除
                   </button>
 
                 </div>
@@ -6903,7 +6903,7 @@ function openBackgroundUploader() {
         </span>
 
         <h2>
-          ADD BACKGROUND
+          背景画像を追加
         </h2>
 
       </div>
@@ -7131,7 +7131,7 @@ function openStandaloneImageUploader() {
         </span>
 
         <h2>
-          UPLOAD IMAGE
+          画像をアップロード
         </h2>
 
       </div>
