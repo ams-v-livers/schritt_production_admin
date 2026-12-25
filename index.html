@@ -96,7 +96,7 @@
 
   <link
     rel="stylesheet"
-    href="./style.css?v=20261204-02"
+    href="./style.css?v=20261225-cms1"
   >
 </head>
 
@@ -175,7 +175,7 @@
           type="submit"
           class="primary-button login-button"
         >
-          LOGIN
+          ログイン
           <span>✦</span>
         </button>
 
@@ -222,7 +222,7 @@
           data-panel="dashboard"
         >
           <span>01</span>
-          DASHBOARD
+          ダッシュボード
         </button>
 
         <button
@@ -230,7 +230,7 @@
           data-panel="livers"
         >
           <span>02</span>
-          LIVER
+          ライバー管理
         </button>
 
         <button
@@ -238,7 +238,7 @@
           data-panel="top"
         >
           <span>03</span>
-          TOP LIVER
+          月間TOPライバー
         </button>
 
         <button
@@ -246,7 +246,7 @@
           data-panel="news"
         >
           <span>04</span>
-          NEWS
+          ニュース
         </button>
 
         <button
@@ -254,7 +254,7 @@
           data-panel="office"
         >
           <span>05</span>
-          OFFICE EVENT
+          事務所内イベント
         </button>
 
         <button
@@ -262,7 +262,7 @@
           data-panel="platform"
         >
           <span>06</span>
-          PF EVENT
+          PFイベント
         </button>
 
         <button
@@ -270,7 +270,7 @@
           data-panel="images"
         >
           <span>07</span>
-          IMAGE
+          画像管理
         </button>
 
       </nav>
@@ -281,7 +281,7 @@
           id="logoutButton"
           class="sidebar-small-button logout"
         >
-          LOGOUT
+          ログアウト
         </button>
 
       </div>
@@ -308,9 +308,7 @@
         <div class="connection-status">
 
           <span class="status-dot"></span>
-
-          LOCAL DATA
-
+          SUPABASE
         </div>
 
       </header>
@@ -745,7 +743,11 @@
 </div>
 
 
-<script src="./app.js?v=20261204-02"></script>
+<script src="./cms-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./cms-initial-data.js"></script>
+<script src="./cms-bridge.js"></script>
+<script src="./app.js?v=20261225-cms1"></script>
 
 </body>
 </html>
