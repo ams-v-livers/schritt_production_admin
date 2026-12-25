@@ -71,28 +71,28 @@ begin
     raise exception 'CMS state must be an object';
   end if;
 
-  select coalesce(jsonb_agg(t.value), '[]'::jsonb)
+  select coalesce(jsonb_agg(t.value order by t.ordinality), '[]'::jsonb)
   into public_talents
   from jsonb_array_elements(
     case when jsonb_typeof(new.content -> 'talents') = 'array'
       then new.content -> 'talents' else '[]'::jsonb end
-  ) as t(value)
+  ) with ordinality as t(value, ordinality)
   where t.value ->> 'published' = 'true';
 
-  select coalesce(jsonb_agg(n.value), '[]'::jsonb)
+  select coalesce(jsonb_agg(n.value order by n.ordinality), '[]'::jsonb)
   into public_news
   from jsonb_array_elements(
     case when jsonb_typeof(new.content -> 'news') = 'array'
       then new.content -> 'news' else '[]'::jsonb end
-  ) as n(value)
+  ) with ordinality as n(value, ordinality)
   where n.value ->> 'published' = 'true';
 
-  select coalesce(jsonb_agg(e.value), '[]'::jsonb)
+  select coalesce(jsonb_agg(e.value order by e.ordinality), '[]'::jsonb)
   into public_events
   from jsonb_array_elements(
     case when jsonb_typeof(new.content -> 'events') = 'array'
       then new.content -> 'events' else '[]'::jsonb end
-  ) as e(value)
+  ) with ordinality as e(value, ordinality)
   where e.value ->> 'published' = 'true';
 
   top_item := new.content -> 'topLiver';
@@ -105,12 +105,12 @@ begin
     top_item := 'null'::jsonb;
   end if;
 
-  select coalesce(jsonb_agg(b.value), '[]'::jsonb)
+  select coalesce(jsonb_agg(b.value order by b.ordinality), '[]'::jsonb)
   into public_backgrounds
   from jsonb_array_elements(
     case when jsonb_typeof(new.content -> 'backgrounds') = 'array'
       then new.content -> 'backgrounds' else '[]'::jsonb end
-  ) as b(value)
+  ) with ordinality as b(value, ordinality)
   where exists (
     select 1 from jsonb_array_elements(public_talents) t
     where t -> 'background' ->> 'mode' = 'image'
